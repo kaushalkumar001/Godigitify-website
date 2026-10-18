@@ -1,0 +1,1319 @@
+export interface ValueProp {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface ServiceItemData {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface ComparisonRowData {
+  number: string;
+  category: string;
+  capability: string;
+  godigitifyStandard: string;
+  impactMetric: string;
+}
+
+export interface ServiceContent {
+  id: string;
+  category: string;
+  title: string;
+  breadcrumbCategory: string;
+  heroHeadline: string;
+  heroSubtext1: string;
+  heroSubtext2: string;
+  catalogQuestion: string;
+  catalogSubtext: string;
+  valuePropositions: ValueProp[];
+  servicesTitle: string;
+  servicesList: ServiceItemData[];
+  whyUsSubtext: string;
+  whyUsRows: ComparisonRowData[];
+  whyUsCtaHeading: string;
+}
+
+export const SERVICES_CONTENT_MAP: Record<string, ServiceContent> = {
+  // 1. AI & Intelligent Automation (Default & Highlighted)
+  "ai-automation": {
+    id: "ai-automation",
+    category: "Services",
+    title: "AI & Intelligent Automation",
+    breadcrumbCategory: "Services & Technology",
+    heroHeadline: "AI & Intelligent Automation Engineering Services",
+    heroSubtext1:
+      "Traditional business operations are burdened by repetitive manual workflows, slow document processing, and fragmented customer support queues.",
+    heroSubtext2:
+      "We engineer custom Large Language Model (LLM) agents, Retrieval-Augmented Generation (RAG) search engines, robotic process automation (RPA), and real-time decision systems tailored to your enterprise data.",
+    catalogQuestion: "How Can AI & Intelligent Automation Scale Your Business",
+    catalogSubtext:
+      "Enterprise AI automation solves core operational bottlenecks: parsing unstructured documents, providing 24/7 autonomous support, predicting customer demand, and automating complex cross-software workflows.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "Autonomous LLM AI Agents",
+        description:
+          "Custom conversational agents and task execution bots trained on your internal data to perform customer support, sales qualification, and workflow triggers.",
+      },
+      {
+        step: "2.",
+        title: "Intelligent Document Processing (IDP)",
+        description:
+          "Instant OCR and LLM parsing of invoices, legal contracts, receipts, and medical charts with 99.8% extraction accuracy.",
+      },
+      {
+        step: "3.",
+        title: "Predictive Analytics & Machine Learning",
+        description:
+          "PyTorch & TensorFlow models predicting customer churn, demand surges, supply chain bottlenecks, and equipment maintenance needs.",
+      },
+      {
+        step: "4.",
+        title: "Robotic Process Automation (RPA)",
+        description:
+          "Cross-application automation bots replacing repetitive copy-paste work between legacy ERPs, CRMs, and financial tools.",
+      },
+      {
+        step: "5.",
+        title: "Enterprise RAG Knowledge Search",
+        description:
+          "Secure vector database search allowing employees to query millions of internal PDFs, wikis, and databases in seconds.",
+      },
+      {
+        step: "6.",
+        title: "Real-Time Decision & Fraud Engines",
+        description:
+          "Algorithmic decision engines for instant credit scoring, automated transaction risk evaluation, and dynamic pricing.",
+      },
+    ],
+    servicesTitle: "AI & Intelligent Automation",
+    servicesList: [
+      {
+        id: "ai-agents",
+        number: "01",
+        title: "Custom LLM & AI Agent Development",
+        description:
+          "Fine-tuned Llama, OpenAI, and Claude models integrated with your internal APIs for autonomous task execution and customer interaction.",
+      },
+      {
+        id: "ai-rag",
+        number: "02",
+        title: "Enterprise RAG & Vector Database Search Architecture",
+        description:
+          "Pinecone & Milvus vector database architecture connecting your company knowledge vault directly to secure AI models.",
+      },
+      {
+        id: "ai-ocr",
+        number: "03",
+        title: "Intelligent OCR & Unstructured Data Extraction",
+        description:
+          "Automated pipelines extracting structured JSON from PDFs, scanned contracts, handwritten forms, and receipts.",
+      },
+      {
+        id: "ai-ml",
+        number: "04",
+        title: "Predictive Machine Learning & Demand Forecasting",
+        description:
+          "Custom ML models predicting sales trends, inventory reorder points, customer churn, and equipment failures.",
+      },
+      {
+        id: "ai-vision",
+        number: "05",
+        title: "Computer Vision & Video Analytics",
+        description:
+          "Real-time video analytics, automated quality control inspection, facial verification, and object detection systems.",
+      },
+      {
+        id: "ai-voice",
+        number: "06",
+        title: "Voice AI & Conversational Telephony",
+        description:
+          "AI voice agents for automated phone appointment booking, outbound lead qualification, and customer desk support.",
+      },
+      {
+        id: "ai-security",
+        number: "07",
+        title: "AI Security, Ethics & Model Governance",
+        description:
+          "Enterprise prompt injection defense, SOC2 data privacy controls, bias auditing, and model performance monitoring.",
+      },
+    ],
+    whyUsSubtext:
+      "A clear breakdown of how our bespoke AI engineering outperforms generic off-the-shelf bots and basic wrapper tools.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Architecture",
+        capability: "Custom RAG & Fine-Tuned LLMs",
+        godigitifyStandard:
+          "Trained on your actual company data with strict grounding techniques to eliminate hallucinations.",
+        impactMetric: "99.8% Precision",
+      },
+      {
+        number: "02",
+        category: "Data Privacy",
+        capability: "Zero-Data Retention Guarantee",
+        godigitifyStandard:
+          "Isolated private cloud vector stores ensuring your proprietary data is never used for public AI training.",
+        impactMetric: "100% Data Privacy",
+      },
+      {
+        number: "03",
+        category: "Integration",
+        capability: "Direct ERP & CRM Webhooks",
+        godigitifyStandard:
+          "AI agents execute real actions inside SAP, Salesforce, HubSpot, and custom databases in real time.",
+        impactMetric: "Real-Time Action Sync",
+      },
+      {
+        number: "04",
+        category: "Performance",
+        capability: "Sub-200ms Token Streaming",
+        godigitifyStandard:
+          "Edge-accelerated streaming infrastructure delivering instant AI conversational responses to users.",
+        impactMetric: "<200ms Token Speed",
+      },
+      {
+        number: "05",
+        category: "Security",
+        capability: "Anti-Prompt Injection Defense",
+        godigitifyStandard:
+          "Multi-layer guardrails preventing malicious user inputs from breaching system instructions or data access.",
+        impactMetric: "99.9% Guardrail Safety",
+      },
+      {
+        number: "06",
+        category: "Maintenance",
+        capability: "Dedicated Model Tuning SLA",
+        godigitifyStandard:
+          "Continuous post-deployment re-training, prompt refinement, latency monitoring, and model drift correction.",
+        impactMetric: "99.99% Model Uptime",
+      },
+    ],
+    whyUsCtaHeading: "Ready to deploy custom AI & intelligent automation?",
+  },
+
+  // 2. Custom Software Engineering
+  "custom-software": {
+    id: "custom-software",
+    category: "Services",
+    title: "Custom Software",
+    breadcrumbCategory: "Services & Technology",
+    heroHeadline: "Custom Software Engineering & Architecture Services",
+    heroSubtext1:
+      "Off-the-shelf software forces businesses to change their operations to fit rigid product constraints.",
+    heroSubtext2:
+      "We design and build bespoke software applications from scratch: scalable microservices, backend APIs, enterprise portals, and high-performance databases.",
+    catalogQuestion: "How Can Custom Software Accelerate Your Business Growth",
+    catalogSubtext:
+      "Bespoke software gives you 100% IP ownership, eliminates per-user SaaS fees, streamlines internal processes, and scales seamlessly with your business expansion.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "100% IP Ownership & Freedom",
+        description:
+          "Full code ownership with zero recurring per-user licensing fees or third-party vendor lock-in.",
+      },
+      {
+        step: "2.",
+        title: "Tailored to Your Operations",
+        description:
+          "Built precisely around your unique workflow, approval hierarchies, and business logic requirements.",
+      },
+      {
+        step: "3.",
+        title: "Scalable Cloud Architecture",
+        description:
+          "Microservices and serverless infrastructure designed to handle millions of transactions without bottlenecks.",
+      },
+      {
+        step: "4.",
+        title: "Legacy System Modernization",
+        description:
+          "Refactoring monolithic legacy systems into high-speed APIs and modern cloud microservices.",
+      },
+      {
+        step: "5.",
+        title: "Unified Database & API Integration",
+        description:
+          "Connecting all your internal tools, CRMs, ERPs, and payment gateways into a single cohesive data pipeline.",
+      },
+      {
+        step: "6.",
+        title: "Enterprise-Grade Security",
+        description:
+          "Bank-level encryption, role-based access controls (RBAC), and SOC2 compliant data storage.",
+      },
+    ],
+    servicesTitle: "Custom Software Engineering",
+    servicesList: [
+      {
+        id: "cs-arch",
+        number: "01",
+        title: "Bespoke Enterprise Software Architecture",
+        description:
+          "End-to-end system design, microservices planning, database schema design, and technical roadmapping.",
+      },
+      {
+        id: "cs-api",
+        number: "02",
+        title: "High-Performance REST & GraphQL API Development",
+        description:
+          "Fast, secure backend APIs connecting frontend apps with databases and third-party integrations.",
+      },
+      {
+        id: "cs-legacy",
+        number: "03",
+        title: "Legacy System Refactoring & Cloud Migration",
+        description:
+          "Modernizing outdated desktop or monolithic applications into scalable, cloud-native web apps.",
+      },
+      {
+        id: "cs-database",
+        number: "04",
+        title: "High-Concurrency Database Engineering",
+        description:
+          "PostgreSQL, Redis, and MongoDB optimization for sub-millisecond query execution and zero data loss.",
+      },
+      {
+        id: "cs-portal",
+        number: "05",
+        title: "Internal Operations & Administrative Portals",
+        description:
+          "Custom admin dashboards, employee portals, workflow automation tools, and reporting systems.",
+      },
+      {
+        id: "cs-sec",
+        number: "06",
+        title: "Application Security & Vulnerability Hardening",
+        description:
+          "Penetration testing, static code analysis, OAuth2/SAML SSO setup, and data encryption.",
+      },
+      {
+        id: "cs-devops",
+        number: "07",
+        title: "Continuous CI/CD Pipeline & Infrastructure Setup",
+        description:
+          "Automated testing, containerization with Docker/Kubernetes, and zero-downtime deployment pipelines.",
+      },
+    ],
+    whyUsSubtext:
+      "Our custom software engineering delivers clean, scalable codebases with total IP ownership and zero technical debt.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "IP Ownership",
+        capability: "100% Code Ownership",
+        godigitifyStandard:
+          "Complete transfer of repository access and IP upon completion with zero licensing fees.",
+        impactMetric: "100% IP Owned",
+      },
+      {
+        number: "02",
+        category: "Performance",
+        capability: "Sub-50ms API Latency",
+        godigitifyStandard:
+          "Optimized backend queries and Redis caching delivering lightning-fast server responses.",
+        impactMetric: "<50ms Latency",
+      },
+      {
+        number: "03",
+        category: "Code Quality",
+        capability: "Strict TypeScript & Unit Test Coverage",
+        godigitifyStandard:
+          "Rigorous type checking, automated unit tests, and peer code reviews for maximum stability.",
+        impactMetric: "90%+ Test Coverage",
+      },
+      {
+        number: "04",
+        category: "Scalability",
+        capability: "Containerized Cloud Architecture",
+        godigitifyStandard:
+          "Kubernetes auto-scaling infrastructure capable of handling 10x traffic spikes effortlessly.",
+        impactMetric: "Auto-Scale Ready",
+      },
+      {
+        number: "05",
+        category: "Security",
+        capability: "SOC2 & ISO Compliant Builds",
+        godigitifyStandard:
+          "Security-first engineering practices preventing SQL injection, XSS, and unauthorized access.",
+        impactMetric: "Bank-Grade Security",
+      },
+      {
+        number: "06",
+        category: "SLA",
+        capability: "99.99% Uptime SLA",
+        godigitifyStandard:
+          "Continuous health monitoring and automated failover for mission-critical business software.",
+        impactMetric: "99.99% Uptime",
+      },
+    ],
+    whyUsCtaHeading: "Ready to engineer custom software tailored for your business?",
+  },
+
+  // 3. Product & SaaS Engineering
+  "product-saas": {
+    id: "product-saas",
+    category: "Services",
+    title: "Product & SaaS Engineering",
+    breadcrumbCategory: "Services & Technology",
+    heroHeadline: "Product & SaaS Platform Engineering Services",
+    heroSubtext1:
+      "SaaS founders and product leaders need engineering partners who can take a product from concept to high-growth multi-tenant cloud application.",
+    heroSubtext2:
+      "We design and build multi-tenant SaaS products with recurring subscription billing, user role permissioning, feature flagging, analytics dashboards, and automated onboarding.",
+    catalogQuestion: "How Can SaaS Engineering Scale Your Product Revenue",
+    catalogSubtext:
+      "Successful SaaS products require robust multi-tenant security, friction-free customer onboarding, automated tier billing, high availability, and rapid feature iteration.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "Multi-Tenant Data Isolation",
+        description:
+          "Architectures guaranteeing strict customer data separation and compliance across enterprise accounts.",
+      },
+      {
+        step: "2.",
+        title: "Flexible Stripe & Usage Billing",
+        description:
+          "Recurring monthly/annual plans, per-seat charges, usage-based metering, and self-serve upgrade flows.",
+      },
+      {
+        step: "3.",
+        title: "Role-Based Access Control (RBAC)",
+        description:
+          "Granular admin, manager, and user permissions with team workspace management and SAML/SSO login.",
+      },
+      {
+        step: "4.",
+        title: "Fast Customer Self-Onboarding",
+        description:
+          "Guided setup wizards, sample workspace data, interactive tours, and automated email welcome series.",
+      },
+      {
+        step: "5.",
+        title: "Real-Time SaaS Analytics Dashboard",
+        description:
+          "Product usage tracking, active seat metrics, feature adoption charts, and automated MRR/ARR reporting.",
+      },
+      {
+        step: "6.",
+        title: "API Ecosystem & Webhook Engine",
+        description:
+          "Public developer APIs, Zapier integrations, and webhook triggers allowing customers to extend your SaaS platform.",
+      },
+    ],
+    servicesTitle: "Product & SaaS Engineering",
+    servicesList: [
+      {
+        id: "saas-arch",
+        number: "01",
+        title: "Multi-Tenant Cloud SaaS Architecture",
+        description:
+          "Scalable database partitioning, tenant routing, and microservice backends engineered for B2B SaaS platforms.",
+      },
+      {
+        id: "saas-billing",
+        number: "02",
+        title: "Stripe & Metered Usage Billing Engine",
+        description:
+          "Subscription management, tiered feature access, trial period logic, and automated invoice generation.",
+      },
+      {
+        id: "saas-auth",
+        number: "03",
+        title: "Enterprise Auth & SAML / Okta SSO",
+        description:
+          "Single Sign-On (SSO) integration, multi-factor authentication, team invites, and audit logs for enterprise buyers.",
+      },
+      {
+        id: "saas-onboarding",
+        number: "04",
+        title: "Frictionless Product Onboarding UI",
+        description:
+          "Guided user journeys, interactive checklist widgets, and automated email triggers to boost activation rates.",
+      },
+      {
+        id: "saas-analytics",
+        number: "05",
+        title: "In-App Product Analytics & Admin Controls",
+        description:
+          "Super-admin controls, tenant suspension tools, activity logs, and real-time subscription metric charts.",
+      },
+      {
+        id: "saas-api",
+        number: "06",
+        title: "Public Developer API & Webhook Infrastructure",
+        description:
+          "RESTful developer APIs, API key generation dashboards, rate limiting, and webhook event delivery.",
+      },
+      {
+        id: "saas-scale",
+        number: "07",
+        title: "Sub-Second SaaS Performance & Global CDN",
+        description:
+          "Optimized Next.js frontend, global edge caching, and serverless database connection pooling.",
+      },
+    ],
+    whyUsSubtext:
+      "Our SaaS engineering helps founders launch faster, win enterprise accounts, and scale recurring monthly revenue.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Time to Market",
+        capability: "Rapid MVP & Product Launch",
+        godigitifyStandard:
+          "Reusable SaaS boilerplate components allowing full product launches in 8 to 12 weeks.",
+        impactMetric: "8-12 Wk Launch",
+      },
+      {
+        number: "02",
+        category: "Enterprise Readiness",
+        capability: "SAML/Okta & SOC2 Ready",
+        godigitifyStandard:
+          "Pre-built enterprise security features enabling you to close 6-figure enterprise deals early.",
+        impactMetric: "Enterprise Ready",
+      },
+      {
+        number: "03",
+        category: "Billing Engine",
+        capability: "Stripe Usage & Metered Billing",
+        godigitifyStandard:
+          "Robust billing handler supporting recurring, per-seat, usage-based, and add-on pricing structures.",
+        impactMetric: "Zero Billing Errors",
+      },
+      {
+        number: "04",
+        category: "Tenant Security",
+        capability: "Strict Multi-Tenant Isolation",
+        godigitifyStandard:
+          "Database-level security preventing cross-tenant data leaks and compliance breaches.",
+        impactMetric: "100% Isolated Data",
+      },
+      {
+        number: "05",
+        category: "Performance",
+        capability: "Sub-Second App Load Times",
+        godigitifyStandard:
+          "Global CDN assets and optimistic UI updates for an instant desktop app feel.",
+        impactMetric: "99+ Core Web Vitals",
+      },
+      {
+        number: "06",
+        category: "Reliability",
+        capability: "99.99% Uptime SLA",
+        godigitifyStandard:
+          "Redundant database backups, automated failover, and continuous monitoring.",
+        impactMetric: "99.99% Uptime",
+      },
+    ],
+    whyUsCtaHeading: "Ready to build and scale your SaaS product?",
+  },
+
+  // 4. Web & Digital Experience Engineering
+  "web-digital": {
+    id: "web-digital",
+    category: "Services",
+    title: "Web & Digital Experiences",
+    breadcrumbCategory: "Services & Technology",
+    heroHeadline: "Web & Digital Experience Engineering Services",
+    heroSubtext1:
+      "Modern digital brands require fast, beautiful, and interactive websites that wow visitors and convert them into customers.",
+    heroSubtext2:
+      "We design and build state-of-the-art web experiences featuring dynamic micro-animations, line-art vector graphics, scroll parallax, and sub-second page performance.",
+    catalogQuestion: "How Can a Digital Experience Elevate Your Brand",
+    catalogSubtext:
+      "A world-class web experience builds instant brand authority, engages users with interactive visual storytelling, ranks top in search engines, and drives higher conversions.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "Bespoke Modern UI/UX Design",
+        description:
+          "Custom visual design system, glassmorphism aesthetics, curated typography, and premium brand feel.",
+      },
+      {
+        step: "2.",
+        title: "Smooth Scroll & Line-Art Animations",
+        description:
+          "Fluid Framer Motion physics, entrance animations, line-art SVG effects, and micro-interactions.",
+      },
+      {
+        step: "3.",
+        title: "Sub-Second Page Load Speeds",
+        description:
+          "Next.js Turbopack SSR, WebP image pipelines, and global CDN edge delivery for instant loading.",
+      },
+      {
+        step: "4.",
+        title: "Search Engine (SEO, AEO & GEO) Reach",
+        description:
+          "Structured schema markup and performance optimization ranking top in Google and AI search engines.",
+      },
+      {
+        step: "5.",
+        title: "Mobile-First Responsive Layouts",
+        description:
+          "Pixel-perfect responsiveness tailored for smartphones, tablets, laptops, and ultra-wide displays.",
+      },
+      {
+        step: "6.",
+        title: "High-Converting Funnels & CTAs",
+        description:
+          "Strategically positioned call-to-action buttons, lead capture forms, and interactive contact calculators.",
+      },
+    ],
+    servicesTitle: "Web & Digital Experience Engineering",
+    servicesList: [
+      {
+        id: "wd-design",
+        number: "01",
+        title: "Bespoke Brand & Web Interface Design",
+        description:
+          "Custom design tokens, visual style guides, micro-interactions, and high-impact layouts built in Figma.",
+      },
+      {
+        id: "wd-motion",
+        number: "02",
+        title: "Framer Motion & Spring Physics Animation",
+        description:
+          "Smooth scroll parallax, scroll-driven entrance effects, vector line-art animations, and hover transitions.",
+      },
+      {
+        id: "wd-headless",
+        number: "03",
+        title: "Next.js & Headless CMS Architecture",
+        description:
+          "Decoupled web builds powered by Next.js and Headless CMS (Sanity, Strapi, Contentful) for easy client edits.",
+      },
+      {
+        id: "wd-performance",
+        number: "04",
+        title: "Core Web Vitals & Speed Optimization",
+        description:
+          "Achieving 99+ scores on Google PageSpeed Insights through media optimization and serverless rendering.",
+      },
+      {
+        id: "wd-seo",
+        number: "05",
+        title: "Search, AEO & AI Engine Optimization",
+        description:
+          "Rich JSON-LD schema markup, canonical URLs, instant sitemaps, and AI search engine visibility.",
+      },
+      {
+        id: "wd-access",
+        number: "06",
+        title: "WCAG 2.1 AA Accessibility & Contrast",
+        description:
+          "Accessible typography, keyboard navigation, aria-label attributes, and screen-reader support.",
+      },
+      {
+        id: "wd-support",
+        number: "07",
+        title: "Continuous Digital Brand Evolution & Support",
+        description:
+          "Ongoing design refreshes, monthly speed audits, security updates, and conversion rate optimization.",
+      },
+    ],
+    whyUsSubtext:
+      "Our web experience engineering creates websites that wow your visitors visually while outperforming competitors in speed and conversion.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Visual Excellence",
+        capability: "State-of-the-Art Premium Design",
+        godigitifyStandard:
+          "Tailored visual aesthetics featuring vibrant color palettes, modern typography, and glassmorphism.",
+        impactMetric: "Award-Winning UI",
+      },
+      {
+        number: "02",
+        category: "Performance",
+        capability: "99+ Core Web Vitals Score",
+        godigitifyStandard:
+          "Sub-1.0s loading speed across mobile and desktop without sacrificing rich animations or imagery.",
+        impactMetric: "99+ PageSpeed",
+      },
+      {
+        number: "03",
+        category: "Animations",
+        capability: "Ultra-Smooth Spring Physics",
+        godigitifyStandard:
+          "Lag-free Framer Motion animations running at 60FPS on mobile and 120FPS on high-refresh screens.",
+        impactMetric: "60FPS Animations",
+      },
+      {
+        number: "04",
+        category: "Search Visibility",
+        capability: "Local & AI Engine Optimization",
+        godigitifyStandard:
+          "Structured schema engineered to answer queries on ChatGPT, Google AI Overviews, and organic search.",
+        impactMetric: "#1 Organic Reach",
+      },
+      {
+        number: "05",
+        category: "Conversion Rate",
+        capability: "High-Yield Lead Routing",
+        godigitifyStandard:
+          "Frictionless forms and strategic CTAs designed to maximize visitor-to-lead conversion rates.",
+        impactMetric: "+44% Conversions",
+      },
+      {
+        number: "06",
+        category: "Codebase",
+        capability: "Clean Next.js & React Architecture",
+        godigitifyStandard:
+          "Bespoke codebase without third-party page builders or heavy WordPress plugin bloat.",
+        impactMetric: "Zero Code Bloat",
+      },
+    ],
+    whyUsCtaHeading: "Ready to build a stunning web & digital experience?",
+  },
+
+  // 5. Mobile App Development
+  "mobile-apps": {
+    id: "mobile-apps",
+    category: "Services",
+    title: "Mobile Apps",
+    breadcrumbCategory: "Services & Technology",
+    heroHeadline: "Mobile App Development Services (iOS & Android)",
+    heroSubtext1:
+      "Mobile users demand native performance, offline capabilities, instant push notifications, and intuitive gesture navigation.",
+    heroSubtext2:
+      "We design and build high-performance iOS and Android mobile applications using React Native and Flutter, connected to secure cloud backends.",
+    catalogQuestion: "How Can a Mobile App Drive Customer Engagement",
+    catalogSubtext:
+      "A custom mobile app places your brand directly on your customers' home screens, enabling instant push notifications, offline access, biometric security, and higher retention.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "Cross-Platform iOS & Android Codebase",
+        description:
+          "Single React Native / Flutter codebase reducing development costs by 40% while maintaining native 60FPS performance.",
+      },
+      {
+        step: "2.",
+        title: "Biometric Auth & Mobile Security",
+        description:
+          "Face ID, Touch ID, fingerprint authentication, and encrypted local storage for maximum security.",
+      },
+      {
+        step: "3.",
+        title: "Targeted Push Notifications",
+        description:
+          "Firebase and OneSignal push notification triggers driving high re-engagement and timely updates.",
+      },
+      {
+        step: "4.",
+        title: "Offline Data Synchronization",
+        description:
+          "Local SQLite/WatermelonDB storage allowing users to work offline and sync automatically when connected.",
+      },
+      {
+        step: "5.",
+        title: "In-App Payments & Subscriptions",
+        description:
+          "Apple In-App Purchase, Google Play Billing, and Stripe Mobile SDK integration for instant checkout.",
+      },
+      {
+        step: "6.",
+        title: "App Store (iOS & Android) Publishing",
+        description:
+          "Full management of Apple App Store and Google Play Store submission, compliance guidelines, and approvals.",
+      },
+    ],
+    servicesTitle: "Mobile App Development (iOS & Android)",
+    servicesList: [
+      {
+        id: "ma-native",
+        number: "01",
+        title: "Cross-Platform React Native & Flutter Apps",
+        description:
+          "High-performance mobile applications delivering native UI feel and 60FPS fluid animations across iOS & Android.",
+      },
+      {
+        id: "ma-ux",
+        number: "02",
+        title: "Mobile-First UX/UI Design & Micro-Interactions",
+        description:
+          "Thumb-friendly navigation, haptic feedback, dark mode support, and gesture-driven user journeys.",
+      },
+      {
+        id: "ma-push",
+        number: "03",
+        title: "Push Notification & Automated Marketing Hubs",
+        description:
+          "Segmented push messaging pipelines re-engaging users based on behavior, location, and past activity.",
+      },
+      {
+        id: "ma-offline",
+        number: "04",
+        title: "Offline-First Data Storage & Auto-Sync Engine",
+        description:
+          "Robust local database caching ensuring seamless app operation even in remote or low-signal locations.",
+      },
+      {
+        id: "ma-pay",
+        number: "05",
+        title: "In-App Purchases & Apple / Google Pay",
+        description:
+          "Seamless checkout flows supporting Apple Pay, Google Pay, credit cards, and recurring subscriptions.",
+      },
+      {
+        id: "ma-camera",
+        number: "06",
+        title: "Camera, GPS & Device Sensor Integration",
+        description:
+          "Utilizing device hardware: QR code scanning, GPS location tracking, Bluetooth LE, and accelerometer data.",
+      },
+      {
+        id: "ma-store",
+        number: "07",
+        title: "App Store Optimization (ASO) & Maintenance",
+        description:
+          "App Store keyword optimization, crash analytics monitoring, OS update compliance, and version releases.",
+      },
+    ],
+    whyUsSubtext:
+      "Our mobile app engineering delivers 60FPS native performance, rapid app store approvals, and high user retention.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Development Efficiency",
+        capability: "Single Cross-Platform Codebase",
+        godigitifyStandard:
+          "Shared React Native/Flutter codebase cutting build timelines in half without compromising native quality.",
+        impactMetric: "-40% Dev Costs",
+      },
+      {
+        number: "02",
+        category: "Performance",
+        capability: "Native 60FPS Fluid UI",
+        godigitifyStandard:
+          "Hardware-accelerated graphics and smooth gesture transitions providing a buttery-smooth user experience.",
+        impactMetric: "60FPS Native UI",
+      },
+      {
+        number: "03",
+        category: "App Store Approval",
+        capability: "100% Store Compliance Guarantee",
+        godigitifyStandard:
+          "Rigorous adherence to Apple Human Interface Guidelines and Google Material Design for instant store approval.",
+        impactMetric: "100% Store Approval",
+      },
+      {
+        number: "04",
+        category: "Offline Utility",
+        capability: "Offline-First Sync Architecture",
+        godigitifyStandard:
+          "Local storage engines ensuring users never lose input data during spotty cellular coverage.",
+        impactMetric: "Full Offline Mode",
+      },
+      {
+        number: "05",
+        category: "Security",
+        capability: "Biometric & Keychain Encryption",
+        godigitifyStandard:
+          "Hardware-backed secure enclave storage for user tokens, passwords, and biometric auth data.",
+        impactMetric: "FaceID & TouchID",
+      },
+      {
+        number: "06",
+        category: "Analytics",
+        capability: "Crashlytics & Event Telemetry",
+        godigitifyStandard:
+          "Real-time crash reporting and user interaction tracking to fix bugs before users leave negative reviews.",
+        impactMetric: "<0.1% Crash Rate",
+      },
+    ],
+    whyUsCtaHeading: "Ready to build a high-performance mobile app?",
+  },
+
+  // 6. Cloud & Application Modernization
+  "cloud-modernization": {
+    id: "cloud-modernization",
+    category: "Services",
+    title: "Cloud & Modernization",
+    breadcrumbCategory: "Services & Technology",
+    heroHeadline: "Cloud Infrastructure & Application Modernization Services",
+    heroSubtext1:
+      "Legacy servers, monolithic applications, and manual deployments create security vulnerabilities and slow business agility.",
+    heroSubtext2:
+      "We architect, migrate, and modernize enterprise infrastructure on AWS, Google Cloud, and Azure using Kubernetes, serverless backends, and Infrastructure as Code (IaC).",
+    catalogQuestion: "How Can Cloud Modernization Reduce Costs & Improve Speed",
+    catalogSubtext:
+      "Cloud modernization eliminates server maintenance headaches, reduces cloud hosting bills through auto-scaling, improves application uptime to 99.99%, and hardens security.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "AWS, GCP & Azure Cloud Migration",
+        description:
+          "Zero-downtime migration of databases, applications, and storage workloads to tier-1 cloud providers.",
+      },
+      {
+        step: "2.",
+        title: "Kubernetes & Docker Containerization",
+        description:
+          "Microservice containerization enabling elastic auto-scaling during traffic spikes and instant rollbacks.",
+      },
+      {
+        step: "3.",
+        title: "Infrastructure as Code (Terraform)",
+        description:
+          "Automated, repeatable cloud infrastructure deployment scripts preventing configuration drift.",
+      },
+      {
+        step: "4.",
+        title: "Cloud Cost Optimization (FinOps)",
+        description:
+          "Right-sizing instances, serverless architecture, and reserved instance strategies saving 30%-50% on cloud bills.",
+      },
+      {
+        step: "5.",
+        title: "Zero-Downtime CI/CD Pipelines",
+        description:
+          "Automated GitHub Actions and GitLab CI workflows deploying code updates smoothly with instant rollbacks.",
+      },
+      {
+        step: "6.",
+        title: "Disaster Recovery & Backup SLA",
+        description:
+          "Multi-region automated backups, point-in-time recovery, and high-availability failover clusters.",
+      },
+    ],
+    servicesTitle: "Cloud & Application Modernization",
+    servicesList: [
+      {
+        id: "cm-migration",
+        number: "01",
+        title: "Zero-Downtime Cloud Migration (AWS/GCP/Azure)",
+        description:
+          "Structured lift-and-shift or re-architecture migration strategy for legacy databases and applications.",
+      },
+      {
+        id: "cm-k8s",
+        number: "02",
+        title: "Kubernetes Orchestration & Containerization",
+        description:
+          "EKS/GKE cluster setup, Docker containerization, ingress controllers, and auto-scaling rules.",
+      },
+      {
+        id: "cm-iac",
+        number: "03",
+        title: "Terraform Infrastructure as Code (IaC)",
+        description:
+          "Declarative cloud infrastructure automation ensuring 100% version-controlled, reproducible environments.",
+      },
+      {
+        id: "cm-finops",
+        number: "04",
+        title: "Cloud Cost Optimization & FinOps Audits",
+        description:
+          "Identifying idle resources, optimizing storage tiers, and restructuring cloud architecture to cut hosting costs.",
+      },
+      {
+        id: "cm-cicd",
+        number: "05",
+        title: "Automated CI/CD Pipeline Engineering",
+        description:
+          "Automated testing, security scanning, and deployment pipelines for zero-downtime application releases.",
+      },
+      {
+        id: "cm-dr",
+        number: "06",
+        title: "Multi-Region Disaster Recovery & Backup Systems",
+        description:
+          "Cross-region replication, automated failover DNS, and low RPO/RTO disaster recovery planning.",
+      },
+      {
+        id: "cm-sec",
+        number: "07",
+        title: "Cloud Security & Compliance Hardening",
+        description:
+          "IAM role restriction, VPC network isolation, WAF configuration, and continuous compliance monitoring.",
+      },
+    ],
+    whyUsSubtext:
+      "Our cloud modernization engineering eliminates server downtime, cuts cloud hosting costs, and accelerates deployment frequency.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Cloud Bill",
+        capability: "30%-50% Cloud Cost Reduction",
+        godigitifyStandard:
+          "FinOps optimization replacing over-provisioned servers with elastic serverless and auto-scaling resources.",
+        impactMetric: "-40% Cloud Spend",
+      },
+      {
+        number: "02",
+        category: "Uptime",
+        capability: "99.99% High Availability SLA",
+        godigitifyStandard:
+          "Multi-zone Kubernetes clusters ensuring uninterrupted service even if a data center experiences an outage.",
+        impactMetric: "99.99% Uptime",
+      },
+      {
+        number: "03",
+        category: "Deployments",
+        capability: "Zero-Downtime CI/CD Releases",
+        godigitifyStandard:
+          "Blue-green and canary deployment strategies deploying updates with zero service interruption.",
+        impactMetric: "Zero-Downtime Deploy",
+      },
+      {
+        number: "04",
+        category: "Automation",
+        capability: "100% Infrastructure as Code",
+        godigitifyStandard:
+          "Terraform scripts managing all cloud infrastructure for complete auditability and instant staging setup.",
+        impactMetric: "100% IaC Managed",
+      },
+      {
+        number: "05",
+        category: "Recovery",
+        capability: "Sub-15 Minute RPO / RTO",
+        godigitifyStandard:
+          "Automated point-in-time database backups and instant DNS failover during emergencies.",
+        impactMetric: "<15 Min Recovery",
+      },
+      {
+        number: "06",
+        category: "Security",
+        capability: "SOC2 & ISO Cloud Compliance",
+        godigitifyStandard:
+          "WAF protection, KMS encryption at rest, and strict VPC network isolation protecting all assets.",
+        impactMetric: "Bank-Grade Cloud",
+      },
+    ],
+    whyUsCtaHeading: "Ready to modernize your cloud infrastructure?",
+  },
+
+  // 7. Data Engineering & Analytics
+  "data-analytics": {
+    id: "data-analytics",
+    category: "Services",
+    title: "Data & Analytics",
+    breadcrumbCategory: "Services & Technology",
+    heroHeadline: "Data Engineering & Business Analytics Services",
+    heroSubtext1:
+      "Organizations generate massive volumes of data across CRMs, ERPs, websites, and databases, but struggle to extract actionable insights.",
+    heroSubtext2:
+      "We architect cloud data warehouses (Snowflake, BigQuery), automated ETL/ELT pipelines, real-time analytics dashboards, and predictive reporting suites.",
+    catalogQuestion: "How Can Data Engineering Drive Smart Business Decisions",
+    catalogSubtext:
+      "A modern data stack consolidates siloed company data into a single source of truth, automates executive reporting, and uncovers hidden revenue opportunities.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "Unified Cloud Data Warehouse",
+        description:
+          "Consolidating all business data into Snowflake, BigQuery, or Databricks for fast, centralized reporting.",
+      },
+      {
+        step: "2.",
+        title: "Automated ETL/ELT Pipelines",
+        description:
+          "dbt, Fivetran, and Airflow pipelines extracting data from raw sources and cleaning it for analysis.",
+      },
+      {
+        step: "3.",
+        title: "Real-Time BI Dashboards",
+        description:
+          "Interactive Tableau, PowerBI, and Looker dashboards providing real-time visibility into KPIs and revenue.",
+      },
+      {
+        step: "4.",
+        title: "Predictive Analytics & Customer Insights",
+        description:
+          "Customer lifetime value (LTV) models, cohort retention analysis, and automated churn risk alerts.",
+      },
+      {
+        step: "5.",
+        title: "Data Governance & Quality Controls",
+        description:
+          "Automated data testing, schema validation, and access control policies ensuring 100% data accuracy.",
+      },
+      {
+        step: "6.",
+        title: "Embedded Analytics for Software",
+        description:
+          "Embedding interactive analytics charts and exportable PDF reports directly into your customer-facing SaaS apps.",
+      },
+    ],
+    servicesTitle: "Data Engineering & Analytics",
+    servicesList: [
+      {
+        id: "da-warehouse",
+        number: "01",
+        title: "Snowflake & BigQuery Data Warehouse Architecture",
+        description:
+          "Designing high-performance, cost-effective data warehouses capable of querying terabytes in seconds.",
+      },
+      {
+        id: "da-pipeline",
+        number: "02",
+        title: "Automated ETL/ELT Pipeline Engineering",
+        description:
+          "Building robust data pipelines with Apache Airflow, dbt, and Kafka for real-time streaming data ingestion.",
+      },
+      {
+        id: "da-bi",
+        number: "03",
+        title: "Executive Business Intelligence (BI) Dashboards",
+        description:
+          "Custom interactive dashboards in Tableau, PowerBI, or Looker tailored for CEOs, CFOs, and operations managers.",
+      },
+      {
+        id: "da-embedded",
+        number: "04",
+        title: "Embedded Analytics for SaaS & Portals",
+        description:
+          "Embedding white-labeled charts and exportable reporting tools into your customer web applications.",
+      },
+      {
+        id: "da-predictive",
+        number: "05",
+        title: "Predictive Modeling & Cohort Analytics",
+        description:
+          "Statistical modeling analyzing customer behavior, sales conversion velocity, and financial forecasts.",
+      },
+      {
+        id: "da-quality",
+        number: "06",
+        title: "Data Quality Audits & Governance Rules",
+        description:
+          "Implementing Great Expectations data testing to detect broken records before they affect reports.",
+      },
+      {
+        id: "da-api",
+        number: "07",
+        title: "Real-Time Data Streaming & Event Hubs",
+        description:
+          "Kafka and AWS Kinesis pipelines streaming live event data for instant operational monitoring.",
+      },
+    ],
+    whyUsSubtext:
+      "Our data engineering transforms messy, disconnected data into automated BI dashboards and accurate financial insights.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Query Speed",
+        capability: "Sub-Second Data Warehouse Queries",
+        godigitifyStandard:
+          "Optimized clustering and column-store indexing allowing complex queries across millions of rows in seconds.",
+        impactMetric: "<1.0s Query Speed",
+      },
+      {
+        number: "02",
+        category: "Data Accuracy",
+        capability: "100% Automated Data Quality Testing",
+        godigitifyStandard:
+          "Automated dbt testing preventing null values, duplicates, or corrupted data from entering reporting tools.",
+        impactMetric: "Zero Data Corruption",
+      },
+      {
+        number: "03",
+        category: "Automation",
+        capability: "Automated Executive Reporting",
+        godigitifyStandard:
+          "Eliminating manual Excel compiling with scheduled daily email reports and live interactive dashboards.",
+        impactMetric: "-100% Manual Work",
+      },
+      {
+        number: "04",
+        category: "Security",
+        capability: "Role-Based Data Access Controls",
+        godigitifyStandard:
+          "Column and row-level security policy enforcement ensuring managers only see data authorized for their team.",
+        impactMetric: "100% RBAC Secured",
+      },
+      {
+        number: "05",
+        category: "Real-Time Sync",
+        capability: "Sub-Minute Streaming Pipelines",
+        godigitifyStandard:
+          "Low-latency streaming ingestion updating dashboard metrics almost instantly as sales happen.",
+        impactMetric: "Real-Time Metrics",
+      },
+      {
+        number: "06",
+        category: "Cost Control",
+        capability: "Snowflake & BigQuery Cost Optimization",
+        godigitifyStandard:
+          "Warehouse auto-suspend and query tuning preventing surprise cloud data warehouse bills.",
+        impactMetric: "Controlled Data Spend",
+      },
+    ],
+    whyUsCtaHeading: "Ready to build a unified cloud data warehouse?",
+  },
+
+  // 8. Cybersecurity & Digital Trust
+  cybersecurity: {
+    id: "cybersecurity",
+    category: "Services",
+    title: "Cybersecurity & Trust",
+    breadcrumbCategory: "Services & Technology",
+    heroHeadline: "Cybersecurity & Digital Trust Engineering Services",
+    heroSubtext1:
+      "Cyber threats, data breaches, and strict compliance regulations require proactive security engineering across all web systems and APIs.",
+    heroSubtext2:
+      "We provide end-to-end cybersecurity services: penetration testing, vulnerability remediation, SOC2/ISO27001 readiness, Web Application Firewall (WAF) setup, and zero-trust auth.",
+    catalogQuestion: "How Can Cybersecurity Protect Your Revenue & Reputation",
+    catalogSubtext:
+      "A single security breach can destroy customer trust and incur massive regulatory fines. Proactive security engineering protects your IP, safeguards customer data, and satisfies enterprise procurement.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "Penetration Testing & Audits",
+        description:
+          "Rigorous ethical hacking audits uncovering vulnerabilities in web applications, APIs, and cloud infrastructure.",
+      },
+      {
+        step: "2.",
+        title: "SOC2 & ISO27001 Audit Readiness",
+        description:
+          "Implementing security controls, access policies, and audit logging required for enterprise SOC2 Type II compliance.",
+      },
+      {
+        step: "3.",
+        title: "Web Application Firewall (WAF)",
+        description:
+          "Cloudflare / AWS WAF setup blocking OWASP Top 10 threats, SQL injection, cross-site scripting (XSS), and DDOS attacks.",
+      },
+      {
+        step: "4.",
+        title: "Zero-Trust Identity & MFA",
+        description:
+          "Hardware-backed multi-factor authentication (FIDO2/WebAuthn), OAuth2/SAML SSO, and session security.",
+      },
+      {
+        step: "5.",
+        title: "End-to-End Data Encryption",
+        description:
+          "AES-256 encryption for stored database records and TLS 1.3 encryption for all data in transit.",
+      },
+      {
+        step: "6.",
+        title: "24/7 Security Event Monitoring",
+        description:
+          "Continuous log aggregation, intrusion detection alerts, and rapid incident response protocols.",
+      },
+    ],
+    servicesTitle: "Cybersecurity & Digital Trust",
+    servicesList: [
+      {
+        id: "cy-pentest",
+        number: "01",
+        title: "Web Application & API Penetration Testing",
+        description:
+          "Comprehensive security assessments probing for authentication bypasses, data exposure, and code flaws.",
+      },
+      {
+        id: "cy-soc2",
+        number: "02",
+        title: "SOC2 Type II & ISO 27001 Compliance Setup",
+        description:
+          "Guiding tech companies through security policy creation, access reviews, and auditor evidence gathering.",
+      },
+      {
+        id: "cy-waf",
+        number: "03",
+        title: "Cloud WAF & DDOS Protection Engineering",
+        description:
+          "Configuring Cloudflare Enterprise / AWS WAF rules to block malicious bot traffic and automated brute-force attacks.",
+      },
+      {
+        id: "cy-iam",
+        number: "04",
+        title: "Zero-Trust Identity & Access Management (IAM)",
+        description:
+          "Enforcing least-privilege IAM policies, automated credential rotation, and multi-factor authentication.",
+      },
+      {
+        id: "cy-encryption",
+        number: "05",
+        title: "Database Encryption & Key Management (KMS)",
+        description:
+          "Implementing field-level database encryption, hardware key management, and zero-knowledge data stores.",
+      },
+      {
+        id: "cy-siem",
+        number: "06",
+        title: "SIEM Log Aggregation & Threat Monitoring",
+        description:
+          "Centralized security event logging (Datadog, Splunk) with real-time alert triggers for suspicious activity.",
+      },
+      {
+        id: "cy-incident",
+        number: "07",
+        title: "Incident Response & Vulnerability Patching",
+        description:
+          "Rapid emergency response, vulnerability patch deployment, and post-incident root cause reporting.",
+      },
+    ],
+    whyUsSubtext:
+      "Our cybersecurity engineering protects your business against modern cyber threats and satisfies enterprise compliance requirements.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Threat Defense",
+        capability: "100% OWASP Top 10 Protection",
+        godigitifyStandard:
+          "WAF rules and code hardening preventing SQLi, XSS, CSRF, and broken authentication attacks.",
+        impactMetric: "100% OWASP Protected",
+      },
+      {
+        number: "02",
+        category: "Compliance",
+        capability: "Fast-Track SOC2 Type II Readiness",
+        godigitifyStandard:
+          "Turnkey security policies and automated evidence collection reducing SOC2 preparation time by 60%.",
+        impactMetric: "-60% SOC2 Prep Time",
+      },
+      {
+        number: "03",
+        category: "Data Security",
+        capability: "AES-256 & TLS 1.3 Encryption",
+        godigitifyStandard:
+          "Hardware KMS key management ensuring all customer data remains unreadable if stolen.",
+        impactMetric: "Bank-Grade Encryption",
+      },
+      {
+        number: "04",
+        category: "Auth Security",
+        capability: "Zero-Trust FIDO2 / WebAuthn MFA",
+        godigitifyStandard:
+          "Phishing-resistant multi-factor authentication protecting admin accounts against credential theft.",
+        impactMetric: "Phishing-Proof MFA",
+      },
+      {
+        number: "05",
+        category: "DDOS Resilience",
+        capability: "Unlimited Layer 7 DDOS Mitigation",
+        godigitifyStandard:
+          "Cloud edge scrubbing network absorbing multi-gigabit denial of service attacks without downtime.",
+        impactMetric: "100% DDOS Scrubbed",
+      },
+      {
+        number: "06",
+        category: "Audit Assurance",
+        capability: "Detailed Penetration Audit Reports",
+        godigitifyStandard:
+          "Comprehensive executive & technical vulnerability reports ready for enterprise customer reviews.",
+        impactMetric: "Enterprise Approved",
+      },
+    ],
+    whyUsCtaHeading: "Ready to harden your cybersecurity & achieve compliance?",
+  },
+};
+
+export const DEFAULT_SERVICE_KEY = "ai-automation";
+
+export function getServiceContent(key: string): ServiceContent {
+  const normalizedKey = key.replace("#", "").toLowerCase();
+  return SERVICES_CONTENT_MAP[normalizedKey] || SERVICES_CONTENT_MAP[DEFAULT_SERVICE_KEY];
+}
