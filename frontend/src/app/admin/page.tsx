@@ -70,12 +70,27 @@ export default function AdminPage() {
   const [inquiryFilter, setInquiryFilter] = useState<string>("ALL");
   const [bookingFilter, setBookingFilter] = useState<string>("ALL");
 
+  // Helper to remove any legacy mock items
+  const cleanLegacyMock = <T extends { id: string }>(items: T[]): T[] => {
+    return items.filter(
+      (item) =>
+        !item.id.startsWith("inq_6721") &&
+        !item.id.startsWith("bk_6721") &&
+        !item.id.startsWith("proj_6721") &&
+        !item.id.startsWith("sub_6721") &&
+        !item.id.startsWith("app_6721")
+    );
+  };
+
   // State Data with LocalStorage Persistence
   const [inquiries, setInquiries] = useState<AdminInquiry[]>(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("godigitify_admin_inquiries");
       if (saved) {
-        try { return JSON.parse(saved); } catch {}
+        try {
+          const parsed = JSON.parse(saved);
+          return cleanLegacyMock<AdminInquiry>(parsed);
+        } catch {}
       }
     }
     return INITIAL_INQUIRIES;
@@ -85,7 +100,10 @@ export default function AdminPage() {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("godigitify_admin_bookings");
       if (saved) {
-        try { return JSON.parse(saved); } catch {}
+        try {
+          const parsed = JSON.parse(saved);
+          return cleanLegacyMock<AdminBooking>(parsed);
+        } catch {}
       }
     }
     return INITIAL_BOOKINGS;
@@ -95,7 +113,10 @@ export default function AdminPage() {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("godigitify_admin_projects");
       if (saved) {
-        try { return JSON.parse(saved); } catch {}
+        try {
+          const parsed = JSON.parse(saved);
+          return cleanLegacyMock<AdminProject>(parsed);
+        } catch {}
       }
     }
     return INITIAL_PROJECTS;
@@ -105,7 +126,10 @@ export default function AdminPage() {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("godigitify_admin_subscribers");
       if (saved) {
-        try { return JSON.parse(saved); } catch {}
+        try {
+          const parsed = JSON.parse(saved);
+          return cleanLegacyMock<AdminSubscriber>(parsed);
+        } catch {}
       }
     }
     return INITIAL_SUBSCRIBERS;
@@ -125,7 +149,10 @@ export default function AdminPage() {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("godigitify_admin_applications");
       if (saved) {
-        try { return JSON.parse(saved); } catch {}
+        try {
+          const parsed = JSON.parse(saved);
+          return cleanLegacyMock<AdminApplication>(parsed);
+        } catch {}
       }
     }
     return INITIAL_APPLICATIONS;
@@ -142,6 +169,33 @@ export default function AdminPage() {
       localStorage.setItem("godigitify_admin_applications", JSON.stringify(applications));
     }
   }, [inquiries, bookings, projects, subscribers, jobs, applications]);
+
+  // Real-time listener for submissions from /contact, /get-started, /careers across tabs
+  useEffect(() => {
+    const handleDataUpdate = () => {
+      try {
+        const inq = localStorage.getItem("godigitify_admin_inquiries");
+        if (inq) setInquiries(cleanLegacyMock(JSON.parse(inq)));
+        const bk = localStorage.getItem("godigitify_admin_bookings");
+        if (bk) setBookings(cleanLegacyMock(JSON.parse(bk)));
+        const pr = localStorage.getItem("godigitify_admin_projects");
+        if (pr) setProjects(cleanLegacyMock(JSON.parse(pr)));
+        const sb = localStorage.getItem("godigitify_admin_subscribers");
+        if (sb) setSubscribers(cleanLegacyMock(JSON.parse(sb)));
+        const ap = localStorage.getItem("godigitify_admin_applications");
+        if (ap) setApplications(cleanLegacyMock(JSON.parse(ap)));
+      } catch (e) {
+        console.error("Failed to reload admin state from storage:", e);
+      }
+    };
+
+    window.addEventListener("godigitify_data_changed", handleDataUpdate);
+    window.addEventListener("storage", handleDataUpdate);
+    return () => {
+      window.removeEventListener("godigitify_data_changed", handleDataUpdate);
+      window.removeEventListener("storage", handleDataUpdate);
+    };
+  }, []);
 
   // Modals & Sheets
   const [selectedInquiry, setSelectedInquiry] = useState<AdminInquiry | null>(null);
@@ -864,53 +918,63 @@ export default function AdminPage() {
                   </div>
 
                   <div className="divide-y divide-neutral-100">
-                    {inquiries.slice(0, 4).map((inq) => (
-                      <div
-                        key={inq.id}
-                        onClick={() => {
-                          setSelectedInquiry(inq);
-                          setCrmNoteDraft(inq.notes || "");
-                        }}
-                        className="py-3.5 flex items-center justify-between hover:bg-purple-50/40 -mx-2 px-3 rounded-xl cursor-pointer transition-colors"
-                      >
-                        <div className="flex items-center gap-3.5">
-                          <div className="w-9 h-9 rounded-full bg-[#47216B]/10 border border-[#47216B]/20 flex items-center justify-center font-bold text-xs text-[#47216B]">
-                            {inq.firstName[0]}
-                            {inq.lastName[0] || ""}
-                          </div>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="text-xs font-bold text-neutral-900">
-                                {inq.firstName} {inq.lastName}
-                              </span>
-                              {inq.company && (
-                                <span className="text-[11px] text-neutral-500 font-medium">
-                                  &bull; {inq.company}
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-[11px] text-neutral-500 truncate max-w-sm sm:max-w-md">
-                              {inq.message}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-3">
-                          <span
-                            className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
-                              inq.status === "PENDING"
-                                ? "bg-amber-50 text-amber-800 border border-amber-200"
-                                : inq.status === "IN_REVIEW"
-                                ? "bg-purple-50 text-[#47216B] border border-purple-200"
-                                : "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                            }`}
-                          >
-                            {inq.status.replace("_", " ")}
-                          </span>
-                          <ChevronRight className="w-4 h-4 text-neutral-400" />
-                        </div>
+                    {inquiries.length === 0 ? (
+                      <div className="py-10 text-center text-neutral-400">
+                        <Inbox className="w-8 h-8 mx-auto text-neutral-300 mb-2" />
+                        <p className="text-sm font-semibold text-neutral-700">No customer enquiries yet</p>
+                        <p className="text-xs text-neutral-400 mt-0.5">
+                          Queries submitted through the /contact page will appear here instantly.
+                        </p>
                       </div>
-                    ))}
+                    ) : (
+                      inquiries.slice(0, 4).map((inq) => (
+                        <div
+                          key={inq.id}
+                          onClick={() => {
+                            setSelectedInquiry(inq);
+                            setCrmNoteDraft(inq.notes || "");
+                          }}
+                          className="py-3.5 flex items-center justify-between hover:bg-purple-50/40 -mx-2 px-3 rounded-xl cursor-pointer transition-colors"
+                        >
+                          <div className="flex items-center gap-3.5">
+                            <div className="w-9 h-9 rounded-full bg-[#47216B]/10 border border-[#47216B]/20 flex items-center justify-center font-bold text-xs text-[#47216B]">
+                              {inq.firstName[0]}
+                              {inq.lastName[0] || ""}
+                            </div>
+                            <div>
+                              <div className="flex items-center gap-2">
+                                <span className="text-xs font-bold text-neutral-900">
+                                  {inq.firstName} {inq.lastName}
+                                </span>
+                                {inq.company && (
+                                  <span className="text-[11px] text-neutral-500 font-medium">
+                                    &bull; {inq.company}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-[11px] text-neutral-500 truncate max-w-sm sm:max-w-md">
+                                {inq.message}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-3">
+                            <span
+                              className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
+                                inq.status === "PENDING"
+                                  ? "bg-amber-50 text-amber-800 border border-amber-200"
+                                  : inq.status === "IN_REVIEW"
+                                  ? "bg-purple-50 text-[#47216B] border border-purple-200"
+                                  : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                              }`}
+                            >
+                              {inq.status.replace("_", " ")}
+                            </span>
+                            <ChevronRight className="w-4 h-4 text-neutral-400" />
+                          </div>
+                        </div>
+                      ))
+                    )}
                   </div>
                 </div>
 
@@ -1182,76 +1246,86 @@ export default function AdminPage() {
 
               {/* Booking Cards Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {filteredBookings.map((bk) => (
-                  <div
-                    key={bk.id}
-                    className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-md transition-all space-y-4"
-                  >
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <h3 className="text-sm font-bold text-neutral-900">{bk.fullName}</h3>
-                        <p className="text-xs text-neutral-500">{bk.email}</p>
-                      </div>
-                      <span
-                        className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase ${
-                          bk.status === "CONFIRMED"
-                            ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                            : bk.status === "COMPLETED"
-                            ? "bg-purple-50 text-[#47216B] border border-purple-200"
-                            : "bg-amber-50 text-amber-800 border border-amber-200"
-                        }`}
-                      >
-                        {bk.status}
-                      </span>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-purple-50/50 border border-purple-100 space-y-1.5 text-xs">
-                      <div className="font-bold text-[#47216B]">{bk.serviceType}</div>
-                      <div className="flex items-center gap-2 text-neutral-600">
-                        <Clock className="w-3.5 h-3.5 text-[#47216B]" />
-                        <span>{bk.timeSlot}</span>
-                      </div>
-                      <div className="text-neutral-600">
-                        Date:{" "}
-                        <span className="text-neutral-900 font-semibold">
-                          {new Date(bk.preferredDate).toLocaleDateString()}
+                {filteredBookings.length === 0 ? (
+                  <div className="col-span-full py-12 text-center text-neutral-400 bg-white rounded-2xl border border-neutral-200">
+                    <Calendar className="w-10 h-10 mx-auto text-neutral-300 mb-2" />
+                    <p className="font-semibold text-neutral-700">No consultation bookings yet</p>
+                    <p className="text-xs text-neutral-400 mt-1">
+                      Bookings scheduled by clients will automatically show up here.
+                    </p>
+                  </div>
+                ) : (
+                  filteredBookings.map((bk) => (
+                    <div
+                      key={bk.id}
+                      className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-md transition-all space-y-4"
+                    >
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <h3 className="text-sm font-bold text-neutral-900">{bk.fullName}</h3>
+                          <p className="text-xs text-neutral-500">{bk.email}</p>
+                        </div>
+                        <span
+                          className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase ${
+                            bk.status === "CONFIRMED"
+                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                              : bk.status === "COMPLETED"
+                              ? "bg-purple-50 text-[#47216B] border border-purple-200"
+                              : "bg-amber-50 text-amber-800 border border-amber-200"
+                          }`}
+                        >
+                          {bk.status}
                         </span>
                       </div>
-                    </div>
 
-                    {bk.notes && (
-                      <p className="text-xs text-neutral-600 italic border-l-2 border-[#47216B] pl-2.5">
-                        &ldquo;{bk.notes}&rdquo;
-                      </p>
-                    )}
+                      <div className="p-3.5 rounded-xl bg-purple-50/50 border border-purple-100 space-y-1.5 text-xs">
+                        <div className="font-bold text-[#47216B]">{bk.serviceType}</div>
+                        <div className="flex items-center gap-2 text-neutral-600">
+                          <Clock className="w-3.5 h-3.5 text-[#47216B]" />
+                          <span>{bk.timeSlot}</span>
+                        </div>
+                        <div className="text-neutral-600">
+                          Date:{" "}
+                          <span className="text-neutral-900 font-semibold">
+                            {new Date(bk.preferredDate).toLocaleDateString()}
+                          </span>
+                        </div>
+                      </div>
 
-                    <div className="pt-2 flex items-center gap-2">
-                      {bk.status !== "CONFIRMED" && (
-                        <button
-                          onClick={() => handleUpdateBookingStatus(bk.id, "CONFIRMED")}
-                          className="flex-1 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
-                        >
-                          Confirm
-                        </button>
+                      {bk.notes && (
+                        <p className="text-xs text-neutral-600 italic border-l-2 border-[#47216B] pl-2.5">
+                          &ldquo;{bk.notes}&rdquo;
+                        </p>
                       )}
-                      {bk.status !== "COMPLETED" && (
+
+                      <div className="pt-2 flex items-center gap-2">
+                        {bk.status !== "CONFIRMED" && (
+                          <button
+                            onClick={() => handleUpdateBookingStatus(bk.id, "CONFIRMED")}
+                            className="flex-1 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
+                          >
+                            Confirm
+                          </button>
+                        )}
+                        {bk.status !== "COMPLETED" && (
+                          <button
+                            onClick={() => handleUpdateBookingStatus(bk.id, "COMPLETED")}
+                            className="flex-1 py-2 rounded-lg bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
+                          >
+                            Mark Completed
+                          </button>
+                        )}
                         <button
-                          onClick={() => handleUpdateBookingStatus(bk.id, "COMPLETED")}
-                          className="flex-1 py-2 rounded-lg bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
+                          onClick={() => handleDeleteBooking(bk.id)}
+                          className="p-2 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                          title="Remove booking"
                         >
-                          Mark Completed
+                          <Trash2 className="w-4 h-4" />
                         </button>
-                      )}
-                      <button
-                        onClick={() => handleDeleteBooking(bk.id)}
-                        className="p-2 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                        title="Remove booking"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
             </div>
           )}
@@ -1276,72 +1350,82 @@ export default function AdminPage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {projects.map((proj) => (
-                  <div
-                    key={proj.id}
-                    className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-md transition-all space-y-4"
-                  >
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <h3 className="text-base font-bold text-neutral-900">{proj.name}</h3>
-                        <p className="text-xs text-[#47216B] font-mono font-medium">
-                          {proj.subdomain}.godigitify.app
-                        </p>
-                      </div>
-                      <span
-                        className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase ${
-                          proj.status === "DEPLOYED"
-                            ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                            : "bg-sky-50 text-sky-800 border border-sky-200"
-                        }`}
-                      >
-                        {proj.status}
-                      </span>
-                    </div>
-
-                    <div className="space-y-1.5 text-xs text-neutral-600 bg-neutral-50 p-3 rounded-xl border border-neutral-200/60">
-                      <div>
-                        Goal: <span className="text-neutral-900 font-semibold">{proj.goal}</span>
-                      </div>
-                      <div>
-                        Template: <span className="text-[#47216B] font-mono font-medium">{proj.template}</span>
-                      </div>
-                      {proj.customDomain && (
-                        <div>
-                          Custom: <span className="text-emerald-700 font-mono font-semibold">{proj.customDomain}</span>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="pt-2 border-t border-neutral-100 flex items-center justify-between">
-                      <button
-                        onClick={() => handleToggleProjectStatus(proj.id)}
-                        className="text-[11px] font-semibold text-neutral-600 hover:text-neutral-900 cursor-pointer"
-                      >
-                        Status: {proj.status === "DEPLOYED" ? "Pause" : "Deploy"}
-                      </button>
-
-                      <div className="flex items-center gap-3">
-                        <a
-                          href={`https://${proj.subdomain}.godigitify.app`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#47216B] hover:underline"
-                        >
-                          <span>Open Studio</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                        <button
-                          onClick={() => handleDeleteProject(proj.id)}
-                          className="text-neutral-400 hover:text-rose-600 cursor-pointer"
-                          title="Delete workspace"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
+                {projects.length === 0 ? (
+                  <div className="col-span-full py-12 text-center text-neutral-400 bg-white rounded-2xl border border-neutral-200">
+                    <FolderKanban className="w-10 h-10 mx-auto text-neutral-300 mb-2" />
+                    <p className="font-semibold text-neutral-700">No project workspaces created yet</p>
+                    <p className="text-xs text-neutral-400 mt-1">
+                      Projects launched from the /get-started onboarding flow will show up here.
+                    </p>
                   </div>
-                ))}
+                ) : (
+                  projects.map((proj) => (
+                    <div
+                      key={proj.id}
+                      className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-md transition-all space-y-4"
+                    >
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <h3 className="text-base font-bold text-neutral-900">{proj.name}</h3>
+                          <p className="text-xs text-[#47216B] font-mono font-medium">
+                            {proj.subdomain}.godigitify.app
+                          </p>
+                        </div>
+                        <span
+                          className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase ${
+                            proj.status === "DEPLOYED"
+                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                              : "bg-sky-50 text-sky-800 border border-sky-200"
+                          }`}
+                        >
+                          {proj.status}
+                        </span>
+                      </div>
+
+                      <div className="space-y-1.5 text-xs text-neutral-600 bg-neutral-50 p-3 rounded-xl border border-neutral-200/60">
+                        <div>
+                          Goal: <span className="text-neutral-900 font-semibold">{proj.goal}</span>
+                        </div>
+                        <div>
+                          Template: <span className="text-[#47216B] font-mono font-medium">{proj.template}</span>
+                        </div>
+                        {proj.customDomain && (
+                          <div>
+                            Custom: <span className="text-emerald-700 font-mono font-semibold">{proj.customDomain}</span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="pt-2 border-t border-neutral-100 flex items-center justify-between">
+                        <button
+                          onClick={() => handleToggleProjectStatus(proj.id)}
+                          className="text-[11px] font-semibold text-neutral-600 hover:text-neutral-900 cursor-pointer"
+                        >
+                          Status: {proj.status === "DEPLOYED" ? "Pause" : "Deploy"}
+                        </button>
+
+                        <div className="flex items-center gap-3">
+                          <a
+                            href={`https://${proj.subdomain}.godigitify.app`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#47216B] hover:underline"
+                          >
+                            <span>Open Studio</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                          <button
+                            onClick={() => handleDeleteProject(proj.id)}
+                            className="text-neutral-400 hover:text-rose-600 cursor-pointer"
+                            title="Delete workspace"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           )}
@@ -1387,52 +1471,64 @@ export default function AdminPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-neutral-100">
-                    {subscribers.map((sub) => (
-                      <tr key={sub.id} className="hover:bg-purple-50/30">
-                        <td className="py-3.5 px-5 font-mono text-neutral-900 font-bold">
-                          {sub.email}
-                        </td>
-                        <td className="py-3.5 px-4">
-                          <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-purple-50 text-[#47216B] border border-purple-200">
-                            {sub.source}
-                          </span>
-                        </td>
-                        <td className="py-3.5 px-4">
-                          <span
-                            className={`inline-flex items-center gap-1.5 text-xs font-bold ${
-                              sub.isActive ? "text-emerald-700" : "text-neutral-400"
-                            }`}
-                          >
-                            <span
-                              className={`w-2 h-2 rounded-full ${
-                                sub.isActive ? "bg-emerald-500" : "bg-neutral-300"
-                              }`}
-                            />
-                            {sub.isActive ? "Active" : "Unsubscribed"}
-                          </span>
-                        </td>
-                        <td className="py-3.5 px-4 text-neutral-500">
-                          {new Date(sub.createdAt).toLocaleDateString()}
-                        </td>
-                        <td className="py-3.5 px-5 text-right">
-                          <div className="flex items-center justify-end gap-2">
-                            <button
-                              onClick={() => handleToggleSubscriber(sub.id)}
-                              className="px-2.5 py-1 rounded bg-neutral-100 hover:bg-neutral-200 text-[11px] font-semibold text-neutral-700 cursor-pointer"
-                            >
-                              {sub.isActive ? "Deactivate" : "Activate"}
-                            </button>
-                            <button
-                              onClick={() => handleDeleteSubscriber(sub.id)}
-                              className="p-1 rounded text-neutral-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
-                              title="Delete"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
+                    {subscribers.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} className="py-12 text-center text-neutral-400">
+                          <Mail className="w-8 h-8 mx-auto text-neutral-300 mb-2" />
+                          <p className="text-sm font-semibold text-neutral-700">No newsletter subscribers yet</p>
+                          <p className="text-xs text-neutral-400 mt-0.5">
+                            Opt-ins from the website footer and publications will appear here.
+                          </p>
                         </td>
                       </tr>
-                    ))}
+                    ) : (
+                      subscribers.map((sub) => (
+                        <tr key={sub.id} className="hover:bg-purple-50/30">
+                          <td className="py-3.5 px-5 font-mono text-neutral-900 font-bold">
+                            {sub.email}
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-purple-50 text-[#47216B] border border-purple-200">
+                              {sub.source}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <span
+                              className={`inline-flex items-center gap-1.5 text-xs font-bold ${
+                                sub.isActive ? "text-emerald-700" : "text-neutral-400"
+                              }`}
+                            >
+                              <span
+                                className={`w-2 h-2 rounded-full ${
+                                  sub.isActive ? "bg-emerald-500" : "bg-neutral-300"
+                                }`}
+                              />
+                              {sub.isActive ? "Active" : "Unsubscribed"}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4 text-neutral-500">
+                            {new Date(sub.createdAt).toLocaleDateString()}
+                          </td>
+                          <td className="py-3.5 px-5 text-right">
+                            <div className="flex items-center justify-end gap-2">
+                              <button
+                                onClick={() => handleToggleSubscriber(sub.id)}
+                                className="px-2.5 py-1 rounded bg-neutral-100 hover:bg-neutral-200 text-[11px] font-semibold text-neutral-700 cursor-pointer"
+                              >
+                                {sub.isActive ? "Deactivate" : "Activate"}
+                              </button>
+                              <button
+                                onClick={() => handleDeleteSubscriber(sub.id)}
+                                className="p-1 rounded text-neutral-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                                title="Delete"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
+                    )}
                   </tbody>
                 </table>
               </div>
@@ -1493,45 +1589,57 @@ export default function AdminPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-neutral-100">
-                    {applications.map((app) => (
-                      <tr
-                        key={app.id}
-                        onClick={() => setSelectedApp(app)}
-                        className="hover:bg-purple-50/30 cursor-pointer"
-                      >
-                        <td className="py-3.5 px-5">
-                          <div className="font-bold text-neutral-900">{app.fullName}</div>
-                          <div className="text-[11px] text-neutral-500">{app.email}</div>
-                        </td>
-                        <td className="py-3.5 px-4 text-neutral-800 font-semibold">
-                          {app.jobTitle}
-                        </td>
-                        <td className="py-3.5 px-4 text-neutral-600">{app.experienceYears}</td>
-                        <td className="py-3.5 px-4">
-                          <span
-                            className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase ${
-                              app.status === "INTERVIEW"
-                                ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                                : "bg-purple-50 text-[#47216B] border border-purple-200"
-                            }`}
-                          >
-                            {app.status}
-                          </span>
-                        </td>
-                        <td className="py-3.5 px-5 text-right">
-                          <a
-                            href={app.linkedinUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 font-bold text-[#47216B] hover:underline"
-                          >
-                            <span>Profile</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
+                    {applications.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} className="py-12 text-center text-neutral-400">
+                          <Briefcase className="w-8 h-8 mx-auto text-neutral-300 mb-2" />
+                          <p className="text-sm font-semibold text-neutral-700">No candidate applications yet</p>
+                          <p className="text-xs text-neutral-400 mt-0.5">
+                            Job applications submitted via /careers will appear here automatically.
+                          </p>
                         </td>
                       </tr>
-                    ))}
+                    ) : (
+                      applications.map((app) => (
+                        <tr
+                          key={app.id}
+                          onClick={() => setSelectedApp(app)}
+                          className="hover:bg-purple-50/30 cursor-pointer"
+                        >
+                          <td className="py-3.5 px-5">
+                            <div className="font-bold text-neutral-900">{app.fullName}</div>
+                            <div className="text-[11px] text-neutral-500">{app.email}</div>
+                          </td>
+                          <td className="py-3.5 px-4 text-neutral-800 font-semibold">
+                            {app.jobTitle}
+                          </td>
+                          <td className="py-3.5 px-4 text-neutral-600">{app.experienceYears}</td>
+                          <td className="py-3.5 px-4">
+                            <span
+                              className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase ${
+                                app.status === "INTERVIEW"
+                                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                                  : "bg-purple-50 text-[#47216B] border border-purple-200"
+                              }`}
+                            >
+                              {app.status}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-5 text-right">
+                            <a
+                              href={app.linkedinUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 font-bold text-[#47216B] hover:underline"
+                            >
+                              <span>Profile</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          </td>
+                        </tr>
+                      ))
+                    )}
                   </tbody>
                 </table>
               </div>

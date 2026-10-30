@@ -4,7 +4,8 @@ import React, { useState, useEffect, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Mail, Phone, MapPin, CheckCircle2, FileText, X } from "lucide-react";
+import { Mail, Phone, MapPin, CheckCircle2, FileText, X, Loader2 } from "lucide-react";
+import { saveInquiry } from "@/lib/godigitifyStore";
 
 function ContactForm() {
   const searchParams = useSearchParams();
@@ -12,6 +13,7 @@ function ContactForm() {
   const inquiryTitle = searchParams.get("title") || "";
 
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeInquiry, setActiveInquiry] = useState<{ type: string; title: string } | null>(
     inquiryTitle ? { type: inquiryType || "Publication", title: inquiryTitle } : null
   );
@@ -37,9 +39,25 @@ function ContactForm() {
     }
   }, [inquiryType, inquiryTitle]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    setIsSubmitting(true);
+    try {
+      await saveInquiry({
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        email: formData.email,
+        message: formData.message,
+        inquiryType: activeInquiry?.type || "General Enquiry",
+        inquiryTitle: activeInquiry?.title,
+        agreeComm: formData.agreeComm,
+      });
+    } catch (err) {
+      console.error("Failed to save inquiry:", err);
+    } finally {
+      setIsSubmitting(false);
+      setFormSubmitted(true);
+    }
   };
 
   return (
@@ -235,25 +253,33 @@ function ContactForm() {
                     className="mt-0.5 h-4 w-4 rounded border-neutral-300 text-[#47216B] focus:ring-[#47216B] cursor-pointer"
                   />
                   <label htmlFor="agreeConsent" className="text-xs text-neutral-700 select-none cursor-pointer leading-tight">
-                    I give my consent to ROI7 Presenter to store my data.<span className="text-red-500 font-bold">*</span>
+                    I give my consent to Godigitify to store and process my enquiry.<span className="text-red-500 font-bold">*</span>
                   </label>
                 </div>
 
                 {/* Privacy Policy Note */}
                 <p className="text-[11px] text-neutral-500 leading-relaxed pt-1">
-                  ROI7 Presenter, a project of ROIFORCIO GmbH, is committed to protecting and respecting your privacy according to our{" "}
-                  <Link href="/privacy" className="underline text-neutral-700 hover:text-[#47216B]">
-                    Privacy Policy
+                  Godigitify is committed to protecting and respecting your privacy according to our{" "}
+                  <Link href="/privacy-notice" className="underline text-neutral-700 hover:text-[#47216B]">
+                    Privacy Notice
                   </Link>
-                  . From time to time we would like to contact you about our products and services.
+                  . From time to time we would like to contact you about our enterprise services.
                 </p>
 
                 {/* Submit Button in Brand Purple */}
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-8 py-3 bg-[#47216B] hover:bg-[#3B1A59] text-white font-semibold text-sm rounded-lg transition-colors shadow-sm cursor-pointer mt-2"
+                  disabled={isSubmitting}
+                  className="w-full sm:w-auto px-8 py-3 bg-[#47216B] hover:bg-[#3B1A59] disabled:opacity-70 text-white font-semibold text-sm rounded-lg transition-colors shadow-sm cursor-pointer mt-2 inline-flex items-center justify-center gap-2"
                 >
-                  Send Message
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <span>Send Message</span>
+                  )}
                 </button>
               </form>
             )}

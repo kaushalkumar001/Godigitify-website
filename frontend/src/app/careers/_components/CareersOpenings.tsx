@@ -13,6 +13,7 @@ import {
   CheckCircle,
 } from "lucide-react";
 import { CAREER_CATEGORIES } from "./CareersCategories";
+import { saveApplication } from "@/lib/godigitifyStore";
 
 interface JobOpening {
   id: string;
@@ -207,6 +208,12 @@ export default function CareersOpenings({ initialCategory = "all" }: CareersOpen
   const [searchQuery, setSearchQuery] = useState("");
   const [activeJob, setActiveJob] = useState<JobOpening | null>(null);
   const [appliedSuccess, setAppliedSuccess] = useState(false);
+  const [isSubmittingApp, setIsSubmittingApp] = useState(false);
+  const [appFullName, setAppFullName] = useState("");
+  const [appEmail, setAppEmail] = useState("");
+  const [appLinkedin, setAppLinkedin] = useState("");
+  const [appExp, setAppExp] = useState("");
+  const [appCover, setAppCover] = useState("");
 
   useEffect(() => {
     setSelectedCategory(initialCategory);
@@ -223,13 +230,34 @@ export default function CareersOpenings({ initialCategory = "all" }: CareersOpen
     return matchesCategory && matchesSearch;
   });
 
-  const handleQuickApply = (e: React.FormEvent) => {
+  const handleQuickApply = async (e: React.FormEvent) => {
     e.preventDefault();
-    setAppliedSuccess(true);
-    setTimeout(() => {
-      setAppliedSuccess(false);
-      setActiveJob(null);
-    }, 2500);
+    if (!activeJob) return;
+    setIsSubmittingApp(true);
+    try {
+      await saveApplication({
+        jobTitle: activeJob.title,
+        fullName: appFullName,
+        email: appEmail,
+        linkedinUrl: appLinkedin,
+        experienceYears: appExp,
+        coverLetter: appCover,
+      });
+    } catch (err) {
+      console.error("Failed to save application:", err);
+    } finally {
+      setIsSubmittingApp(false);
+      setAppliedSuccess(true);
+      setAppFullName("");
+      setAppEmail("");
+      setAppLinkedin("");
+      setAppExp("");
+      setAppCover("");
+      setTimeout(() => {
+        setAppliedSuccess(false);
+        setActiveJob(null);
+      }, 2500);
+    }
   };
 
   return (
@@ -433,6 +461,8 @@ export default function CareersOpenings({ initialCategory = "all" }: CareersOpen
                         <input
                           type="text"
                           required
+                          value={appFullName}
+                          onChange={(e) => setAppFullName(e.target.value)}
                           placeholder="Jane Doe"
                           className="w-full bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#C084FC]"
                         />
@@ -442,6 +472,8 @@ export default function CareersOpenings({ initialCategory = "all" }: CareersOpen
                         <input
                           type="email"
                           required
+                          value={appEmail}
+                          onChange={(e) => setAppEmail(e.target.value)}
                           placeholder="jane@example.com"
                           className="w-full bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#C084FC]"
                         />
@@ -454,6 +486,8 @@ export default function CareersOpenings({ initialCategory = "all" }: CareersOpen
                         <input
                           type="url"
                           required
+                          value={appLinkedin}
+                          onChange={(e) => setAppLinkedin(e.target.value)}
                           placeholder="https://linkedin.com/in/..."
                           className="w-full bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#C084FC]"
                         />
@@ -463,6 +497,8 @@ export default function CareersOpenings({ initialCategory = "all" }: CareersOpen
                         <input
                           type="text"
                           required
+                          value={appExp}
+                          onChange={(e) => setAppExp(e.target.value)}
                           placeholder="5 Years"
                           className="w-full bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#C084FC]"
                         />
@@ -474,6 +510,8 @@ export default function CareersOpenings({ initialCategory = "all" }: CareersOpen
                       <textarea
                         rows={3}
                         required
+                        value={appCover}
+                        onChange={(e) => setAppCover(e.target.value)}
                         placeholder="Tell us briefly about your background and why you want to build what's next..."
                         className="w-full bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#C084FC]"
                       />
@@ -489,9 +527,10 @@ export default function CareersOpenings({ initialCategory = "all" }: CareersOpen
                       </button>
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-2 bg-gradient-to-r from-[#5B2D90] to-purple-700 hover:from-purple-600 hover:to-[#5B2D90] text-white text-xs font-semibold px-6 py-3 uppercase tracking-wider shadow-lg transition-all cursor-pointer"
+                        disabled={isSubmittingApp}
+                        className="inline-flex items-center gap-2 bg-gradient-to-r from-[#5B2D90] to-purple-700 hover:from-purple-600 hover:to-[#5B2D90] disabled:opacity-60 text-white text-xs font-semibold px-6 py-3 uppercase tracking-wider shadow-lg transition-all cursor-pointer"
                       >
-                        <span>Submit Application</span>
+                        <span>{isSubmittingApp ? "Submitting..." : "Submit Application"}</span>
                         <Send className="w-3.5 h-3.5" />
                       </button>
                     </div>

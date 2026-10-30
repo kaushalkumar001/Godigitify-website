@@ -14,6 +14,7 @@ import {
   Layers,
 } from "lucide-react";
 import { SHOWCASE_TEMPLATES } from "../data";
+import { saveProject } from "@/lib/godigitifyStore";
 
 export default function GetStartedPage() {
   const [step, setStep] = useState(1);
@@ -29,8 +30,20 @@ export default function GetStartedPage() {
     { id: "SaaS & Tech Platform", icon: Layers, desc: "High-conversion software & product landing pages" },
   ];
 
-  const handleFinish = (e: React.FormEvent) => {
+  const handleFinish = async (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanSubdomain = (siteName || "mysite").toLowerCase().replace(/[^a-z0-9]/g, "") || "mysite";
+    try {
+      await saveProject({
+        name: siteName || "My Iconic Site",
+        goal: selectedGoal,
+        template: selectedTemplate,
+        subdomain: cleanSubdomain,
+        customDomain: `${cleanSubdomain}.com`,
+      });
+    } catch (err) {
+      console.error("Failed to save project:", err);
+    }
     setIsCompleted(true);
   };
 
