@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
@@ -44,7 +44,7 @@ enum ApplicationStatus {
 }
 
 model User {
-  id                 String           @id @default(uuid())
+  id                 String           @id @default(auto()) @map("_id") @db.ObjectId
   email              String           @unique
   password           String?
   firstName          String?
@@ -63,7 +63,7 @@ model User {
 }
 
 model ContactInquiry {
-  id           String        @id @default(uuid())
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
   firstName    String
   lastName     String
   email        String
@@ -76,14 +76,14 @@ model ContactInquiry {
   agreeConsent Boolean       @default(false)
   status       InquiryStatus @default(PENDING)
   notes        String?
-  userId       String?
+  userId       String?       @db.ObjectId
   user         User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 }
 
 model NewsletterSubscriber {
-  id             String    @id @default(uuid())
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
   email          String    @unique
   source         String?   @default("footer")
   isActive       Boolean   @default(true)
@@ -93,7 +93,7 @@ model NewsletterSubscriber {
 }
 
 model Project {
-  id           String        @id @default(uuid())
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
   name         String
   slug         String        @unique
   goal         String
@@ -102,14 +102,14 @@ model Project {
   customDomain String?
   status       ProjectStatus @default(DRAFT)
   config       String?       // Stored JSON configuration
-  ownerId      String?
+  ownerId      String?       @db.ObjectId
   owner        User?         @relation(fields: [ownerId], references: [id], onDelete: SetNull)
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
 }
 
 model Booking {
-  id            String        @id @default(uuid())
+  id            String        @id @default(auto()) @map("_id") @db.ObjectId
   fullName      String
   email         String
   phone         String?
@@ -118,14 +118,14 @@ model Booking {
   timeSlot      String
   notes         String?
   status        BookingStatus @default(PENDING)
-  userId        String?
+  userId        String?       @db.ObjectId
   user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 }
 
 model JobOpening {
-  id               String           @id @default(uuid())
+  id               String           @id @default(auto()) @map("_id") @db.ObjectId
   slug             String           @unique
   title            String
   categoryId       String
@@ -144,8 +144,8 @@ model JobOpening {
 }
 
 model JobApplication {
-  id              String            @id @default(uuid())
-  jobId           String
+  id              String            @id @default(auto()) @map("_id") @db.ObjectId
+  jobId           String            @db.ObjectId
   job             JobOpening        @relation(fields: [jobId], references: [id], onDelete: Cascade)
   fullName        String
   email           String
@@ -160,7 +160,7 @@ model JobApplication {
 }
 
 model CatalogItem {
-  id          String   @id @default(uuid())
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
   category    String
   title       String
   slug        String   @unique
@@ -171,4 +171,3 @@ model CatalogItem {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
-

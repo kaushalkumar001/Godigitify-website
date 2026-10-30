@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import PageLoader from "./PageLoader";
@@ -12,6 +13,17 @@ interface GlobalLayoutProps {
 }
 
 export default function GlobalLayout({ children }: GlobalLayoutProps) {
+  const pathname = usePathname();
+  const isAdmin = pathname?.startsWith("/admin");
+
+  if (isAdmin) {
+    return (
+      <main className="min-h-screen flex flex-col bg-[#07090E] text-white">
+        {children}
+      </main>
+    );
+  }
+
   return (
     <LoaderProvider>
       <PageLoader />

@@ -11,7 +11,7 @@ export class HealthService {
 
     const start = Date.now();
     try {
-      await this.prisma.$queryRaw`SELECT 1`;
+      await this.prisma.$runCommandRaw({ ping: 1 });
       latency = Date.now() - start;
     } catch {
       databaseStatus = 'error';
