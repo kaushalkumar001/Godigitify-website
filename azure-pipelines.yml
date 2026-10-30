@@ -1,0 +1,261 @@
+# GoDigitify deployment pipeline (Azure DevOps)
+#
+# Pick what to deploy with the three run-time parameters (all three = full release):
+#   deployFrontend   - build Next.js (client/) and deploy to the frontend Web App
+#   deployBackend    - build backend container (backend/) in ACR and roll the backend Web App onto it
+#   syncEnvVariables - push environment variables to Web App settings
+#                      (.env secure files + Azure Key Vault secrets)
+#
+# One-time setup (Pipelines > Library > Secure files):
+#   backend.env   - KEY=value lines for the backend (non-secret + secret values)
+#   frontend.env  - KEY=value lines for the frontend (NEXT_PUBLIC_* inlined at build time)
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+parameters:
+  - name: deployFrontend
+    displayName: Deploy frontend (Next.js)
+    type: boolean
+    default: true
+  - name: deployBackend
+    displayName: Deploy backend
+    type: boolean
+    default: true
+  - name: syncEnvVariables
+    displayName: Sync environment variables (Key Vault + .env)
+    type: boolean
+    default: true
+
+variables:
+  azureSubscription: 'azure-techlearns-sc'   # Shared ARM service connection to GoDigitify
+  resourceGroup: 'rg-godigitify-prod-cin'
+  backendAppName: 'app-godigitify-prod-cin'
+  frontendAppName: 'app-godigitify-web-prod-cin'
+  acrName: 'acrgodigitifyprodcin'
+  keyVaultName: 'kv-godigitify-prod-cin'
+  backendImageName: 'godigitify-backend'
+  nodeVersion: '20.x'
+
+stages:
+  # ---------------------------------------------------------------- guard
+  - ${{ if not(or(parameters.deployFrontend, parameters.deployBackend, parameters.syncEnvVariables)) }}:
+      - stage: NothingSelected
+        displayName: 'Nothing selected'
+        jobs:
+          - job: Fail
+            pool:
+              vmImage: ubuntu-latest
+            steps:
+              - script: |
+                  echo "##vso[task.logissue type=error]Select at least one of: deployFrontend, deployBackend, syncEnvVariables"
+                  exit 1
+
+  # ------------------------------------------------- environment variables
+  - ${{ if eq(parameters.syncEnvVariables, true) }}:
+      - stage: EnvVariables
+        displayName: 'Sync environment variables'
+        jobs:
+          - job: SyncEnv
+            pool:
+              vmImage: ubuntu-latest
+            steps:
+              - task: DownloadSecureFile@1
+                name: backendEnv
+                displayName: 'Download backend.env'
+                inputs:
+                  secureFile: 'backend.env'
+
+              - task: DownloadSecureFile@1
+                name: frontendEnv
+                displayName: 'Download frontend.env'
+                inputs:
+                  secureFile: 'frontend.env'
+
+              - task: AzureCLI@2
+                displayName: 'Backend: .env + Key Vault -> app settings'
+                inputs:
+                  azureSubscription: $(azureSubscription)
+                  scriptType: bash
+                  scriptLocation: inlineScript
+                  inlineScript: |
+                    set -euo pipefail
+                    OUT="$(Agent.TempDirectory)/backend-settings.json"
+
+                    # 1) .env -> settings, 2) Key Vault secret names -> Key Vault references
+                    az keyvault secret list --vault-name "$(keyVaultName)" --query "[].name" -o tsv > "$(Agent.TempDirectory)/kv-names.txt" 2>/dev/null || touch "$(Agent.TempDirectory)/kv-names.txt"
+
+                    python3 - "$(backendEnv.secureFilePath)" "$(Agent.TempDirectory)/kv-names.txt" "$(keyVaultName)" "$OUT" <<'PY'
+                    import json, sys
+                    env_file, names_file, vault, out = sys.argv[1:5]
+                    settings = {}
+                    for line in open(env_file, encoding="utf-8-sig"):
+                        line = line.strip()
+                        if not line or line.startswith("#") or "=" not in line:
+                            continue
+                        if line.startswith("export "):
+                            line = line[7:]
+                        k, v = line.split("=", 1)
+                        k, v = k.strip(), v.strip()
+                        if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                            v = v[1:-1]
+                        settings[k] = v
+                        print(f"##vso[task.setsecret]{v}") if v else None
+                    try:
+                        for name in open(names_file).read().split():
+                            key = name.replace("-", "_")
+                            if key not in settings:
+                                settings[key] = f"@Microsoft.KeyVault(VaultName={vault};SecretName={name})"
+                    except Exception:
+                        pass
+
+                    settings.setdefault("PORT", "4000")
+                    settings.setdefault("WEBSITES_PORT", "4000")
+                    settings.setdefault("WEBSITES_CONTAINER_START_TIME_LIMIT", "1800")
+                    json.dump([{"name": k, "value": v, "slotSetting": False} for k, v in settings.items()], open(out, "w"))
+                    print(f"Prepared {len(settings)} backend settings: {', '.join(sorted(settings))}")
+                    PY
+
+                    az webapp config appsettings set \
+                      --resource-group "$(resourceGroup)" --name "$(backendAppName)" \
+                      --settings "@$OUT" -o none
+                    echo "Backend app settings updated."
+
+              - task: AzureCLI@2
+                displayName: 'Frontend: .env -> app settings'
+                inputs:
+                  azureSubscription: $(azureSubscription)
+                  scriptType: bash
+                  scriptLocation: inlineScript
+                  inlineScript: |
+                    set -euo pipefail
+                    OUT="$(Agent.TempDirectory)/frontend-settings.json"
+                    python3 - "$(frontendEnv.secureFilePath)" "$OUT" <<'PY'
+                    import json, sys
+                    env_file, out = sys.argv[1:3]
+                    settings = {}
+                    for line in open(env_file, encoding="utf-8-sig"):
+                        line = line.strip()
+                        if not line or line.startswith("#") or "=" not in line:
+                            continue
+                        if line.startswith("export "):
+                            line = line[7:]
+                        k, v = line.split("=", 1)
+                        k, v = k.strip(), v.strip()
+                        if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                            v = v[1:-1]
+                        settings[k] = v
+                        print(f"##vso[task.setsecret]{v}") if v else None
+                    json.dump([{"name": k, "value": v, "slotSetting": False} for k, v in settings.items()], open(out, "w"))
+                    print(f"Prepared {len(settings)} frontend settings: {', '.join(sorted(settings))}")
+                    PY
+                    az webapp config appsettings set \
+                      --resource-group "$(resourceGroup)" --name "$(frontendAppName)" \
+                      --settings "@$OUT" -o none
+                    echo "Frontend app settings updated."
+
+  # --------------------------------------------------------------- backend
+  - ${{ if eq(parameters.deployBackend, true) }}:
+      - stage: Backend
+        displayName: 'Deploy backend'
+        ${{ if eq(parameters.syncEnvVariables, true) }}:
+          dependsOn: EnvVariables
+        ${{ else }}:
+          dependsOn: []
+        jobs:
+          - job: BuildAndDeploy
+            pool:
+              vmImage: ubuntu-latest
+            steps:
+              - task: AzureCLI@2
+                displayName: 'Build image in ACR and update Web App'
+                inputs:
+                  azureSubscription: $(azureSubscription)
+                  scriptType: bash
+                  scriptLocation: inlineScript
+                  inlineScript: |
+                    set -euo pipefail
+                    IMAGE="$(acrName).azurecr.io/$(backendImageName):$(Build.BuildId)"
+
+                    az acr build \
+                      --registry "$(acrName)" \
+                      --image "$(backendImageName):$(Build.BuildId)" \
+                      --image "$(backendImageName):latest" \
+                      --file backend/Dockerfile \
+                      backend
+
+                    az webapp config container set \
+                      --resource-group "$(resourceGroup)" --name "$(backendAppName)" \
+                      --container-image-name "$IMAGE" \
+                      --container-registry-url "https://$(acrName).azurecr.io" -o none
+
+                    az webapp restart --resource-group "$(resourceGroup)" --name "$(backendAppName)"
+                    echo "Deployed $IMAGE"
+
+  # -------------------------------------------------------------- frontend
+  - ${{ if eq(parameters.deployFrontend, true) }}:
+      - stage: Frontend
+        displayName: 'Deploy frontend'
+        ${{ if eq(parameters.syncEnvVariables, true) }}:
+          dependsOn: EnvVariables
+        ${{ else }}:
+          dependsOn: []
+        jobs:
+          - job: BuildAndDeploy
+            pool:
+              vmImage: ubuntu-latest
+            steps:
+              - task: UseNode@1
+                displayName: 'Install Node.js'
+                inputs:
+                  version: $(nodeVersion)
+
+              - task: DownloadSecureFile@1
+                name: frontendEnvBuild
+                displayName: 'Download frontend.env'
+                inputs:
+                  secureFile: 'frontend.env'
+
+              - script: cp "$(frontendEnvBuild.secureFilePath)" client/.env.production
+                displayName: 'Place frontend.env as client/.env.production'
+
+              - script: |
+                  set -euo pipefail
+                  npm ci
+                  npm run build
+
+                  if [ ! -f ".next/standalone/server.js" ]; then
+                    NESTED_SERVER=$(find .next/standalone -maxdepth 5 -name server.js -not -path "*/node_modules/*" | head -n 1)
+                    if [ -z "$NESTED_SERVER" ]; then
+                      echo "##vso[task.logissue type=error]server.js not found in .next/standalone"
+                      exit 1
+                    fi
+                    cp -r "$(dirname "$NESTED_SERVER")"/. .next/standalone/
+                  fi
+
+                  cp -r public .next/standalone/
+                  mkdir -p .next/standalone/.next
+                  cp -r .next/static .next/standalone/.next/
+                displayName: 'Install, build, assemble standalone output'
+                workingDirectory: client
+
+              - task: ArchiveFiles@2
+                displayName: 'Archive application'
+                inputs:
+                  rootFolderOrFile: '$(Build.SourcesDirectory)/client/.next/standalone'
+                  includeRootFolder: false
+                  archiveType: zip
+                  archiveFile: '$(Build.ArtifactStagingDirectory)/frontend.zip'
+                  replaceExistingArchive: true
+
+              - task: AzureWebApp@1
+                displayName: 'Deploy to $(frontendAppName)'
+                inputs:
+                  azureSubscription: $(azureSubscription)
+                  appType: webAppLinux
+                  appName: $(frontendAppName)
+                  package: '$(Build.ArtifactStagingDirectory)/frontend.zip'
