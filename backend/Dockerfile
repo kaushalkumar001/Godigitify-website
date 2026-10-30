@@ -47,3 +47,4 @@ RUN mkdir -p /app/prisma
 EXPOSE 4000
 
 CMD ["sh", "-c", "npx prisma db push && node dist/main"]
+
