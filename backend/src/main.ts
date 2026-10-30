@@ -18,6 +18,9 @@ async function bootstrap() {
   // Global prefix
   app.setGlobalPrefix(apiPrefix);
 
+  // Enable graceful shutdown hooks for Docker / Kubernetes / Azure App Service
+  app.enableShutdownHooks();
+
   // Security headers
   app.use(
     helmet({
@@ -26,19 +29,45 @@ async function bootstrap() {
     }),
   );
 
-  // CORS
+  // CORS - Production Ready Domain Matching
   app.enableCors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps or curl) or in configured list
-      if (!origin || corsOrigins.includes(origin) || corsOrigins.includes('*')) {
-        callback(null, true);
+      // Allow requests with no origin (like mobile apps, curl, or server-to-server)
+      if (!origin) return callback(null, true);
+
+      // Explicit wildcard
+      if (corsOrigins.includes('*')) return callback(null, true);
+
+      // Exact origin match
+      if (corsOrigins.includes(origin)) return callback(null, true);
+
+      // Domain pattern match (godigitify.com, azurewebsites.net, localhost)
+      try {
+        const url = new URL(origin);
+        const host = url.hostname;
+        if (
+          host === 'godigitify.com' ||
+          host.endsWith('.godigitify.com') ||
+          host.endsWith('.godigitify.app') ||
+          host.endsWith('.azurewebsites.net') ||
+          host === 'localhost' ||
+          host === '127.0.0.1'
+        ) {
+          return callback(null, true);
+        }
+      } catch {}
+
+      // Reject non-allowed origins in strict production, allow otherwise
+      if (process.env.NODE_ENV === 'production') {
+        logger.warn(`Blocked CORS request from origin: ${origin}`);
+        callback(null, false);
       } else {
-        callback(null, true); // Permissive in dev, customize per env
+        callback(null, true);
       }
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'X-Requested-With'],
   });
 
   // Global validation pipe
@@ -78,8 +107,8 @@ async function bootstrap() {
     customCss: '.swagger-ui .topbar { display: none }',
   });
 
-  await app.listen(port);
-  logger.log(`🚀 Godigitify Backend Server running at: http://localhost:${port}/${apiPrefix}`);
+  await app.listen(port, '0.0.0.0');
+  logger.log(`🚀 Godigitify Backend Server running at: http://0.0.0.0:${port}/${apiPrefix}`);
   logger.log(`📖 Swagger Documentation available at: http://localhost:${port}/api/docs`);
 }
 
