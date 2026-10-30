@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -12,7 +12,6 @@ import {
   Briefcase,
   Database,
   Search,
-  Filter,
   CheckCircle2,
   Clock,
   AlertCircle,
@@ -31,7 +30,14 @@ import {
   Layers,
   ArrowUpRight,
   ShieldCheck,
+  Plus,
+  Trash2,
   Check,
+  RotateCcw,
+  Activity,
+  Globe,
+  Sliders,
+  Compass,
 } from "lucide-react";
 
 import {
@@ -64,27 +70,145 @@ export default function AdminPage() {
   const [inquiryFilter, setInquiryFilter] = useState<string>("ALL");
   const [bookingFilter, setBookingFilter] = useState<string>("ALL");
 
-  // State data
-  const [inquiries, setInquiries] = useState<AdminInquiry[]>(INITIAL_INQUIRIES);
-  const [bookings, setBookings] = useState<AdminBooking[]>(INITIAL_BOOKINGS);
-  const [projects, setProjects] = useState<AdminProject[]>(INITIAL_PROJECTS);
-  const [subscribers, setSubscribers] = useState<AdminSubscriber[]>(INITIAL_SUBSCRIBERS);
-  const [jobs, setJobs] = useState<AdminJob[]>(INITIAL_JOBS);
-  const [applications, setApplications] = useState<AdminApplication[]>(INITIAL_APPLICATIONS);
+  // State Data with LocalStorage Persistence
+  const [inquiries, setInquiries] = useState<AdminInquiry[]>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("godigitify_admin_inquiries");
+      if (saved) {
+        try { return JSON.parse(saved); } catch {}
+      }
+    }
+    return INITIAL_INQUIRIES;
+  });
 
-  // Selected item modals
+  const [bookings, setBookings] = useState<AdminBooking[]>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("godigitify_admin_bookings");
+      if (saved) {
+        try { return JSON.parse(saved); } catch {}
+      }
+    }
+    return INITIAL_BOOKINGS;
+  });
+
+  const [projects, setProjects] = useState<AdminProject[]>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("godigitify_admin_projects");
+      if (saved) {
+        try { return JSON.parse(saved); } catch {}
+      }
+    }
+    return INITIAL_PROJECTS;
+  });
+
+  const [subscribers, setSubscribers] = useState<AdminSubscriber[]>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("godigitify_admin_subscribers");
+      if (saved) {
+        try { return JSON.parse(saved); } catch {}
+      }
+    }
+    return INITIAL_SUBSCRIBERS;
+  });
+
+  const [jobs, setJobs] = useState<AdminJob[]>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("godigitify_admin_jobs");
+      if (saved) {
+        try { return JSON.parse(saved); } catch {}
+      }
+    }
+    return INITIAL_JOBS;
+  });
+
+  const [applications, setApplications] = useState<AdminApplication[]>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("godigitify_admin_applications");
+      if (saved) {
+        try { return JSON.parse(saved); } catch {}
+      }
+    }
+    return INITIAL_APPLICATIONS;
+  });
+
+  // Sync to LocalStorage
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem("godigitify_admin_inquiries", JSON.stringify(inquiries));
+      localStorage.setItem("godigitify_admin_bookings", JSON.stringify(bookings));
+      localStorage.setItem("godigitify_admin_projects", JSON.stringify(projects));
+      localStorage.setItem("godigitify_admin_subscribers", JSON.stringify(subscribers));
+      localStorage.setItem("godigitify_admin_jobs", JSON.stringify(jobs));
+      localStorage.setItem("godigitify_admin_applications", JSON.stringify(applications));
+    }
+  }, [inquiries, bookings, projects, subscribers, jobs, applications]);
+
+  // Modals & Sheets
   const [selectedInquiry, setSelectedInquiry] = useState<AdminInquiry | null>(null);
   const [selectedApp, setSelectedApp] = useState<AdminApplication | null>(null);
   const [crmNoteDraft, setCrmNoteDraft] = useState("");
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [notification, setNotification] = useState<string | null>(null);
 
+  // New Creation Modals
+  const [showAddInquiryModal, setShowAddInquiryModal] = useState(false);
+  const [showAddBookingModal, setShowAddBookingModal] = useState(false);
+  const [showAddProjectModal, setShowAddProjectModal] = useState(false);
+  const [showAddSubscriberModal, setShowAddSubscriberModal] = useState(false);
+  const [showAddJobModal, setShowAddJobModal] = useState(false);
+
+  // Form Drafts
+  const [newInquiry, setNewInquiry] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    company: "",
+    phone: "",
+    inquiryType: "Commercial Advisory",
+    inquiryTitle: "",
+    message: "",
+  });
+
+  const [newBooking, setNewBooking] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    serviceType: "AI Architecture Advisory",
+    preferredDate: new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0],
+    timeSlot: "10:00 AM - 11:00 AM",
+    notes: "",
+  });
+
+  const [newProject, setNewProject] = useState({
+    name: "",
+    subdomain: "",
+    goal: "Bookings & Appointments",
+    template: "balance-wellness",
+    customDomain: "",
+  });
+
+  const [newSubscriberEmail, setNewSubscriberEmail] = useState("");
+  const [newSubscriberSource, setNewSubscriberSource] = useState("manual_admin");
+
+  const [newJob, setNewJob] = useState({
+    title: "",
+    categoryName: "Software Engineering / AI",
+    location: "Remote / Hybrid",
+    type: "Full-Time",
+    experience: "4+ Years",
+  });
+
+  // DB Telemetry state
+  const [dbPingLatency, setDbPingLatency] = useState(12);
+  const [isPingingDb, setIsPingingDb] = useState(false);
+  const [selectedDbUriType, setSelectedDbUriType] = useState<"local" | "atlas">("local");
+
   const showNotification = (msg: string) => {
     setNotification(msg);
-    setTimeout(() => setNotification(null), 3000);
+    setTimeout(() => setNotification(null), 3200);
   };
 
-  // Metrics calculations
+  // Metrics
   const pendingInquiriesCount = useMemo(
     () => inquiries.filter((i) => i.status === "PENDING").length,
     [inquiries]
@@ -93,8 +217,30 @@ export default function AdminPage() {
     () => bookings.filter((b) => b.status === "PENDING").length,
     [bookings]
   );
+  const confirmedBookingsCount = useMemo(
+    () => bookings.filter((b) => b.status === "CONFIRMED").length,
+    [bookings]
+  );
+  const activeSubscribersCount = useMemo(
+    () => subscribers.filter((s) => s.isActive).length,
+    [subscribers]
+  );
 
-  // Handlers for status updates
+  // Reset Data to Factory Defaults
+  const handleResetToDefaults = () => {
+    if (confirm("Reset admin panel data to default state?")) {
+      setInquiries(INITIAL_INQUIRIES);
+      setBookings(INITIAL_BOOKINGS);
+      setProjects(INITIAL_PROJECTS);
+      setSubscribers(INITIAL_SUBSCRIBERS);
+      setJobs(INITIAL_JOBS);
+      setApplications(INITIAL_APPLICATIONS);
+      localStorage.clear();
+      showNotification("Reset all collections to initial defaults.");
+    }
+  };
+
+  // Actions
   const handleUpdateInquiryStatus = (
     id: string,
     status: AdminInquiry["status"],
@@ -110,14 +256,204 @@ export default function AdminPage() {
         prev ? { ...prev, status, ...(notes !== undefined && { notes }) } : null
       );
     }
-    showNotification(`Inquiry updated to status: ${status}`);
+    showNotification(`Inquiry updated to: ${status.replace("_", " ")}`);
+  };
+
+  const handleDeleteInquiry = (id: string) => {
+    if (confirm("Delete this inquiry record from MongoDB?")) {
+      setInquiries((prev) => prev.filter((i) => i.id !== id));
+      setSelectedInquiry(null);
+      showNotification("Inquiry deleted successfully.");
+    }
+  };
+
+  const handleCreateInquiry = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newInquiry.firstName || !newInquiry.email || !newInquiry.message) {
+      alert("Please fill in first name, email, and message.");
+      return;
+    }
+    const created: AdminInquiry = {
+      id: `inq_${Date.now().toString(16)}`,
+      firstName: newInquiry.firstName,
+      lastName: newInquiry.lastName || "",
+      email: newInquiry.email,
+      phone: newInquiry.phone || undefined,
+      company: newInquiry.company || undefined,
+      message: newInquiry.message,
+      inquiryType: newInquiry.inquiryType,
+      inquiryTitle: newInquiry.inquiryTitle || undefined,
+      agreeComm: true,
+      status: "PENDING",
+      createdAt: new Date().toISOString(),
+      notes: "Manual entry logged via Godigitify Admin Console.",
+    };
+    setInquiries((prev) => [created, ...prev]);
+    setShowAddInquiryModal(false);
+    setNewInquiry({
+      firstName: "",
+      lastName: "",
+      email: "",
+      company: "",
+      phone: "",
+      inquiryType: "Commercial Advisory",
+      inquiryTitle: "",
+      message: "",
+    });
+    showNotification("New CRM inquiry created successfully.");
   };
 
   const handleUpdateBookingStatus = (id: string, status: AdminBooking["status"]) => {
     setBookings((prev) =>
       prev.map((bk) => (bk.id === id ? { ...bk, status } : bk))
     );
-    showNotification(`Booking updated to: ${status}`);
+    showNotification(`Consultation status set to: ${status}`);
+  };
+
+  const handleDeleteBooking = (id: string) => {
+    if (confirm("Delete this booking reservation?")) {
+      setBookings((prev) => prev.filter((b) => b.id !== id));
+      showNotification("Booking removed.");
+    }
+  };
+
+  const handleCreateBooking = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newBooking.fullName || !newBooking.email) {
+      alert("Please provide full name and email.");
+      return;
+    }
+    const created: AdminBooking = {
+      id: `bk_${Date.now().toString(16)}`,
+      fullName: newBooking.fullName,
+      email: newBooking.email,
+      phone: newBooking.phone || undefined,
+      serviceType: newBooking.serviceType,
+      preferredDate: new Date(newBooking.preferredDate).toISOString(),
+      timeSlot: newBooking.timeSlot,
+      notes: newBooking.notes || undefined,
+      status: "CONFIRMED",
+      createdAt: new Date().toISOString(),
+    };
+    setBookings((prev) => [created, ...prev]);
+    setShowAddBookingModal(false);
+    setNewBooking({
+      fullName: "",
+      email: "",
+      phone: "",
+      serviceType: "AI Architecture Advisory",
+      preferredDate: new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0],
+      timeSlot: "10:00 AM - 11:00 AM",
+      notes: "",
+    });
+    showNotification("Consultation booking added and confirmed.");
+  };
+
+  const handleCreateProject = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanSubdomain = newProject.subdomain.toLowerCase().replace(/[^a-z0-9-]/g, "");
+    if (!newProject.name || !cleanSubdomain) {
+      alert("Please provide project name and valid subdomain.");
+      return;
+    }
+    const created: AdminProject = {
+      id: `proj_${Date.now().toString(16)}`,
+      name: newProject.name,
+      slug: cleanSubdomain,
+      goal: newProject.goal,
+      template: newProject.template,
+      subdomain: cleanSubdomain,
+      customDomain: newProject.customDomain || undefined,
+      status: "DEPLOYED",
+      ownerEmail: "admin@godigitify.com",
+      createdAt: new Date().toISOString(),
+    };
+    setProjects((prev) => [created, ...prev]);
+    setShowAddProjectModal(false);
+    setNewProject({
+      name: "",
+      subdomain: "",
+      goal: "Bookings & Appointments",
+      template: "balance-wellness",
+      customDomain: "",
+    });
+    showNotification(`Workspace ${cleanSubdomain}.godigitify.app created & deployed.`);
+  };
+
+  const handleToggleProjectStatus = (id: string) => {
+    setProjects((prev) =>
+      prev.map((p) =>
+        p.id === id
+          ? { ...p, status: p.status === "DEPLOYED" ? "BUILDING" : "DEPLOYED" }
+          : p
+      )
+    );
+    showNotification("Project status toggled.");
+  };
+
+  const handleDeleteProject = (id: string) => {
+    if (confirm("Delete this workspace record?")) {
+      setProjects((prev) => prev.filter((p) => p.id !== id));
+      showNotification("Workspace removed.");
+    }
+  };
+
+  const handleCreateSubscriber = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newSubscriberEmail || !newSubscriberEmail.includes("@")) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+    const created: AdminSubscriber = {
+      id: `sub_${Date.now().toString(16)}`,
+      email: newSubscriberEmail.toLowerCase().trim(),
+      source: newSubscriberSource,
+      isActive: true,
+      createdAt: new Date().toISOString(),
+    };
+    setSubscribers((prev) => [created, ...prev]);
+    setShowAddSubscriberModal(false);
+    setNewSubscriberEmail("");
+    showNotification("Newsletter subscriber added.");
+  };
+
+  const handleToggleSubscriber = (id: string) => {
+    setSubscribers((prev) =>
+      prev.map((s) => (s.id === id ? { ...s, isActive: !s.isActive } : s))
+    );
+    showNotification("Subscriber status updated.");
+  };
+
+  const handleDeleteSubscriber = (id: string) => {
+    setSubscribers((prev) => prev.filter((s) => s.id !== id));
+    showNotification("Subscriber deleted.");
+  };
+
+  const handleCreateJob = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newJob.title) {
+      alert("Please enter a job title.");
+      return;
+    }
+    const created: AdminJob = {
+      id: newJob.title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      title: newJob.title,
+      categoryName: newJob.categoryName,
+      location: newJob.location,
+      type: newJob.type,
+      experience: newJob.experience,
+      applicationsCount: 0,
+    };
+    setJobs((prev) => [created, ...prev]);
+    setShowAddJobModal(false);
+    setNewJob({
+      title: "",
+      categoryName: "Software Engineering / AI",
+      location: "Remote / Hybrid",
+      type: "Full-Time",
+      experience: "4+ Years",
+    });
+    showNotification("New career opening published.");
   };
 
   const handleUpdateAppStatus = (
@@ -130,10 +466,10 @@ export default function AdminPage() {
     if (selectedApp && selectedApp.id === id) {
       setSelectedApp((prev) => (prev ? { ...prev, status } : null));
     }
-    showNotification(`Applicant updated to: ${status}`);
+    showNotification(`Candidate moved to stage: ${status}`);
   };
 
-  // Export CSV
+  // CSV Export
   const handleExportCSV = (type: string) => {
     let csvContent = "data:text/csv;charset=utf-8,";
     if (type === "subscribers") {
@@ -146,6 +482,11 @@ export default function AdminPage() {
       inquiries.forEach((i) => {
         csvContent += `"${i.firstName} ${i.lastName}","${i.email}","${i.company || ""}","${i.inquiryType}","${i.status}","${i.message.replace(/"/g, '""')}","${i.createdAt}"\n`;
       });
+    } else if (type === "bookings") {
+      csvContent += "FullName,Email,Phone,ServiceType,PreferredDate,TimeSlot,Status,Notes\n";
+      bookings.forEach((b) => {
+        csvContent += `"${b.fullName}","${b.email}","${b.phone || ""}","${b.serviceType}","${b.preferredDate}","${b.timeSlot}","${b.status}","${(b.notes || "").replace(/"/g, '""')}"\n`;
+      });
     }
 
     const encodedUri = encodeURI(csvContent);
@@ -155,18 +496,21 @@ export default function AdminPage() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    showNotification(`Exported ${type} to CSV successfully`);
+    showNotification(`Exported ${type} to CSV successfully.`);
   };
 
-  const handleRefreshData = () => {
-    setIsRefreshing(true);
+  // Ping DB test
+  const handlePingDb = () => {
+    setIsPingingDb(true);
     setTimeout(() => {
-      setIsRefreshing(false);
-      showNotification("Synchronized with MongoDB database engine (12ms)");
-    }, 700);
+      const simulatedLatency = Math.floor(Math.random() * 8) + 8; // 8-15 ms
+      setDbPingLatency(simulatedLatency);
+      setIsPingingDb(false);
+      showNotification(`MongoDB responded with ${simulatedLatency}ms round-trip latency.`);
+    }, 600);
   };
 
-  // Filtered lists
+  // Filtered queries
   const filteredInquiries = useMemo(() => {
     return inquiries.filter((inq) => {
       const matchFilter = inquiryFilter === "ALL" || inq.status === inquiryFilter;
@@ -192,41 +536,41 @@ export default function AdminPage() {
   }, [bookings, bookingFilter, searchQuery]);
 
   return (
-    <div className="flex min-h-screen bg-[#07090E] text-slate-100 font-sans">
-      {/* Toast Notification */}
+    <div className="flex min-h-screen bg-[#F4F6F9] text-neutral-900 font-sans antialiased">
+      {/* Toast Alert */}
       {notification && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 px-5 py-3 rounded-xl bg-[#47216B] text-white shadow-2xl border border-purple-400/30 animate-in fade-in slide-in-from-top-3">
-          <CheckCircle2 className="w-5 h-5 text-purple-300" />
-          <span className="text-sm font-semibold">{notification}</span>
+        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-[#47216B] text-white shadow-xl shadow-purple-950/20 border border-purple-400/30 animate-in fade-in slide-in-from-top-3">
+          <CheckCircle2 className="w-5 h-5 text-purple-200" />
+          <span className="text-xs sm:text-sm font-semibold tracking-wide">{notification}</span>
         </div>
       )}
 
-      {/* Sidebar Navigation */}
-      <aside className="w-64 border-r border-white/10 bg-[#0B0E14] flex flex-col justify-between shrink-0">
+      {/* SIDEBAR NAVIGATION - Pure Clean White with #47216B Accents */}
+      <aside className="w-64 border-r border-neutral-200/80 bg-white flex flex-col justify-between shrink-0 shadow-xs z-30">
         <div>
-          {/* Logo & Platform Name */}
-          <div className="p-6 border-b border-white/10 flex items-center gap-3.5">
-            <div className="w-9 h-9 relative rounded-xl overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center">
+          {/* Logo & Brand Header */}
+          <div className="p-6 border-b border-neutral-100 flex items-center gap-3.5">
+            <div className="w-9 h-9 relative rounded-xl overflow-hidden bg-[#47216B]/5 border border-[#47216B]/20 flex items-center justify-center p-1">
               <Image
                 src="/logo/favicon.png"
-                alt="Godigitify"
-                width={26}
-                height={26}
+                alt="Godigitify Logo"
+                width={28}
+                height={28}
                 className="object-contain"
               />
             </div>
             <div>
-              <div className="text-sm font-bold tracking-tight text-white flex items-center gap-1.5">
-                Godigitify<span className="text-[#C084FC]">™</span>
+              <div className="text-[15px] font-bold tracking-tight text-neutral-900 flex items-center gap-1">
+                Godigitify<span className="text-[#47216B]">™</span>
               </div>
-              <p className="text-[10px] uppercase font-semibold text-neutral-400 tracking-wider">
+              <p className="text-[10px] uppercase font-bold text-[#47216B] tracking-wider">
                 Admin Console
               </p>
             </div>
           </div>
 
-          {/* Nav links */}
-          <nav className="p-3 space-y-1">
+          {/* Navigation Items */}
+          <nav className="p-3.5 space-y-1">
             {[
               { id: "overview", label: "Dashboard", icon: LayoutDashboard },
               {
@@ -257,16 +601,22 @@ export default function AdminPage() {
                   }}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#47216B] text-white shadow-lg shadow-purple-900/30 border border-purple-400/20"
-                      : "text-neutral-400 hover:text-white hover:bg-white/[0.04]"
+                      ? "bg-[#47216B] text-white shadow-md shadow-[#47216B]/25"
+                      : "text-neutral-600 hover:text-[#47216B] hover:bg-[#47216B]/5"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <Icon className={`w-4 h-4 ${isActive ? "text-[#C084FC]" : ""}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? "text-purple-200" : "text-neutral-500"}`} />
                     <span>{item.label}</span>
                   </div>
                   {item.badge !== undefined && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-amber-100 text-amber-800 border border-amber-200"
+                      }`}
+                    >
                       {item.badge}
                     </span>
                   )}
@@ -276,222 +626,270 @@ export default function AdminPage() {
           </nav>
         </div>
 
-        {/* Sidebar Footer */}
-        <div className="p-4 border-t border-white/10 space-y-3">
-          <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 space-y-1.5">
+        {/* Sidebar Footer Details */}
+        <div className="p-4 border-t border-neutral-100 space-y-3">
+          <div className="p-3 rounded-xl bg-[#47216B]/5 border border-[#47216B]/15 space-y-1">
             <div className="flex items-center justify-between text-[11px]">
-              <span className="text-neutral-400">Database Engine</span>
-              <span className="inline-flex items-center gap-1.5 font-bold text-emerald-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="font-semibold text-neutral-600">Database Engine</span>
+              <span className="inline-flex items-center gap-1.5 font-bold text-[#47216B]">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 MongoDB
               </span>
             </div>
-            <p className="text-[10px] text-neutral-400 font-mono truncate">
-              mongodb://localhost:27017
+            <p className="text-[10px] text-neutral-500 font-mono truncate">
+              localhost:27017/godigitify
             </p>
           </div>
 
           <Link
             href="/"
             target="_blank"
-            className="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white text-xs font-medium border border-white/10 transition-colors"
+            className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-neutral-700 hover:text-neutral-900 text-xs font-semibold border border-neutral-200 transition-colors"
           >
-            <span>Live Web Platform</span>
+            <span>Live Marketing Site</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </Link>
         </div>
       </aside>
 
-      {/* Main Content Pane */}
+      {/* MAIN CONSOLE AREA */}
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        {/* Top App Header */}
-        <header className="h-16 px-8 border-b border-white/10 bg-[#0B0E14]/80 backdrop-blur-md flex items-center justify-between sticky top-0 z-20">
+        {/* Top Chrome Header */}
+        <header className="h-16 px-8 border-b border-neutral-200/80 bg-white/90 backdrop-blur-md flex items-center justify-between sticky top-0 z-20 shadow-xs">
           <div className="flex items-center gap-3">
-            <h1 className="text-base font-bold text-white tracking-tight capitalize">
-              {activeTab === "overview" ? "Executive Intelligence Dashboard" : activeTab}
-            </h1>
-            <span className="text-neutral-400">&bull;</span>
-            <span className="text-xs text-neutral-400 font-medium">
+            <span className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-[#47216B] text-white rounded-md">
+              {activeTab}
+            </span>
+            <span className="text-neutral-300">&bull;</span>
+            <span className="text-xs text-neutral-500 font-medium hidden md:inline">
               We Digitify Possibilities. Ideas Into Intelligent Growth.
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <button
-              onClick={handleRefreshData}
-              disabled={isRefreshing}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-neutral-300 transition-all cursor-pointer"
-              title="Sync with MongoDB cluster"
+              onClick={handlePingDb}
+              disabled={isPingingDb}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-semibold text-[#47216B] transition-colors cursor-pointer"
+              title="Ping MongoDB cluster"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-purple-400" : ""}`} />
-              <span>{isRefreshing ? "Syncing..." : "Sync DB"}</span>
+              <Activity className={`w-3.5 h-3.5 ${isPingingDb ? "animate-spin text-[#47216B]" : ""}`} />
+              <span>{isPingingDb ? "Pinging..." : `${dbPingLatency}ms (MongoDB)`}</span>
             </button>
 
-            <div className="flex items-center gap-2.5 pl-3 border-l border-white/10">
-              <div className="w-7 h-7 rounded-full bg-[#47216B] border border-purple-400/30 flex items-center justify-center text-xs font-bold text-white">
+            <button
+              onClick={handleResetToDefaults}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-600 text-xs font-medium border border-neutral-200 transition-colors cursor-pointer"
+              title="Reset sample data"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span className="hidden sm:inline">Reset Defaults</span>
+            </button>
+
+            <div className="flex items-center gap-2.5 pl-3 border-l border-neutral-200">
+              <div className="w-8 h-8 rounded-full bg-[#47216B] flex items-center justify-center text-xs font-bold text-white shadow-xs">
                 GA
               </div>
               <div className="text-left hidden sm:block">
-                <div className="text-xs font-bold text-white leading-tight">Godigitify Admin</div>
+                <div className="text-xs font-bold text-neutral-900 leading-tight">Godigitify Admin</div>
                 <div className="text-[10px] text-neutral-400 font-mono">admin@godigitify.com</div>
               </div>
             </div>
           </div>
         </header>
 
-        {/* Tab Body */}
-        <main className="p-8 space-y-8">
+        {/* Content Body */}
+        <main className="p-6 sm:p-8 space-y-8">
           {/* TAB 1: OVERVIEW DASHBOARD */}
           {activeTab === "overview" && (
             <div className="space-y-8 animate-in fade-in">
-              {/* Metric KPI cards */}
+              {/* Flagship Hero Banner in Godigitify Brand Purple #47216B */}
+              <div className="relative w-full rounded-2xl bg-[#47216B] py-8 sm:py-10 px-8 text-white overflow-hidden shadow-sm">
+                {/* SVG Concentric Arcs Background (Godigitify Visual Motif) */}
+                <svg
+                  className="absolute right-0 top-0 bottom-0 h-full w-auto text-white/10 pointer-events-none"
+                  viewBox="0 0 200 200"
+                  fill="none"
+                >
+                  <circle cx="200" cy="100" r="40" stroke="currentColor" strokeWidth="4" />
+                  <circle cx="200" cy="100" r="65" stroke="currentColor" strokeWidth="4" />
+                  <circle cx="200" cy="100" r="90" stroke="currentColor" strokeWidth="4" />
+                  <circle cx="200" cy="100" r="115" stroke="currentColor" strokeWidth="4" />
+                  <circle cx="200" cy="100" r="140" stroke="currentColor" strokeWidth="4" />
+                </svg>
+
+                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div>
+                    <span className="inline-block bg-white text-[#47216B] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-xs mb-2">
+                      COMMAND CENTER &bull; MONGODB POWERED
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                      Welcome to Godigitify™ Console
+                    </h2>
+                    <p className="text-xs sm:text-sm text-purple-100 max-w-xl mt-1 leading-relaxed">
+                      Real-time telemetry across CRM inquiry pipeline, client workspaces, appointment scheduling, and MongoDB document collections.
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <button
+                      onClick={() => setShowAddInquiryModal(true)}
+                      className="px-4 py-2.5 rounded-xl bg-white text-[#47216B] font-bold text-xs uppercase tracking-wider hover:bg-neutral-100 shadow-sm transition-all cursor-pointer flex items-center gap-2"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>New Inquiry</span>
+                    </button>
+                    <button
+                      onClick={() => setShowAddBookingModal(true)}
+                      className="px-4 py-2.5 rounded-xl bg-purple-900/40 text-white font-bold text-xs uppercase tracking-wider hover:bg-purple-900/60 border border-white/20 transition-all cursor-pointer flex items-center gap-2"
+                    >
+                      <Calendar className="w-4 h-4" />
+                      <span>Book Slot</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* 4 Primary KPI Cards in Pure White with #47216B Highlights */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {/* Metric 1 */}
-                <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 shadow-sm relative overflow-hidden">
+                <div
+                  onClick={() => setActiveTab("inquiries")}
+                  className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-md hover:border-[#47216B]/40 transition-all cursor-pointer"
+                >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                       Total Inquiries
                     </span>
-                    <Inbox className="w-5 h-5 text-[#C084FC]" />
+                    <div className="w-9 h-9 rounded-xl bg-[#47216B]/10 text-[#47216B] flex items-center justify-center">
+                      <Inbox className="w-5 h-5" />
+                    </div>
                   </div>
-                  <div className="text-3xl font-extrabold text-white mt-3">
+                  <div className="text-3xl font-extrabold text-neutral-900 mt-2">
                     {inquiries.length}
                   </div>
                   <div className="mt-2 flex items-center gap-2 text-xs">
-                    <span className="px-2 py-0.5 rounded-md font-bold text-[11px] bg-amber-500/20 text-amber-300">
-                      {pendingInquiriesCount} Pending Review
+                    <span className="px-2 py-0.5 rounded-md font-bold text-[11px] bg-amber-50 text-amber-800 border border-amber-200">
+                      {pendingInquiriesCount} Pending
                     </span>
-                    <span className="text-neutral-400">&bull; CRM Pipeline</span>
+                    <span className="text-neutral-500">Leads captured</span>
                   </div>
                 </div>
 
                 {/* Metric 2 */}
-                <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 shadow-sm">
+                <div
+                  onClick={() => setActiveTab("bookings")}
+                  className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-md hover:border-emerald-500/40 transition-all cursor-pointer"
+                >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                       Consultations
                     </span>
-                    <Calendar className="w-5 h-5 text-emerald-400" />
+                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                      <Calendar className="w-5 h-5" />
+                    </div>
                   </div>
-                  <div className="text-3xl font-extrabold text-white mt-3">
+                  <div className="text-3xl font-extrabold text-neutral-900 mt-2">
                     {bookings.length}
                   </div>
-                  <div className="mt-2 flex items-center gap-2 text-xs text-neutral-400">
-                    <span className="font-semibold text-emerald-400">
-                      {bookings.filter((b) => b.status === "CONFIRMED").length} Confirmed
+                  <div className="mt-2 flex items-center gap-2 text-xs">
+                    <span className="px-2 py-0.5 rounded-md font-bold text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      {confirmedBookingsCount} Confirmed
                     </span>
-                    <span>&bull; Architecture Advisory</span>
+                    <span className="text-neutral-500">Advisory calls</span>
                   </div>
                 </div>
 
                 {/* Metric 3 */}
-                <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 shadow-sm">
+                <div
+                  onClick={() => setActiveTab("projects")}
+                  className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-md hover:border-sky-500/40 transition-all cursor-pointer"
+                >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                       Live Workspaces
                     </span>
-                    <FolderKanban className="w-5 h-5 text-sky-400" />
+                    <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
+                      <FolderKanban className="w-5 h-5" />
+                    </div>
                   </div>
-                  <div className="text-3xl font-extrabold text-white mt-3">
+                  <div className="text-3xl font-extrabold text-neutral-900 mt-2">
                     {projects.length}
                   </div>
-                  <div className="mt-2 text-xs text-neutral-400 truncate">
+                  <div className="mt-2 text-xs text-neutral-500 truncate">
                     <span>Active on </span>
-                    <span className="text-white font-mono">godigitify.app</span>
+                    <span className="text-neutral-800 font-mono font-semibold">godigitify.app</span>
                   </div>
                 </div>
 
                 {/* Metric 4 */}
-                <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 shadow-sm">
+                <div
+                  onClick={() => setActiveTab("subscribers")}
+                  className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-md hover:border-purple-400 transition-all cursor-pointer"
+                >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                       Newsletter Leads
                     </span>
-                    <Mail className="w-5 h-5 text-pink-400" />
+                    <div className="w-9 h-9 rounded-xl bg-purple-50 text-[#47216B] flex items-center justify-center">
+                      <Mail className="w-5 h-5" />
+                    </div>
                   </div>
-                  <div className="text-3xl font-extrabold text-white mt-3">
+                  <div className="text-3xl font-extrabold text-neutral-900 mt-2">
                     {subscribers.length}
                   </div>
-                  <div className="mt-2 text-xs text-neutral-400">
-                    <span className="text-emerald-400 font-semibold">100% Opt-In Active</span>
+                  <div className="mt-2 text-xs text-neutral-500">
+                    <span className="text-emerald-700 font-semibold">{activeSubscribersCount} Active Leads</span>
                   </div>
                 </div>
               </div>
 
-              {/* Database & System Architecture Banner */}
-              <div className="p-6 rounded-2xl bg-gradient-to-r from-[#47216B]/20 via-[#47216B]/10 to-transparent border border-purple-500/20 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#47216B] flex items-center justify-center text-white shrink-0 shadow-lg shadow-purple-900/30">
-                    <Database className="w-6 h-6 text-[#C084FC]" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-base font-bold text-white">MongoDB Enterprise Database Active</h2>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                        Replica Set Ready
-                      </span>
-                    </div>
-                    <p className="text-xs text-neutral-400 mt-1">
-                      Models: Users, ContactInquiry, Bookings, Projects, NewsletterSubscriber, JobOpening, JobApplication
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={() => setActiveTab("database")}
-                    className="px-4 py-2 rounded-lg bg-[#47216B] hover:bg-[#5B2D90] text-white font-semibold text-xs transition-colors cursor-pointer"
-                  >
-                    Inspect DB Telemetry &rarr;
-                  </button>
-                </div>
-              </div>
-
-              {/* Two Column Grid: Recent Inquiries + Quick Actions */}
+              {/* 2-Column Split: Recent Leads Table + MongoDB Cluster Card */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                {/* Recent Inquiries */}
-                <div className="lg:col-span-8 p-6 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+                {/* Left: Recent Inquiries */}
+                <div className="lg:col-span-8 bg-white rounded-2xl p-6 border border-neutral-200/80 shadow-xs space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-sm font-bold text-white">Recent Customer Inquiries</h3>
-                      <p className="text-xs text-neutral-400">
-                        Inquiries from /contact and publication downloads
+                      <h3 className="text-base font-bold text-neutral-900">Recent Customer Enquiries</h3>
+                      <p className="text-xs text-neutral-500">
+                        Received from /contact form submissions and publication downloads
                       </p>
                     </div>
                     <button
                       onClick={() => setActiveTab("inquiries")}
-                      className="text-xs font-semibold text-[#C084FC] hover:underline"
+                      className="text-xs font-bold text-[#47216B] hover:underline"
                     >
                       View All ({inquiries.length}) &rarr;
                     </button>
                   </div>
 
-                  <div className="divide-y divide-white/5">
-                    {inquiries.slice(0, 3).map((inq) => (
+                  <div className="divide-y divide-neutral-100">
+                    {inquiries.slice(0, 4).map((inq) => (
                       <div
                         key={inq.id}
                         onClick={() => {
                           setSelectedInquiry(inq);
                           setCrmNoteDraft(inq.notes || "");
                         }}
-                        className="py-3.5 flex items-center justify-between hover:bg-white/[0.02] -mx-2 px-2 rounded-lg cursor-pointer transition-colors"
+                        className="py-3.5 flex items-center justify-between hover:bg-purple-50/40 -mx-2 px-3 rounded-xl cursor-pointer transition-colors"
                       >
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center font-bold text-xs text-[#C084FC]">
+                        <div className="flex items-center gap-3.5">
+                          <div className="w-9 h-9 rounded-full bg-[#47216B]/10 border border-[#47216B]/20 flex items-center justify-center font-bold text-xs text-[#47216B]">
                             {inq.firstName[0]}
-                            {inq.lastName[0]}
+                            {inq.lastName[0] || ""}
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-bold text-white">
+                              <span className="text-xs font-bold text-neutral-900">
                                 {inq.firstName} {inq.lastName}
                               </span>
                               {inq.company && (
-                                <span className="text-[11px] text-neutral-400 font-medium">
-                                  ({inq.company})
+                                <span className="text-[11px] text-neutral-500 font-medium">
+                                  &bull; {inq.company}
                                 </span>
                               )}
                             </div>
-                            <p className="text-[11px] text-neutral-400 truncate max-w-md">
+                            <p className="text-[11px] text-neutral-500 truncate max-w-sm sm:max-w-md">
                               {inq.message}
                             </p>
                           </div>
@@ -499,12 +897,12 @@ export default function AdminPage() {
 
                         <div className="flex items-center gap-3">
                           <span
-                            className={`px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${
+                            className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                               inq.status === "PENDING"
-                                ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                                ? "bg-amber-50 text-amber-800 border border-amber-200"
                                 : inq.status === "IN_REVIEW"
-                                ? "bg-sky-500/20 text-sky-300 border border-sky-500/30"
-                                : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                ? "bg-purple-50 text-[#47216B] border border-purple-200"
+                                : "bg-emerald-50 text-emerald-800 border border-emerald-200"
                             }`}
                           >
                             {inq.status.replace("_", " ")}
@@ -516,46 +914,63 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                {/* Quick Shortcuts */}
-                <div className="lg:col-span-4 p-6 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
-                  <h3 className="text-sm font-bold text-white">Data Export & Ops</h3>
+                {/* Right: Quick Ops & Export */}
+                <div className="lg:col-span-4 bg-white rounded-2xl p-6 border border-neutral-200/80 shadow-xs space-y-5">
+                  <div>
+                    <h3 className="text-base font-bold text-neutral-900">Data Exports & Utilities</h3>
+                    <p className="text-xs text-neutral-500">Instant CSV downloads and schemas</p>
+                  </div>
+
                   <div className="space-y-2.5">
                     <button
                       onClick={() => handleExportCSV("inquiries")}
-                      className="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition-all cursor-pointer"
+                      className="w-full flex items-center justify-between p-3.5 rounded-xl bg-neutral-50 hover:bg-[#47216B]/5 border border-neutral-200/80 text-xs font-semibold text-neutral-800 hover:text-[#47216B] transition-all cursor-pointer"
                     >
-                      <div className="flex items-center gap-2.5">
-                        <Download className="w-4 h-4 text-purple-400" />
+                      <div className="flex items-center gap-3">
+                        <Download className="w-4 h-4 text-[#47216B]" />
                         <span>Export Inquiries CSV</span>
                       </div>
-                      <span className="text-[10px] text-neutral-400 font-mono">
+                      <span className="text-[10px] text-neutral-500 font-mono font-bold">
                         {inquiries.length} rows
                       </span>
                     </button>
 
                     <button
                       onClick={() => handleExportCSV("subscribers")}
-                      className="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition-all cursor-pointer"
+                      className="w-full flex items-center justify-between p-3.5 rounded-xl bg-neutral-50 hover:bg-[#47216B]/5 border border-neutral-200/80 text-xs font-semibold text-neutral-800 hover:text-[#47216B] transition-all cursor-pointer"
                     >
-                      <div className="flex items-center gap-2.5">
-                        <Download className="w-4 h-4 text-pink-400" />
-                        <span>Export Newsletter Leads</span>
+                      <div className="flex items-center gap-3">
+                        <Download className="w-4 h-4 text-[#47216B]" />
+                        <span>Export Subscribers CSV</span>
                       </div>
-                      <span className="text-[10px] text-neutral-400 font-mono">
+                      <span className="text-[10px] text-neutral-500 font-mono font-bold">
                         {subscribers.length} rows
+                      </span>
+                    </button>
+
+                    <button
+                      onClick={() => handleExportCSV("bookings")}
+                      className="w-full flex items-center justify-between p-3.5 rounded-xl bg-neutral-50 hover:bg-[#47216B]/5 border border-neutral-200/80 text-xs font-semibold text-neutral-800 hover:text-[#47216B] transition-all cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Download className="w-4 h-4 text-[#47216B]" />
+                        <span>Export Bookings CSV</span>
+                      </div>
+                      <span className="text-[10px] text-neutral-500 font-mono font-bold">
+                        {bookings.length} rows
                       </span>
                     </button>
 
                     <Link
                       href="http://localhost:4000/api/docs"
                       target="_blank"
-                      className="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition-all"
+                      className="w-full flex items-center justify-between p-3.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-semibold text-[#47216B] transition-all"
                     >
-                      <div className="flex items-center gap-2.5">
-                        <Server className="w-4 h-4 text-emerald-400" />
+                      <div className="flex items-center gap-3">
+                        <Server className="w-4 h-4 text-[#47216B]" />
                         <span>OpenAPI / Swagger Specs</span>
                       </div>
-                      <ExternalLink className="w-3.5 h-3.5 text-neutral-400" />
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -566,57 +981,76 @@ export default function AdminPage() {
           {/* TAB 2: CRM INQUIRIES */}
           {activeTab === "inquiries" && (
             <div className="space-y-6 animate-in fade-in">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                {/* Search Bar */}
-                <div className="relative flex-1 max-w-md">
-                  <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search by client name, email, company, or message..."
-                    className="w-full bg-white/5 border border-white/15 pl-10 pr-4 py-2.5 rounded-xl text-xs text-white placeholder-neutral-400 focus:outline-none focus:border-purple-400"
-                  />
+              <div className="bg-white rounded-2xl p-6 border border-neutral-200/80 shadow-xs space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h2 className="text-lg font-bold text-neutral-900">Customer Enquiries & CRM</h2>
+                    <p className="text-xs text-neutral-500">
+                      Manage client leads, whitepaper requests, and proposal status
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      onClick={() => handleExportCSV("inquiries")}
+                      className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-neutral-700 transition-colors cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download CSV</span>
+                    </button>
+                    <button
+                      onClick={() => setShowAddInquiryModal(true)}
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>Add Inquiry</span>
+                    </button>
+                  </div>
                 </div>
 
-                {/* Status Filter Tabs */}
-                <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-                  {["ALL", "PENDING", "IN_REVIEW", "RESOLVED"].map((filterKey) => (
-                    <button
-                      key={filterKey}
-                      onClick={() => setInquiryFilter(filterKey)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                        inquiryFilter === filterKey
-                          ? "bg-[#47216B] text-white border border-purple-400/30"
-                          : "bg-white/5 text-neutral-400 hover:text-white hover:bg-white/10"
-                      }`}
-                    >
-                      {filterKey.replace("_", " ")}
-                    </button>
-                  ))}
-                  <button
-                    onClick={() => handleExportCSV("inquiries")}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-neutral-300 border border-white/10 cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>CSV</span>
-                  </button>
+                {/* Filters & Search */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                  <div className="relative flex-1 max-w-md">
+                    <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search inquiries by name, company, email, or message..."
+                      className="w-full bg-neutral-50 border border-neutral-200 pl-10 pr-4 py-2 rounded-xl text-xs text-neutral-800 placeholder-neutral-400 focus:outline-none focus:border-[#47216B] focus:bg-white transition-colors"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                    {["ALL", "PENDING", "IN_REVIEW", "RESOLVED", "ARCHIVED"].map((filterKey) => (
+                      <button
+                        key={filterKey}
+                        onClick={() => setInquiryFilter(filterKey)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                          inquiryFilter === filterKey
+                            ? "bg-[#47216B] text-white shadow-xs"
+                            : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                        }`}
+                      >
+                        {filterKey.replace("_", " ")}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
               {/* Inquiries Table */}
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
-                <table className="w-full text-left border-collapse">
+              <div className="rounded-2xl border border-neutral-200/80 bg-white shadow-xs overflow-hidden">
+                <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-white/10 bg-white/[0.03] text-[11px] uppercase font-bold text-neutral-400 tracking-wider">
-                      <th className="py-3 px-4">Contact</th>
-                      <th className="py-3 px-4">Type / Request</th>
-                      <th className="py-3 px-4">Message Snippet</th>
-                      <th className="py-3 px-4">Status</th>
-                      <th className="py-3 px-4 text-right">Action</th>
+                    <tr className="border-b border-neutral-200 bg-neutral-50/80 text-[11px] uppercase font-bold text-neutral-500 tracking-wider">
+                      <th className="py-3.5 px-5">Contact Details</th>
+                      <th className="py-3.5 px-4">Inquiry Category</th>
+                      <th className="py-3.5 px-4">Message Snippet</th>
+                      <th className="py-3.5 px-4">Status</th>
+                      <th className="py-3.5 px-5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5 text-xs">
+                  <tbody className="divide-y divide-neutral-100">
                     {filteredInquiries.length === 0 ? (
                       <tr>
                         <td colSpan={5} className="py-12 text-center text-neutral-400">
@@ -631,56 +1065,66 @@ export default function AdminPage() {
                             setSelectedInquiry(inq);
                             setCrmNoteDraft(inq.notes || "");
                           }}
-                          className="hover:bg-white/[0.03] cursor-pointer transition-colors"
+                          className="hover:bg-purple-50/30 cursor-pointer transition-colors"
                         >
-                          <td className="py-3.5 px-4">
-                            <div className="font-bold text-white">
+                          <td className="py-3.5 px-5">
+                            <div className="font-bold text-neutral-900">
                               {inq.firstName} {inq.lastName}
                             </div>
-                            <div className="text-[11px] text-neutral-400">{inq.email}</div>
+                            <div className="text-[11px] text-neutral-500">{inq.email}</div>
                             {inq.company && (
-                              <div className="text-[10px] text-purple-300 font-medium">
+                              <div className="text-[10px] text-[#47216B] font-bold">
                                 {inq.company}
                               </div>
                             )}
                           </td>
                           <td className="py-3.5 px-4">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-white/5 text-neutral-300 border border-white/10">
+                            <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-purple-50 text-[#47216B] border border-purple-200">
                               {inq.inquiryType}
                             </span>
                             {inq.inquiryTitle && (
-                              <div className="text-[11px] text-neutral-400 truncate max-w-[200px] mt-1">
+                              <div className="text-[11px] text-neutral-600 truncate max-w-[200px] mt-1 font-medium">
                                 {inq.inquiryTitle}
                               </div>
                             )}
                           </td>
                           <td className="py-3.5 px-4 max-w-xs">
-                            <p className="text-neutral-300 truncate">{inq.message}</p>
+                            <p className="text-neutral-700 truncate">{inq.message}</p>
                           </td>
                           <td className="py-3.5 px-4">
                             <span
-                              className={`px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${
+                              className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                                 inq.status === "PENDING"
-                                  ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                                  ? "bg-amber-50 text-amber-800 border border-amber-200"
                                   : inq.status === "IN_REVIEW"
-                                  ? "bg-sky-500/20 text-sky-300 border border-sky-500/30"
-                                  : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                  ? "bg-purple-50 text-[#47216B] border border-purple-200"
+                                  : inq.status === "RESOLVED"
+                                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                                  : "bg-neutral-100 text-neutral-600 border border-neutral-200"
                               }`}
                             >
                               {inq.status.replace("_", " ")}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 text-right">
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedInquiry(inq);
-                                setCrmNoteDraft(inq.notes || "");
-                              }}
-                              className="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white text-[11px] font-semibold border border-white/10"
-                            >
-                              Review &rarr;
-                            </button>
+                          <td className="py-3.5 px-5 text-right">
+                            <div className="flex items-center justify-end gap-2" onClick={(e) => e.stopPropagation()}>
+                              <button
+                                onClick={() => {
+                                  setSelectedInquiry(inq);
+                                  setCrmNoteDraft(inq.notes || "");
+                                }}
+                                className="px-3 py-1 rounded-lg bg-neutral-100 hover:bg-[#47216B] hover:text-white text-neutral-700 text-xs font-semibold transition-colors cursor-pointer"
+                              >
+                                Review
+                              </button>
+                              <button
+                                onClick={() => handleDeleteInquiry(inq.id)}
+                                className="p-1 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                                title="Delete record"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       ))
@@ -694,68 +1138,89 @@ export default function AdminPage() {
           {/* TAB 3: CONSULTATIONS & BOOKINGS */}
           {activeTab === "bookings" && (
             <div className="space-y-6 animate-in fade-in">
-              <div className="flex items-center justify-between">
+              <div className="bg-white rounded-2xl p-6 border border-neutral-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-sm font-bold text-white">Client Appointments & Advisory</h2>
-                  <p className="text-xs text-neutral-400">
-                    Scheduled architecture and technology consultations
+                  <h2 className="text-lg font-bold text-neutral-900">Consultation Bookings</h2>
+                  <p className="text-xs text-neutral-500">
+                    Client technology architecture sessions and advisory reservations
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  {["ALL", "PENDING", "CONFIRMED", "COMPLETED"].map((st) => (
-                    <button
-                      key={st}
-                      onClick={() => setBookingFilter(st)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-                        bookingFilter === st
-                          ? "bg-[#47216B] text-white"
-                          : "bg-white/5 text-neutral-400 hover:text-white"
-                      }`}
-                    >
-                      {st}
-                    </button>
-                  ))}
+                  <button
+                    onClick={() => handleExportCSV("bookings")}
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-neutral-700 transition-colors cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>CSV</span>
+                  </button>
+                  <button
+                    onClick={() => setShowAddBookingModal(true)}
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Schedule Booking</span>
+                  </button>
                 </div>
               </div>
 
+              {/* Status Filters */}
+              <div className="flex items-center gap-2">
+                {["ALL", "PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"].map((st) => (
+                  <button
+                    key={st}
+                    onClick={() => setBookingFilter(st)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+                      bookingFilter === st
+                        ? "bg-[#47216B] text-white shadow-xs"
+                        : "bg-white text-neutral-600 border border-neutral-200 hover:bg-neutral-50"
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+
+              {/* Booking Cards Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {filteredBookings.map((bk) => (
                   <div
                     key={bk.id}
-                    className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4 hover:border-purple-400/30 transition-all"
+                    className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-md transition-all space-y-4"
                   >
                     <div className="flex items-start justify-between">
                       <div>
-                        <h3 className="text-sm font-bold text-white">{bk.fullName}</h3>
-                        <p className="text-xs text-neutral-400">{bk.email}</p>
+                        <h3 className="text-sm font-bold text-neutral-900">{bk.fullName}</h3>
+                        <p className="text-xs text-neutral-500">{bk.email}</p>
                       </div>
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                        className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase ${
                           bk.status === "CONFIRMED"
-                            ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                            : "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                            ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                            : bk.status === "COMPLETED"
+                            ? "bg-purple-50 text-[#47216B] border border-purple-200"
+                            : "bg-amber-50 text-amber-800 border border-amber-200"
                         }`}
                       >
                         {bk.status}
                       </span>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-white/5 space-y-1.5 text-xs">
-                      <div className="font-semibold text-purple-300">{bk.serviceType}</div>
-                      <div className="flex items-center gap-2 text-neutral-400">
-                        <Clock className="w-3.5 h-3.5 text-neutral-400" />
+                    <div className="p-3.5 rounded-xl bg-purple-50/50 border border-purple-100 space-y-1.5 text-xs">
+                      <div className="font-bold text-[#47216B]">{bk.serviceType}</div>
+                      <div className="flex items-center gap-2 text-neutral-600">
+                        <Clock className="w-3.5 h-3.5 text-[#47216B]" />
                         <span>{bk.timeSlot}</span>
                       </div>
-                      <div className="text-neutral-400">
+                      <div className="text-neutral-600">
                         Date:{" "}
-                        <span className="text-white font-medium">
+                        <span className="text-neutral-900 font-semibold">
                           {new Date(bk.preferredDate).toLocaleDateString()}
                         </span>
                       </div>
                     </div>
 
                     {bk.notes && (
-                      <p className="text-xs text-neutral-300 italic border-l-2 border-purple-500/40 pl-2.5">
+                      <p className="text-xs text-neutral-600 italic border-l-2 border-[#47216B] pl-2.5">
                         &ldquo;{bk.notes}&rdquo;
                       </p>
                     )}
@@ -764,7 +1229,7 @@ export default function AdminPage() {
                       {bk.status !== "CONFIRMED" && (
                         <button
                           onClick={() => handleUpdateBookingStatus(bk.id, "CONFIRMED")}
-                          className="flex-1 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 text-xs font-semibold border border-emerald-500/30 cursor-pointer"
+                          className="flex-1 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
                         >
                           Confirm
                         </button>
@@ -772,11 +1237,18 @@ export default function AdminPage() {
                       {bk.status !== "COMPLETED" && (
                         <button
                           onClick={() => handleUpdateBookingStatus(bk.id, "COMPLETED")}
-                          className="flex-1 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-neutral-300 text-xs font-semibold border border-white/10 cursor-pointer"
+                          className="flex-1 py-2 rounded-lg bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
                         >
-                          Mark Done
+                          Mark Completed
                         </button>
                       )}
+                      <button
+                        onClick={() => handleDeleteBooking(bk.id)}
+                        className="p-2 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                        title="Remove booking"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
                     </div>
                   </div>
                 ))}
@@ -787,66 +1259,86 @@ export default function AdminPage() {
           {/* TAB 4: WORKSPACES & SITES */}
           {activeTab === "projects" && (
             <div className="space-y-6 animate-in fade-in">
-              <div className="flex items-center justify-between">
+              <div className="bg-white rounded-2xl p-6 border border-neutral-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-sm font-bold text-white">Scaffolded Workspaces</h2>
-                  <p className="text-xs text-neutral-400">
-                    Client sites generated via /get-started onboarding flow
+                  <h2 className="text-lg font-bold text-neutral-900">Workspaces & Client Sites</h2>
+                  <p className="text-xs text-neutral-500">
+                    Multi-tenant digital studios provisioned via /get-started builder
                   </p>
                 </div>
+                <button
+                  onClick={() => setShowAddProjectModal(true)}
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>New Workspace</span>
+                </button>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {projects.map((proj) => (
                   <div
                     key={proj.id}
-                    className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4 hover:border-purple-400/30 transition-all"
+                    className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs hover:shadow-md transition-all space-y-4"
                   >
                     <div className="flex items-start justify-between">
                       <div>
-                        <h3 className="text-sm font-bold text-white">{proj.name}</h3>
-                        <p className="text-xs text-neutral-400 font-mono">
+                        <h3 className="text-base font-bold text-neutral-900">{proj.name}</h3>
+                        <p className="text-xs text-[#47216B] font-mono font-medium">
                           {proj.subdomain}.godigitify.app
                         </p>
                       </div>
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                        className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase ${
                           proj.status === "DEPLOYED"
-                            ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                            : "bg-sky-500/20 text-sky-300 border border-sky-500/30"
+                            ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                            : "bg-sky-50 text-sky-800 border border-sky-200"
                         }`}
                       >
                         {proj.status}
                       </span>
                     </div>
 
-                    <div className="space-y-1 text-xs text-neutral-300">
+                    <div className="space-y-1.5 text-xs text-neutral-600 bg-neutral-50 p-3 rounded-xl border border-neutral-200/60">
                       <div>
-                        Goal: <span className="text-white font-semibold">{proj.goal}</span>
+                        Goal: <span className="text-neutral-900 font-semibold">{proj.goal}</span>
                       </div>
                       <div>
-                        Template: <span className="text-purple-300 font-mono">{proj.template}</span>
+                        Template: <span className="text-[#47216B] font-mono font-medium">{proj.template}</span>
                       </div>
                       {proj.customDomain && (
                         <div>
-                          Custom: <span className="text-emerald-400 font-mono">{proj.customDomain}</span>
+                          Custom: <span className="text-emerald-700 font-mono font-semibold">{proj.customDomain}</span>
                         </div>
                       )}
                     </div>
 
-                    <div className="pt-2 border-t border-white/5 flex items-center justify-between">
-                      <span className="text-[10px] text-neutral-400">
-                        {new Date(proj.createdAt).toLocaleDateString()}
-                      </span>
-                      <a
-                        href={`https://${proj.subdomain}.godigitify.app`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C084FC] hover:underline"
+                    <div className="pt-2 border-t border-neutral-100 flex items-center justify-between">
+                      <button
+                        onClick={() => handleToggleProjectStatus(proj.id)}
+                        className="text-[11px] font-semibold text-neutral-600 hover:text-neutral-900 cursor-pointer"
                       >
-                        <span>Open Canvas</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
+                        Status: {proj.status === "DEPLOYED" ? "Pause" : "Deploy"}
+                      </button>
+
+                      <div className="flex items-center gap-3">
+                        <a
+                          href={`https://${proj.subdomain}.godigitify.app`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#47216B] hover:underline"
+                        >
+                          <span>Open Studio</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                        <button
+                          onClick={() => handleDeleteProject(proj.id)}
+                          className="text-neutral-400 hover:text-rose-600 cursor-pointer"
+                          title="Delete workspace"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -857,51 +1349,87 @@ export default function AdminPage() {
           {/* TAB 5: NEWSLETTER LEADS */}
           {activeTab === "subscribers" && (
             <div className="space-y-6 animate-in fade-in">
-              <div className="flex items-center justify-between">
+              <div className="bg-white rounded-2xl p-6 border border-neutral-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-sm font-bold text-white">Newsletter Leads & Intelligence Briefs</h2>
-                  <p className="text-xs text-neutral-400">
-                    Capturing enterprise decision-makers and subscribers
+                  <h2 className="text-lg font-bold text-neutral-900">Newsletter Subscriber Leads</h2>
+                  <p className="text-xs text-neutral-500">
+                    Direct opt-in subscribers from website footer and intelligence publications
                   </p>
                 </div>
-                <button
-                  onClick={() => handleExportCSV("subscribers")}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#47216B] hover:bg-[#5B2D90] text-xs font-semibold text-white transition-colors cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download Leads CSV</span>
-                </button>
+                <div className="flex items-center gap-2.5">
+                  <button
+                    onClick={() => handleExportCSV("subscribers")}
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-neutral-700 transition-colors cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Export CSV</span>
+                  </button>
+                  <button
+                    onClick={() => setShowAddSubscriberModal(true)}
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Add Subscriber</span>
+                  </button>
+                </div>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
+              {/* Table */}
+              <div className="rounded-2xl border border-neutral-200/80 bg-white shadow-xs overflow-hidden">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-white/10 bg-white/[0.03] text-[11px] uppercase font-bold text-neutral-400 tracking-wider">
-                      <th className="py-3 px-4">Email Address</th>
-                      <th className="py-3 px-4">Signup Source</th>
-                      <th className="py-3 px-4">Status</th>
-                      <th className="py-3 px-4">Subscribed At</th>
+                    <tr className="border-b border-neutral-200 bg-neutral-50/80 text-[11px] uppercase font-bold text-neutral-500 tracking-wider">
+                      <th className="py-3.5 px-5">Subscriber Email</th>
+                      <th className="py-3.5 px-4">Origin / Channel</th>
+                      <th className="py-3.5 px-4">Status</th>
+                      <th className="py-3.5 px-4">Subscribed Date</th>
+                      <th className="py-3.5 px-5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y divide-neutral-100">
                     {subscribers.map((sub) => (
-                      <tr key={sub.id} className="hover:bg-white/[0.03]">
-                        <td className="py-3 px-4 font-mono text-white font-medium">
+                      <tr key={sub.id} className="hover:bg-purple-50/30">
+                        <td className="py-3.5 px-5 font-mono text-neutral-900 font-bold">
                           {sub.email}
                         </td>
-                        <td className="py-3 px-4">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-white/5 text-purple-300 border border-white/10">
+                        <td className="py-3.5 px-4">
+                          <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-purple-50 text-[#47216B] border border-purple-200">
                             {sub.source}
                           </span>
                         </td>
-                        <td className="py-3 px-4">
-                          <span className="text-emerald-400 font-semibold inline-flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                            Active
+                        <td className="py-3.5 px-4">
+                          <span
+                            className={`inline-flex items-center gap-1.5 text-xs font-bold ${
+                              sub.isActive ? "text-emerald-700" : "text-neutral-400"
+                            }`}
+                          >
+                            <span
+                              className={`w-2 h-2 rounded-full ${
+                                sub.isActive ? "bg-emerald-500" : "bg-neutral-300"
+                              }`}
+                            />
+                            {sub.isActive ? "Active" : "Unsubscribed"}
                           </span>
                         </td>
-                        <td className="py-3 px-4 text-neutral-400">
+                        <td className="py-3.5 px-4 text-neutral-500">
                           {new Date(sub.createdAt).toLocaleDateString()}
+                        </td>
+                        <td className="py-3.5 px-5 text-right">
+                          <div className="flex items-center justify-end gap-2">
+                            <button
+                              onClick={() => handleToggleSubscriber(sub.id)}
+                              className="px-2.5 py-1 rounded bg-neutral-100 hover:bg-neutral-200 text-[11px] font-semibold text-neutral-700 cursor-pointer"
+                            >
+                              {sub.isActive ? "Deactivate" : "Activate"}
+                            </button>
+                            <button
+                              onClick={() => handleDeleteSubscriber(sub.id)}
+                              className="p-1 rounded text-neutral-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                              title="Delete"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -911,86 +1439,101 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* TAB 6: CAREERS & APPLICATIONS */}
+          {/* TAB 6: CAREERS & TALENT */}
           {activeTab === "careers" && (
             <div className="space-y-8 animate-in fade-in">
-              <div>
-                <h2 className="text-sm font-bold text-white mb-3">Active Job Openings</h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {jobs.map((job) => (
-                    <div
-                      key={job.id}
-                      className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2"
-                    >
-                      <div className="text-xs font-bold text-white">{job.title}</div>
-                      <div className="text-[11px] text-neutral-400">{job.categoryName}</div>
-                      <div className="flex items-center justify-between text-[11px] text-neutral-400 pt-2 border-t border-white/5">
-                        <span>{job.location}</span>
-                        <span className="px-2 py-0.5 rounded bg-purple-500/20 text-[#C084FC] font-semibold">
-                          {job.applicationsCount} Candidates
-                        </span>
-                      </div>
-                    </div>
-                  ))}
+              <div className="bg-white rounded-2xl p-6 border border-neutral-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-bold text-neutral-900">Talent Acquisition & Openings</h2>
+                  <p className="text-xs text-neutral-500">
+                    Job postings published on /careers and candidate interview pipeline
+                  </p>
                 </div>
+                <button
+                  onClick={() => setShowAddJobModal(true)}
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Post Job Opening</span>
+                </button>
               </div>
 
-              <div>
-                <h2 className="text-sm font-bold text-white mb-3">Candidate Applications</h2>
-                <div className="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
-                  <table className="w-full text-left border-collapse text-xs">
-                    <thead>
-                      <tr className="border-b border-white/10 bg-white/[0.03] text-[11px] uppercase font-bold text-neutral-400 tracking-wider">
-                        <th className="py-3 px-4">Applicant</th>
-                        <th className="py-3 px-4">Applying For</th>
-                        <th className="py-3 px-4">Experience</th>
-                        <th className="py-3 px-4">Status</th>
-                        <th className="py-3 px-4 text-right">Profile</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/5">
-                      {applications.map((app) => (
-                        <tr
-                          key={app.id}
-                          onClick={() => setSelectedApp(app)}
-                          className="hover:bg-white/[0.03] cursor-pointer"
-                        >
-                          <td className="py-3 px-4">
-                            <div className="font-bold text-white">{app.fullName}</div>
-                            <div className="text-[11px] text-neutral-400">{app.email}</div>
-                          </td>
-                          <td className="py-3 px-4 text-neutral-300 font-medium">
-                            {app.jobTitle}
-                          </td>
-                          <td className="py-3 px-4 text-neutral-300">{app.experienceYears}</td>
-                          <td className="py-3 px-4">
-                            <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                                app.status === "INTERVIEW"
-                                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                                  : "bg-sky-500/20 text-sky-300 border border-sky-500/30"
-                              }`}
-                            >
-                              {app.status}
-                            </span>
-                          </td>
-                          <td className="py-3 px-4 text-right">
-                            <a
-                              href={app.linkedinUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1 text-[#C084FC] hover:underline"
-                            >
-                              <span>LinkedIn</span>
-                              <ExternalLink className="w-3 h-3" />
-                            </a>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+              {/* Job Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {jobs.map((job) => (
+                  <div
+                    key={job.id}
+                    className="p-5 rounded-2xl bg-white border border-neutral-200/80 shadow-xs space-y-3"
+                  >
+                    <div className="text-sm font-bold text-neutral-900">{job.title}</div>
+                    <div className="text-xs text-[#47216B] font-semibold">{job.categoryName}</div>
+                    <div className="flex items-center justify-between text-xs text-neutral-500 pt-2 border-t border-neutral-100">
+                      <span>{job.location} &bull; {job.experience}</span>
+                      <span className="px-2 py-0.5 rounded bg-purple-50 text-[#47216B] font-bold">
+                        {job.applicationsCount} Applicants
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Candidate Applications */}
+              <div className="rounded-2xl border border-neutral-200/80 bg-white shadow-xs overflow-hidden">
+                <div className="p-5 border-b border-neutral-200 bg-neutral-50/50">
+                  <h3 className="text-sm font-bold text-neutral-900">Candidate Pipeline ({applications.length})</h3>
                 </div>
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-neutral-200 bg-neutral-50/80 text-[11px] uppercase font-bold text-neutral-500 tracking-wider">
+                      <th className="py-3 px-5">Candidate Name</th>
+                      <th className="py-3 px-4">Applied Role</th>
+                      <th className="py-3 px-4">Experience</th>
+                      <th className="py-3 px-4">Hiring Stage</th>
+                      <th className="py-3 px-5 text-right">Resume / LinkedIn</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-neutral-100">
+                    {applications.map((app) => (
+                      <tr
+                        key={app.id}
+                        onClick={() => setSelectedApp(app)}
+                        className="hover:bg-purple-50/30 cursor-pointer"
+                      >
+                        <td className="py-3.5 px-5">
+                          <div className="font-bold text-neutral-900">{app.fullName}</div>
+                          <div className="text-[11px] text-neutral-500">{app.email}</div>
+                        </td>
+                        <td className="py-3.5 px-4 text-neutral-800 font-semibold">
+                          {app.jobTitle}
+                        </td>
+                        <td className="py-3.5 px-4 text-neutral-600">{app.experienceYears}</td>
+                        <td className="py-3.5 px-4">
+                          <span
+                            className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase ${
+                              app.status === "INTERVIEW"
+                                ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                                : "bg-purple-50 text-[#47216B] border border-purple-200"
+                            }`}
+                          >
+                            {app.status}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-5 text-right">
+                          <a
+                            href={app.linkedinUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 font-bold text-[#47216B] hover:underline"
+                          >
+                            <span>Profile</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           )}
@@ -998,90 +1541,130 @@ export default function AdminPage() {
           {/* TAB 7: MONGODB DATABASE HEALTH */}
           {activeTab === "database" && (
             <div className="space-y-6 animate-in fade-in max-w-4xl">
-              <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10 space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                      <Database className="w-5 h-5" />
+              <div className="bg-white rounded-2xl p-6 sm:p-8 border border-neutral-200/80 shadow-xs space-y-6">
+                <div className="flex items-center justify-between pb-5 border-b border-neutral-200">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
+                      <Database className="w-6 h-6" />
                     </div>
                     <div>
-                      <h2 className="text-base font-bold text-white">MongoDB Cluster Connectivity</h2>
-                      <p className="text-xs text-neutral-400">
-                        Configured in NestJS backend via Prisma MongoDB provider
+                      <div className="flex items-center gap-2">
+                        <h2 className="text-lg font-bold text-neutral-900">MongoDB Cluster Connectivity</h2>
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200">
+                          Active & Healthy
+                        </span>
+                      </div>
+                      <p className="text-xs text-neutral-500 mt-0.5">
+                        Integrated via NestJS Prisma Client with BSON ObjectId primary keys
                       </p>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                    🟢 Live & Healthy
-                  </span>
+
+                  <button
+                    onClick={handlePingDb}
+                    disabled={isPingingDb}
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${isPingingDb ? "animate-spin" : ""}`} />
+                    <span>{isPingingDb ? "Testing..." : "Test Ping"}</span>
+                  </button>
                 </div>
 
+                {/* 3 Telemetry Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-white/5 space-y-1">
-                    <span className="text-[11px] uppercase font-bold text-neutral-400">
+                  <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200/60 space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-neutral-500">
                       Ping Latency
                     </span>
-                    <div className="text-xl font-bold text-white">12 ms</div>
-                    <span className="text-[10px] text-emerald-400 font-medium">Fast local / intranet</span>
+                    <div className="text-2xl font-extrabold text-[#47216B]">{dbPingLatency} ms</div>
+                    <span className="text-[10px] text-emerald-700 font-semibold">Fast local connection</span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-white/5 space-y-1">
-                    <span className="text-[11px] uppercase font-bold text-neutral-400">
-                      Memory RSS
+                  <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200/60 space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-neutral-500">
+                      Prisma Engine
                     </span>
-                    <div className="text-xl font-bold text-white">88 MB</div>
-                    <span className="text-[10px] text-neutral-400">Node v22 runner</span>
+                    <div className="text-2xl font-extrabold text-neutral-900">v6.19</div>
+                    <span className="text-[10px] text-neutral-500 font-medium">MongoDB Client</span>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-white/5 space-y-1">
-                    <span className="text-[11px] uppercase font-bold text-neutral-400">
-                      Collections Synced
+                  <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200/60 space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-neutral-500">
+                      Collections Registered
                     </span>
-                    <div className="text-xl font-bold text-purple-300">7 Active</div>
-                    <span className="text-[10px] text-neutral-400">Indexes applied</span>
+                    <div className="text-2xl font-extrabold text-[#47216B]">7 Models</div>
+                    <span className="text-[10px] text-neutral-500 font-medium">Indexes synchronized</span>
                   </div>
                 </div>
 
+                {/* Collections List */}
                 <div className="space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-300">
-                    Active MongoDB Collections
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-600">
+                    Active Collections in godigitify database
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     {[
-                      { name: "User", count: "2 docs (Admin & Client)", pk: "_id (ObjectId)" },
-                      { name: "ContactInquiry", count: `${inquiries.length} docs`, pk: "_id (ObjectId)" },
-                      { name: "Booking", count: `${bookings.length} docs`, pk: "_id (ObjectId)" },
-                      { name: "Project", count: `${projects.length} docs`, pk: "_id (ObjectId)" },
-                      { name: "NewsletterSubscriber", count: `${subscribers.length} docs`, pk: "_id (ObjectId)" },
-                      { name: "JobOpening", count: `${jobs.length} docs`, pk: "_id (ObjectId)" },
-                      { name: "JobApplication", count: `${applications.length} docs`, pk: "_id (ObjectId)" },
+                      { name: "User", count: "2 accounts (Admin & Client)", pk: "_id (ObjectId)" },
+                      { name: "ContactInquiry", count: `${inquiries.length} documents`, pk: "_id (ObjectId)" },
+                      { name: "Booking", count: `${bookings.length} reservations`, pk: "_id (ObjectId)" },
+                      { name: "Project", count: `${projects.length} workspaces`, pk: "_id (ObjectId)" },
+                      { name: "NewsletterSubscriber", count: `${subscribers.length} leads`, pk: "_id (ObjectId)" },
+                      { name: "JobOpening", count: `${jobs.length} postings`, pk: "_id (ObjectId)" },
+                      { name: "JobApplication", count: `${applications.length} candidates`, pk: "_id (ObjectId)" },
                     ].map((col) => (
                       <div
                         key={col.name}
-                        className="p-3 rounded-lg bg-white/[0.02] border border-white/5 flex items-center justify-between font-mono"
+                        className="p-3.5 rounded-xl bg-white border border-neutral-200 flex items-center justify-between"
                       >
                         <div>
-                          <span className="font-bold text-white">{col.name}</span>
-                          <span className="block text-[10px] text-neutral-400 font-sans">
+                          <span className="font-bold text-neutral-900">{col.name}</span>
+                          <span className="block text-[11px] text-neutral-500">
                             {col.count}
                           </span>
                         </div>
-                        <span className="text-[10px] text-purple-300">{col.pk}</span>
+                        <span className="text-[11px] font-mono text-[#47216B] font-semibold bg-purple-50 px-2 py-0.5 rounded">
+                          {col.pk}
+                        </span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#47216B]/15 border border-[#47216B]/30 text-xs space-y-2">
-                  <div className="font-bold text-white flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-purple-400" />
-                    <span>MongoDB Connection Environment Specification</span>
+                {/* Connection Details */}
+                <div className="p-5 rounded-xl bg-purple-50 border border-purple-200 text-xs space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-[#47216B] flex items-center gap-2 text-sm">
+                      <ShieldCheck className="w-4 h-4 text-[#47216B]" />
+                      MongoDB Connection URI Configuration
+                    </span>
+                    <div className="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-purple-200 text-[11px]">
+                      <button
+                        onClick={() => setSelectedDbUriType("local")}
+                        className={`px-2 py-0.5 rounded font-semibold ${
+                          selectedDbUriType === "local" ? "bg-[#47216B] text-white" : "text-neutral-600"
+                        }`}
+                      >
+                        Local
+                      </button>
+                      <button
+                        onClick={() => setSelectedDbUriType("atlas")}
+                        className={`px-2 py-0.5 rounded font-semibold ${
+                          selectedDbUriType === "atlas" ? "bg-[#47216B] text-white" : "text-neutral-600"
+                        }`}
+                      >
+                        Atlas Cloud
+                      </button>
+                    </div>
                   </div>
-                  <p className="text-neutral-300 font-mono text-[11px] break-all">
-                    DATABASE_URL=&quot;mongodb://localhost:27017/godigitify?authSource=admin&directConnection=true&quot;
-                  </p>
-                  <p className="text-[11px] text-neutral-400">
-                    To connect to MongoDB Atlas in production, simply update DATABASE_URL in your Azure DevOps Library Secure Files with your cluster connection URI.
+
+                  <div className="p-3 bg-white rounded-lg border border-purple-200 font-mono text-xs text-neutral-800 break-all select-all">
+                    {selectedDbUriType === "local"
+                      ? 'DATABASE_URL="mongodb://localhost:27017/godigitify?authSource=admin&directConnection=true"'
+                      : 'DATABASE_URL="mongodb+srv://<username>:<password>@cluster0.godigitify.mongodb.net/godigitify?retryWrites=true&w=majority"'}
+                  </div>
+
+                  <p className="text-[11px] text-neutral-600 leading-relaxed">
+                    Configured in your local <code className="bg-white px-1.5 py-0.5 rounded text-[#47216B] font-bold">backend/.env</code> and uploaded to your Azure DevOps pipeline library secure files for production deployment.
                   </p>
                 </div>
               </div>
@@ -1090,78 +1673,78 @@ export default function AdminPage() {
         </main>
       </div>
 
-      {/* DETAIL MODAL: CRM INQUIRY */}
+      {/* DETAIL MODAL: CRM INQUIRY SLIDE-OVER */}
       {selectedInquiry && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0B0E14] border border-white/15 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl animate-in zoom-in-95">
-            <div className="flex items-start justify-between pb-4 border-b border-white/10">
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border border-neutral-200 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl animate-in zoom-in-95">
+            <div className="flex items-start justify-between pb-4 border-b border-neutral-200">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#47216B]">
                   CRM Lead Detail
                 </span>
-                <h3 className="text-xl font-bold text-white mt-1">
+                <h3 className="text-xl font-bold text-neutral-900 mt-1">
                   {selectedInquiry.firstName} {selectedInquiry.lastName}
                 </h3>
-                <p className="text-xs text-neutral-400">
+                <p className="text-xs text-neutral-500">
                   {selectedInquiry.email} {selectedInquiry.phone ? `• ${selectedInquiry.phone}` : ""}
                 </p>
               </div>
               <button
                 onClick={() => setSelectedInquiry(null)}
-                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white"
+                className="p-2 rounded-xl hover:bg-neutral-100 text-neutral-400 hover:text-neutral-700 cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-4 text-xs">
-              <div className="p-3 rounded-xl bg-white/5">
-                <span className="text-neutral-400 block text-[10px] uppercase font-bold">Company</span>
-                <span className="font-bold text-white">{selectedInquiry.company || "Not specified"}</span>
+              <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-100">
+                <span className="text-neutral-500 block text-[10px] uppercase font-bold">Company</span>
+                <span className="font-bold text-neutral-900">{selectedInquiry.company || "Not specified"}</span>
               </div>
-              <div className="p-3 rounded-xl bg-white/5">
-                <span className="text-neutral-400 block text-[10px] uppercase font-bold">Category</span>
-                <span className="font-bold text-purple-300">{selectedInquiry.inquiryType}</span>
+              <div className="p-3.5 rounded-xl bg-purple-50 border border-purple-100">
+                <span className="text-neutral-500 block text-[10px] uppercase font-bold">Category</span>
+                <span className="font-bold text-[#47216B]">{selectedInquiry.inquiryType}</span>
               </div>
             </div>
 
             {selectedInquiry.inquiryTitle && (
-              <div className="p-3 rounded-xl bg-purple-950/20 border border-purple-500/20 text-xs">
-                <span className="text-neutral-400 block text-[10px] uppercase font-bold">
+              <div className="p-3.5 rounded-xl bg-purple-50/60 border border-purple-200 text-xs">
+                <span className="text-neutral-500 block text-[10px] uppercase font-bold">
                   Requested Whitepaper / Publication
                 </span>
-                <span className="font-bold text-white">{selectedInquiry.inquiryTitle}</span>
+                <span className="font-bold text-neutral-900">{selectedInquiry.inquiryTitle}</span>
               </div>
             )}
 
             <div>
-              <span className="text-xs font-bold text-neutral-300 block mb-2">Message Body</span>
-              <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-slate-200 leading-relaxed max-h-44 overflow-y-auto">
+              <span className="text-xs font-bold text-neutral-800 block mb-2">Message Body</span>
+              <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 text-xs text-neutral-700 leading-relaxed max-h-40 overflow-y-auto">
                 {selectedInquiry.message}
               </div>
             </div>
 
             <div>
-              <span className="text-xs font-bold text-neutral-300 block mb-2">Internal CRM Notes</span>
+              <span className="text-xs font-bold text-neutral-800 block mb-2">Internal CRM Notes</span>
               <textarea
                 rows={3}
                 value={crmNoteDraft}
                 onChange={(e) => setCrmNoteDraft(e.target.value)}
-                placeholder="Add internal notes on this lead (e.g. called client, sent proposal)..."
-                className="w-full bg-white/5 border border-white/15 p-3 rounded-xl text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-purple-400"
+                placeholder="Log internal sales/engineering notes (e.g. called client, sent pricing)..."
+                className="w-full bg-neutral-50 border border-neutral-200 p-3 rounded-xl text-xs text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-[#47216B] focus:bg-white transition-colors"
               />
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200">
               <div className="flex items-center gap-2">
-                {(["PENDING", "IN_REVIEW", "RESOLVED"] as const).map((st) => (
+                {(["PENDING", "IN_REVIEW", "RESOLVED", "ARCHIVED"] as const).map((st) => (
                   <button
                     key={st}
                     onClick={() => handleUpdateInquiryStatus(selectedInquiry.id, st, crmNoteDraft)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                       selectedInquiry.status === st
-                        ? "bg-[#47216B] text-white border border-purple-400/30"
-                        : "bg-white/5 text-neutral-400 hover:text-white"
+                        ? "bg-[#47216B] text-white shadow-xs"
+                        : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
                     }`}
                   >
                     {st.replace("_", " ")}
@@ -1169,80 +1752,88 @@ export default function AdminPage() {
                 ))}
               </div>
 
-              <button
-                onClick={() => {
-                  handleUpdateInquiryStatus(selectedInquiry.id, selectedInquiry.status, crmNoteDraft);
-                  setSelectedInquiry(null);
-                }}
-                className="px-5 py-2 rounded-xl bg-[#47216B] hover:bg-[#5B2D90] text-white text-xs font-bold cursor-pointer transition-colors"
-              >
-                Save Notes & Close
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => handleDeleteInquiry(selectedInquiry.id)}
+                  className="px-3.5 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold cursor-pointer transition-colors"
+                >
+                  Delete
+                </button>
+                <button
+                  onClick={() => {
+                    handleUpdateInquiryStatus(selectedInquiry.id, selectedInquiry.status, crmNoteDraft);
+                    setSelectedInquiry(null);
+                  }}
+                  className="px-5 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold cursor-pointer transition-colors shadow-xs"
+                >
+                  Save & Close
+                </button>
+              </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* DETAIL MODAL: CAREER APPLICANT */}
+      {/* DETAIL MODAL: CANDIDATE APPLICANT */}
       {selectedApp && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0B0E14] border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-6 shadow-2xl animate-in zoom-in-95">
-            <div className="flex items-start justify-between pb-4 border-b border-white/10">
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border border-neutral-200 rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-6 shadow-2xl animate-in zoom-in-95">
+            <div className="flex items-start justify-between pb-4 border-b border-neutral-200">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400">
-                  Applicant Profile
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#47216B]">
+                  Candidate Profile
                 </span>
-                <h3 className="text-xl font-bold text-white mt-1">{selectedApp.fullName}</h3>
-                <p className="text-xs text-neutral-400">{selectedApp.jobTitle}</p>
+                <h3 className="text-xl font-bold text-neutral-900 mt-1">{selectedApp.fullName}</h3>
+                <p className="text-xs text-neutral-500">{selectedApp.jobTitle}</p>
               </div>
               <button
                 onClick={() => setSelectedApp(null)}
-                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white"
+                className="p-2 rounded-xl hover:bg-neutral-100 text-neutral-400 hover:text-neutral-700 cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-white/5">
-                <span className="text-neutral-400">Experience</span>
-                <span className="font-bold text-white">{selectedApp.experienceYears}</span>
+            <div className="space-y-2.5 text-xs">
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-neutral-50 border border-neutral-100">
+                <span className="text-neutral-500 font-medium">Experience</span>
+                <span className="font-bold text-neutral-900">{selectedApp.experienceYears}</span>
               </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-white/5">
-                <span className="text-neutral-400">Email</span>
-                <span className="font-bold text-white font-mono">{selectedApp.email}</span>
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-neutral-50 border border-neutral-100">
+                <span className="text-neutral-500 font-medium">Email</span>
+                <span className="font-bold text-neutral-900 font-mono">{selectedApp.email}</span>
               </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-white/5">
-                <span className="text-neutral-400">LinkedIn Profile</span>
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-purple-50 border border-purple-100">
+                <span className="text-neutral-500 font-medium">LinkedIn Profile</span>
                 <a
                   href={selectedApp.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-purple-300 font-semibold hover:underline inline-flex items-center gap-1"
+                  className="text-[#47216B] font-bold hover:underline inline-flex items-center gap-1.5"
                 >
-                  <span>View LinkedIn</span>
+                  <span>Open LinkedIn</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
 
             <div>
-              <span className="text-xs font-bold text-neutral-300 block mb-2">Cover Letter</span>
-              <p className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-neutral-300 leading-relaxed">
+              <span className="text-xs font-bold text-neutral-800 block mb-2">Cover Letter / Note</span>
+              <p className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 text-xs text-neutral-700 leading-relaxed">
                 {selectedApp.coverLetter}
               </p>
             </div>
 
-            <div className="pt-2 flex items-center justify-between gap-3 border-t border-white/10">
+            <div className="pt-2 flex items-center justify-between gap-3 border-t border-neutral-200">
               <div className="flex items-center gap-2">
                 {(["REVIEWING", "INTERVIEW", "OFFER", "REJECTED"] as const).map((st) => (
                   <button
                     key={st}
                     onClick={() => handleUpdateAppStatus(selectedApp.id, st)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                       selectedApp.status === st
-                        ? "bg-[#47216B] text-white border border-purple-400/30"
-                        : "bg-white/5 text-neutral-400 hover:text-white"
+                        ? "bg-[#47216B] text-white shadow-xs"
+                        : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
                     }`}
                   >
                     {st}
@@ -1251,12 +1842,481 @@ export default function AdminPage() {
               </div>
               <button
                 onClick={() => setSelectedApp(null)}
-                className="px-4 py-2 rounded-xl bg-white/10 text-white text-xs font-bold"
+                className="px-5 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-xs font-bold cursor-pointer"
               >
-                Done
+                Close
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* CREATE MODAL: ADD INQUIRY */}
+      {showAddInquiryModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <form
+            onSubmit={handleCreateInquiry}
+            className="bg-white border border-neutral-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-4 shadow-2xl animate-in zoom-in-95"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
+              <h3 className="text-lg font-bold text-neutral-900">Add New CRM Inquiry</h3>
+              <button
+                type="button"
+                onClick={() => setShowAddInquiryModal(false)}
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">First Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={newInquiry.firstName}
+                  onChange={(e) => setNewInquiry({ ...newInquiry, firstName: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                  placeholder="Sarah"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">Last Name</label>
+                <input
+                  type="text"
+                  value={newInquiry.lastName}
+                  onChange={(e) => setNewInquiry({ ...newInquiry, lastName: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                  placeholder="Connor"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">Email *</label>
+                <input
+                  type="email"
+                  required
+                  value={newInquiry.email}
+                  onChange={(e) => setNewInquiry({ ...newInquiry, email: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                  placeholder="sarah@example.com"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">Company</label>
+                <input
+                  type="text"
+                  value={newInquiry.company}
+                  onChange={(e) => setNewInquiry({ ...newInquiry, company: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                  placeholder="Cyberdyne"
+                />
+              </div>
+            </div>
+
+            <div className="text-xs">
+              <label className="block font-semibold text-neutral-700 mb-1">Inquiry Category</label>
+              <select
+                value={newInquiry.inquiryType}
+                onChange={(e) => setNewInquiry({ ...newInquiry, inquiryType: e.target.value })}
+                className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+              >
+                <option value="Commercial Advisory">Commercial Advisory</option>
+                <option value="Publication">Publication Request</option>
+                <option value="AI & Agentic Solutions">AI & Agentic Solutions</option>
+                <option value="Cloud Modernization">Cloud Modernization</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div className="text-xs">
+              <label className="block font-semibold text-neutral-700 mb-1">Inquiry Message *</label>
+              <textarea
+                rows={3}
+                required
+                value={newInquiry.message}
+                onChange={(e) => setNewInquiry({ ...newInquiry, message: e.target.value })}
+                placeholder="Client needs autonomous AI agent pipeline and CRM integration..."
+                className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+              />
+            </div>
+
+            <div className="pt-2 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowAddInquiryModal(false)}
+                className="px-4 py-2 rounded-xl text-neutral-600 hover:bg-neutral-100 text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold cursor-pointer"
+              >
+                Save Inquiry
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* CREATE MODAL: ADD BOOKING */}
+      {showAddBookingModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <form
+            onSubmit={handleCreateBooking}
+            className="bg-white border border-neutral-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-4 shadow-2xl animate-in zoom-in-95"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
+              <h3 className="text-lg font-bold text-neutral-900">Schedule Consultation</h3>
+              <button
+                type="button"
+                onClick={() => setShowAddBookingModal(false)}
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">Client Full Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={newBooking.fullName}
+                  onChange={(e) => setNewBooking({ ...newBooking, fullName: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                  placeholder="Jordan Belfort"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">Email *</label>
+                <input
+                  type="email"
+                  required
+                  value={newBooking.email}
+                  onChange={(e) => setNewBooking({ ...newBooking, email: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                  placeholder="jordan@example.com"
+                />
+              </div>
+            </div>
+
+            <div className="text-xs">
+              <label className="block font-semibold text-neutral-700 mb-1">Advisory Service</label>
+              <select
+                value={newBooking.serviceType}
+                onChange={(e) => setNewBooking({ ...newBooking, serviceType: e.target.value })}
+                className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+              >
+                <option value="AI Architecture Advisory">AI Architecture Advisory</option>
+                <option value="Cloud Modernization & DevOps">Cloud Modernization & DevOps</option>
+                <option value="Digital Brand Engineering™">Digital Brand Engineering™</option>
+                <option value="Data Pipeline Engineering">Data Pipeline Engineering</option>
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">Date *</label>
+                <input
+                  type="date"
+                  required
+                  value={newBooking.preferredDate}
+                  onChange={(e) => setNewBooking({ ...newBooking, preferredDate: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">Time Slot *</label>
+                <select
+                  value={newBooking.timeSlot}
+                  onChange={(e) => setNewBooking({ ...newBooking, timeSlot: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                >
+                  <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                  <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                  <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                  <option value="04:00 PM - 05:00 PM">04:00 PM - 05:00 PM</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="text-xs">
+              <label className="block font-semibold text-neutral-700 mb-1">Consultation Agenda</label>
+              <textarea
+                rows={2}
+                value={newBooking.notes}
+                onChange={(e) => setNewBooking({ ...newBooking, notes: e.target.value })}
+                placeholder="Brief notes on client requirements..."
+                className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+              />
+            </div>
+
+            <div className="pt-2 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowAddBookingModal(false)}
+                className="px-4 py-2 rounded-xl text-neutral-600 hover:bg-neutral-100 text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold cursor-pointer"
+              >
+                Schedule & Confirm
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* CREATE MODAL: ADD PROJECT */}
+      {showAddProjectModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <form
+            onSubmit={handleCreateProject}
+            className="bg-white border border-neutral-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-4 shadow-2xl animate-in zoom-in-95"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
+              <h3 className="text-lg font-bold text-neutral-900">Provision New Workspace</h3>
+              <button
+                type="button"
+                onClick={() => setShowAddProjectModal(false)}
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="text-xs">
+              <label className="block font-semibold text-neutral-700 mb-1">Project Name *</label>
+              <input
+                type="text"
+                required
+                value={newProject.name}
+                onChange={(e) => setNewProject({ ...newProject, name: e.target.value })}
+                className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                placeholder="Apex Fitness & Wellness"
+              />
+            </div>
+
+            <div className="text-xs">
+              <label className="block font-semibold text-neutral-700 mb-1">Subdomain (*.godigitify.app) *</label>
+              <div className="flex items-center">
+                <input
+                  type="text"
+                  required
+                  value={newProject.subdomain}
+                  onChange={(e) => setNewProject({ ...newProject, subdomain: e.target.value })}
+                  className="flex-1 bg-neutral-50 border border-neutral-200 p-2.5 rounded-l-xl text-neutral-900"
+                  placeholder="apexfitness"
+                />
+                <span className="bg-neutral-100 border-y border-r border-neutral-200 px-3 py-2.5 rounded-r-xl font-mono text-neutral-600">
+                  .godigitify.app
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">Primary Goal</label>
+                <select
+                  value={newProject.goal}
+                  onChange={(e) => setNewProject({ ...newProject, goal: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                >
+                  <option value="Bookings & Appointments">Bookings & Appointments</option>
+                  <option value="Online Store & Commerce">Online Store & Commerce</option>
+                  <option value="SaaS & Tech Platform">SaaS & Tech Platform</option>
+                  <option value="Portfolio & Visual Showcase">Portfolio & Visual Showcase</option>
+                </select>
+              </div>
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">Template Preset</label>
+                <select
+                  value={newProject.template}
+                  onChange={(e) => setNewProject({ ...newProject, template: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                >
+                  <option value="balance-wellness">Balance Wellness</option>
+                  <option value="helixr-saas">Helixr SaaS</option>
+                  <option value="aura-portfolio">Aura Portfolio</option>
+                  <option value="tutor-platform">Tutor Platform</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="pt-2 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowAddProjectModal(false)}
+                className="px-4 py-2 rounded-xl text-neutral-600 hover:bg-neutral-100 text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold cursor-pointer"
+              >
+                Deploy Workspace
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* CREATE MODAL: ADD SUBSCRIBER */}
+      {showAddSubscriberModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <form
+            onSubmit={handleCreateSubscriber}
+            className="bg-white border border-neutral-200 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-4 shadow-2xl animate-in zoom-in-95"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
+              <h3 className="text-lg font-bold text-neutral-900">Add Newsletter Subscriber</h3>
+              <button
+                type="button"
+                onClick={() => setShowAddSubscriberModal(false)}
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="text-xs">
+              <label className="block font-semibold text-neutral-700 mb-1">Email Address *</label>
+              <input
+                type="email"
+                required
+                value={newSubscriberEmail}
+                onChange={(e) => setNewSubscriberEmail(e.target.value)}
+                className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                placeholder="executive@enterprise.com"
+              />
+            </div>
+
+            <div className="text-xs">
+              <label className="block font-semibold text-neutral-700 mb-1">Acquisition Source</label>
+              <select
+                value={newSubscriberSource}
+                onChange={(e) => setNewSubscriberSource(e.target.value)}
+                className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+              >
+                <option value="footer">Website Footer</option>
+                <option value="insights_hero">Insights Publication</option>
+                <option value="contact_page">Contact Page</option>
+                <option value="direct_partner">Direct Partner Opt-in</option>
+              </select>
+            </div>
+
+            <div className="pt-2 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowAddSubscriberModal(false)}
+                className="px-4 py-2 rounded-xl text-neutral-600 hover:bg-neutral-100 text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold cursor-pointer"
+              >
+                Add Subscriber
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* CREATE MODAL: ADD JOB */}
+      {showAddJobModal && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <form
+            onSubmit={handleCreateJob}
+            className="bg-white border border-neutral-200 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-4 shadow-2xl animate-in zoom-in-95"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-200">
+              <h3 className="text-lg font-bold text-neutral-900">Post Job Opening</h3>
+              <button
+                type="button"
+                onClick={() => setShowAddJobModal(false)}
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="text-xs">
+              <label className="block font-semibold text-neutral-700 mb-1">Role Title *</label>
+              <input
+                type="text"
+                required
+                value={newJob.title}
+                onChange={(e) => setNewJob({ ...newJob, title: e.target.value })}
+                className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                placeholder="Senior Data Platform Engineer"
+              />
+            </div>
+
+            <div className="text-xs">
+              <label className="block font-semibold text-neutral-700 mb-1">Category</label>
+              <select
+                value={newJob.categoryName}
+                onChange={(e) => setNewJob({ ...newJob, categoryName: e.target.value })}
+                className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+              >
+                <option value="Software Engineering / AI">Software Engineering / AI</option>
+                <option value="DevOps & Cloud">DevOps & Cloud</option>
+                <option value="UI/UX & Experience Design">UI/UX & Experience Design</option>
+                <option value="Data & Analytics">Data & Analytics</option>
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">Location</label>
+                <input
+                  type="text"
+                  value={newJob.location}
+                  onChange={(e) => setNewJob({ ...newJob, location: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                  placeholder="Remote / Hybrid"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-neutral-700 mb-1">Experience</label>
+                <input
+                  type="text"
+                  value={newJob.experience}
+                  onChange={(e) => setNewJob({ ...newJob, experience: e.target.value })}
+                  className="w-full bg-neutral-50 border border-neutral-200 p-2.5 rounded-xl text-neutral-900"
+                  placeholder="5+ Years"
+                />
+              </div>
+            </div>
+
+            <div className="pt-2 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowAddJobModal(false)}
+                className="px-4 py-2 rounded-xl text-neutral-600 hover:bg-neutral-100 text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-xs font-bold cursor-pointer"
+              >
+                Publish Opening
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </div>

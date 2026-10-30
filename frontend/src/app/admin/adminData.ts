@@ -299,3 +299,4 @@ export const INITIAL_APPLICATIONS: AdminApplication[] = [
     createdAt: "2026-10-28T16:15:00.000Z",
   },
 ];
+

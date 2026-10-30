@@ -18,7 +18,7 @@ export default function GlobalLayout({ children }: GlobalLayoutProps) {
 
   if (isAdmin) {
     return (
-      <main className="min-h-screen flex flex-col bg-[#07090E] text-white">
+      <main className="min-h-screen flex flex-col bg-[#F4F6F9] text-neutral-900">
         {children}
       </main>
     );
