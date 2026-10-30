@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ShieldCheck, BrainCircuit, Workflow } from "lucide-react";
 import { ServiceContent, SERVICES_CONTENT_MAP, DEFAULT_SERVICE_KEY } from "./servicesContentData";
 
 interface ServicesHeroProps {
@@ -42,35 +42,53 @@ export default function ServicesHero({ service = SERVICES_CONTENT_MAP[DEFAULT_SE
             transition={{ duration: 0.5 }}
             className="lg:col-span-6 space-y-7"
           >
-            {/* Reviews / Trust Badges */}
-            <div className="flex items-center gap-8 pt-1">
-              {/* Clutch Badge */}
-              <div className="flex items-center gap-2">
-                <span className="text-[#47216B] font-extrabold text-lg sm:text-xl leading-none">
-                  4.5
-                </span>
-                <span className="text-neutral-500 text-xs font-semibold uppercase tracking-wider">
-                  Stars
-                </span>
-                <span className="font-extrabold text-lg sm:text-xl text-neutral-950 tracking-tight ml-1 font-sans">
-                  Clutch
-                </span>
+            {/* Core Capability Highlights */}
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-1">
+              {/* Security-First */}
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[#47216B]/10 border border-[#47216B]/15 flex items-center justify-center text-[#47216B] shrink-0">
+                  <ShieldCheck className="w-4 h-4 stroke-[2.2]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-xs sm:text-[13px] font-bold text-neutral-950 leading-tight tracking-tight">
+                    Security-First
+                  </span>
+                  <span className="text-[11px] text-neutral-500 font-medium leading-tight mt-0.5">
+                    By design
+                  </span>
+                </div>
               </div>
 
-              {/* DesignRush Badge */}
-              <div className="flex items-center gap-2">
-                <span className="text-[#47216B] font-extrabold text-lg sm:text-xl leading-none">
-                  4.5
-                </span>
-                <span className="text-neutral-500 text-xs font-semibold uppercase tracking-wider">
-                  Stars
-                </span>
-                <div className="flex items-center gap-1.5 ml-1">
-                  <div className="flex flex-col items-center justify-center space-y-0.5">
-                    <span className="w-2 h-2 rotate-45 border-t-2 border-r-2 border-black" />
-                  </div>
-                  <span className="font-extrabold text-sm sm:text-base tracking-widest text-neutral-950 uppercase">
-                    DESIGNRUSH
+              <div className="hidden sm:block w-px h-6 bg-neutral-200" />
+
+              {/* AI-Enabled */}
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[#47216B]/10 border border-[#47216B]/15 flex items-center justify-center text-[#47216B] shrink-0">
+                  <BrainCircuit className="w-4 h-4 stroke-[2.2]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-xs sm:text-[13px] font-bold text-neutral-950 leading-tight tracking-tight">
+                    AI-Enabled
+                  </span>
+                  <span className="text-[11px] text-neutral-500 font-medium leading-tight mt-0.5">
+                    Intelligent systems
+                  </span>
+                </div>
+              </div>
+
+              <div className="hidden sm:block w-px h-6 bg-neutral-200" />
+
+              {/* End-to-End */}
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[#47216B]/10 border border-[#47216B]/15 flex items-center justify-center text-[#47216B] shrink-0">
+                  <Workflow className="w-4 h-4 stroke-[2.2]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-xs sm:text-[13px] font-bold text-neutral-950 leading-tight tracking-tight">
+                    End-to-End
+                  </span>
+                  <span className="text-[11px] text-neutral-500 font-medium leading-tight mt-0.5">
+                    Digital execution
                   </span>
                 </div>
               </div>
@@ -86,6 +104,26 @@ export default function ServicesHero({ service = SERVICES_CONTENT_MAP[DEFAULT_SE
               <p>{service.heroSubtext1}</p>
               <p>{service.heroSubtext2}</p>
             </div>
+
+            {/* Solutions Include List */}
+            {service.solutionsInclude && service.solutionsInclude.length > 0 && (
+              <div className="pt-2 pb-1">
+                <span className="text-xs font-semibold text-[#47216B] uppercase tracking-wider block mb-2.5">
+                  Solutions include:
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {service.solutionsInclude.map((item, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-[13px] font-medium bg-neutral-100 text-neutral-800 border border-neutral-200 hover:border-[#47216B]/50 transition-colors"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#47216B]" />
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">

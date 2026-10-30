@@ -3,11 +3,31 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Brain, Database, Code, ShieldCheck, ArrowRight, ArrowLeft, Smartphone, Cloud, Layers, Globe } from "lucide-react";
+import {
+  Brain,
+  Database,
+  Code,
+  ShieldCheck,
+  ArrowRight,
+  ArrowLeft,
+  Smartphone,
+  Cloud,
+  Layers,
+  Globe,
+  Bot,
+  Workflow,
+  Palette,
+  Sparkles,
+  Server,
+  Network,
+  CheckCircle2,
+} from "lucide-react";
 import { SERVICES_CONTENT_MAP } from "./servicesContentData";
 
 const ICON_MAP: Record<string, any> = {
   "ai-automation": Brain,
+  "ai-agentic-solutions": Bot,
+  "intelligent-process-automation": Workflow,
   "custom-software": Code,
   "product-saas": Layers,
   "web-digital": Globe,
@@ -15,6 +35,11 @@ const ICON_MAP: Record<string, any> = {
   "cloud-modernization": Cloud,
   "data-analytics": Database,
   "cybersecurity": ShieldCheck,
+  "ui-ux-design": Palette,
+  "digital-brand-engineering": Sparkles,
+  "managed-tech-services": Server,
+  "enterprise-integrations": Network,
+  "quality-engineering": CheckCircle2,
 };
 
 export interface OtherServicesProps {
@@ -37,7 +62,10 @@ export default function OtherServices({ activeServiceId }: OtherServicesProps = 
   };
 
   const services = Object.values(SERVICES_CONTENT_MAP).filter(
-    (service) => service.id !== activeServiceId
+    (service, index, self) =>
+      service.id !== activeServiceId &&
+      service.id !== "ai-automation" &&
+      self.findIndex((s) => s.id === service.id || s.title === service.title) === index
   );
 
   return (

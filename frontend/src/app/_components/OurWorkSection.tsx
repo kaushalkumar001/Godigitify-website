@@ -18,7 +18,10 @@ export default function OurWorkSection() {
   const isInView = useInView(containerRef, { amount: 0.1 });
 
   return (
-    <section className="relative w-full bg-gradient-to-b from-[#47216B] to-[#2c1442] pt-20 pb-24 overflow-hidden flex flex-col items-center justify-center">
+    <section
+      id="our-work"
+      className="relative w-full bg-gradient-to-b from-[#47216B] to-[#2c1442] pt-20 pb-24 overflow-hidden flex flex-col items-center justify-center scroll-mt-20"
+    >
       <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Heading & Subheading */}

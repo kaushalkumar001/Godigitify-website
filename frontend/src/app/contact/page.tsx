@@ -1,20 +1,41 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone, MapPin, CheckCircle2 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Mail, Phone, MapPin, CheckCircle2, FileText, X } from "lucide-react";
 
-export default function ContactPage() {
+function ContactForm() {
+  const searchParams = useSearchParams();
+  const inquiryType = searchParams.get("inquiry") || "";
+  const inquiryTitle = searchParams.get("title") || "";
+
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [activeInquiry, setActiveInquiry] = useState<{ type: string; title: string } | null>(
+    inquiryTitle ? { type: inquiryType || "Publication", title: inquiryTitle } : null
+  );
+
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
     email: "",
-    message: "",
+    message: inquiryTitle
+      ? `Hello Godigitify team,\n\nI would like to request the full copy of "${inquiryTitle}" and connect with your engineering team to discuss technical implementation.`
+      : "",
     agreeComm: false,
     agreeConsent: false,
   });
+
+  useEffect(() => {
+    if (inquiryTitle) {
+      setActiveInquiry({ type: inquiryType || "Publication", title: inquiryTitle });
+      setFormData((prev) => ({
+        ...prev,
+        message: `Hello Godigitify team,\n\nI would like to request the full copy of "${inquiryTitle}" and connect with your engineering team to discuss technical implementation.`,
+      }));
+    }
+  }, [inquiryType, inquiryTitle]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,9 +93,34 @@ export default function ContactPage() {
             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight mb-2">
               Let&apos;s Talk!
             </h2>
-            <p className="text-sm text-neutral-500 leading-relaxed mb-8">
+            <p className="text-sm text-neutral-500 leading-relaxed mb-6">
               Get in touch with us using the enquiry form or contact details below.
             </p>
+
+            {activeInquiry && (
+              <div className="mb-6 p-4 rounded-xl bg-[#5B2D90]/5 border border-[#5B2D90]/20 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-[#5B2D90] text-white rounded">
+                    {activeInquiry.type}
+                  </span>
+                  <div>
+                    <p className="text-xs text-neutral-500 font-medium">Requesting Full Document / Advisory</p>
+                    <p className="text-sm font-bold text-neutral-900">{activeInquiry.title}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveInquiry(null);
+                    setFormData((prev) => ({ ...prev, message: "" }));
+                  }}
+                  className="p-1.5 text-neutral-400 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer"
+                  title="Clear inquiry"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
 
             {formSubmitted ? (
               <div className="py-12 px-6 bg-[#47216B]/5 border border-[#47216B]/20 rounded-xl text-center space-y-4">
@@ -290,3 +336,21 @@ export default function ContactPage() {
     </div>
   );
 }
+
+export default function ContactPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F4F6F9] pt-32 pb-20 px-4 text-center">
+          <div className="max-w-md mx-auto p-8 bg-white rounded-2xl shadow-sm border border-neutral-200 animate-pulse">
+            <div className="h-6 bg-neutral-200 rounded w-1/2 mx-auto mb-4" />
+            <div className="h-4 bg-neutral-100 rounded w-3/4 mx-auto" />
+          </div>
+        </div>
+      }
+    >
+      <ContactForm />
+    </Suspense>
+  );
+}
+

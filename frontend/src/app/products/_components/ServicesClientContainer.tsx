@@ -9,6 +9,8 @@ import FeatureMatrix from "../../_components/FeatureMatrix";
 import ServicesCTA from "./ServicesCTA";
 import ReviewSection from "../../_components/ReviewSection";
 import OtherServices from "./OtherServices";
+import FAQProducts from "./FAQProducts";
+import { WhyGodigitify } from "@/app/solutions/_components";
 
 export default function ServicesClientContainer() {
   const [activeHash, setActiveHash] = useState<string>(DEFAULT_SERVICE_KEY);
@@ -18,9 +20,10 @@ export default function ServicesClientContainer() {
       if (typeof window === "undefined") return;
       const rawHash = window.location.hash.replace("#", "").toLowerCase();
       const current = rawHash || DEFAULT_SERVICE_KEY;
+
       setActiveHash((prev) => {
         if (prev !== current) {
-          // Smoothly scroll to the Hero section at the top when a new product is selected
+          // Smoothly scroll to top when service changes
           setTimeout(() => {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }, 50);
@@ -54,11 +57,13 @@ export default function ServicesClientContainer() {
     <div className="w-full bg-white text-neutral-900">
       {/* Main Service Components - Dynamically updated via Navbar hash */}
       <ServicesHero service={activeService} />
+      <WhyGodigitify />
       <ServicesCatalog service={activeService} />
       <ProcessSteps title={activeService.servicesTitle} steps={activeService.servicesList} />
       <FeatureMatrix title={activeService.title} rows={activeService.whyUsRows} />
       <ReviewSection />
       <OtherServices activeServiceId={activeService.id} />
+      <FAQProducts serviceId={activeService.id} serviceTitle={activeService.title} />
       <ServicesCTA service={activeService} />
     </div>
   );

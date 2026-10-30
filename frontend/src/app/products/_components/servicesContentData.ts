@@ -27,6 +27,7 @@ export interface ServiceContent {
   heroHeadline: string;
   heroSubtext1: string;
   heroSubtext2: string;
+  solutionsInclude?: string[];
   catalogQuestion: string;
   catalogSubtext: string;
   valuePropositions: ValueProp[];
@@ -43,7 +44,7 @@ export const SERVICES_CONTENT_MAP: Record<string, ServiceContent> = {
     id: "ai-automation",
     category: "Services",
     title: "AI & Intelligent Automation",
-    breadcrumbCategory: "Services & Technology",
+    breadcrumbCategory: "Services",
     heroHeadline: "AI & Intelligent Automation Engineering Services",
     heroSubtext1:
       "Traditional business operations are burdened by repetitive manual workflows, slow document processing, and fragmented customer support queues.",
@@ -201,8 +202,8 @@ export const SERVICES_CONTENT_MAP: Record<string, ServiceContent> = {
   "custom-software": {
     id: "custom-software",
     category: "Services",
-    title: "Custom Software",
-    breadcrumbCategory: "Services & Technology",
+    title: "Custom Software Engineering",
+    breadcrumbCategory: "Services",
     heroHeadline: "Custom Software Engineering & Architecture Services",
     heroSubtext1:
       "Off-the-shelf software forces businesses to change their operations to fit rigid product constraints.",
@@ -360,9 +361,9 @@ export const SERVICES_CONTENT_MAP: Record<string, ServiceContent> = {
   "product-saas": {
     id: "product-saas",
     category: "Services",
-    title: "Product & SaaS Engineering",
-    breadcrumbCategory: "Services & Technology",
-    heroHeadline: "Product & SaaS Platform Engineering Services",
+    title: "SaaS & Product Engineering",
+    breadcrumbCategory: "Services",
+    heroHeadline: "SaaS & Product Engineering Services",
     heroSubtext1:
       "SaaS founders and product leaders need engineering partners who can take a product from concept to high-growth multi-tenant cloud application.",
     heroSubtext2:
@@ -519,8 +520,8 @@ export const SERVICES_CONTENT_MAP: Record<string, ServiceContent> = {
   "web-digital": {
     id: "web-digital",
     category: "Services",
-    title: "Web & Digital Experiences",
-    breadcrumbCategory: "Services & Technology",
+    title: "Web & Digital Experience Engineering",
+    breadcrumbCategory: "Services",
     heroHeadline: "Web & Digital Experience Engineering Services",
     heroSubtext1:
       "Modern digital brands require fast, beautiful, and interactive websites that wow visitors and convert them into customers.",
@@ -678,8 +679,8 @@ export const SERVICES_CONTENT_MAP: Record<string, ServiceContent> = {
   "mobile-apps": {
     id: "mobile-apps",
     category: "Services",
-    title: "Mobile Apps",
-    breadcrumbCategory: "Services & Technology",
+    title: "Mobile App Development",
+    breadcrumbCategory: "Services",
     heroHeadline: "Mobile App Development Services (iOS & Android)",
     heroSubtext1:
       "Mobile users demand native performance, offline capabilities, instant push notifications, and intuitive gesture navigation.",
@@ -836,9 +837,9 @@ export const SERVICES_CONTENT_MAP: Record<string, ServiceContent> = {
   // 6. Cloud & Application Modernization
   "cloud-modernization": {
     id: "cloud-modernization",
-    category: "Services",
-    title: "Cloud & Modernization",
-    breadcrumbCategory: "Services & Technology",
+    category: "Technology & Engineering",
+    title: "Cloud & Application Modernization",
+    breadcrumbCategory: "Technology & Engineering",
     heroHeadline: "Cloud Infrastructure & Application Modernization Services",
     heroSubtext1:
       "Legacy servers, monolithic applications, and manual deployments create security vulnerabilities and slow business agility.",
@@ -995,14 +996,30 @@ export const SERVICES_CONTENT_MAP: Record<string, ServiceContent> = {
   // 7. Data Engineering & Analytics
   "data-analytics": {
     id: "data-analytics",
-    category: "Services",
-    title: "Data & Analytics",
-    breadcrumbCategory: "Services & Technology",
-    heroHeadline: "Data Engineering & Business Analytics Services",
+    category: "Technology & Engineering",
+    title: "Data Engineering & Analytics",
+    breadcrumbCategory: "Technology & Engineering",
+    heroHeadline: "Data Engineering & Analytics Services",
     heroSubtext1:
       "Organizations generate massive volumes of data across CRMs, ERPs, websites, and databases, but struggle to extract actionable insights.",
     heroSubtext2:
       "We architect cloud data warehouses (Snowflake, BigQuery), automated ETL/ELT pipelines, real-time analytics dashboards, and predictive reporting suites.",
+    solutionsInclude: [
+      "Data Engineering",
+      "Data Warehousing",
+      "Data Integration",
+      "Data Pipelines",
+      "Business Intelligence",
+      "Real-Time Dashboards",
+      "MIS Dashboards",
+      "Executive Dashboards",
+      "Predictive Analytics",
+      "Customer Analytics",
+      "Marketing Analytics",
+      "Operational Analytics",
+      "AI-Ready Data Architecture",
+      "Data Visualization",
+    ],
     catalogQuestion: "How Can Data Engineering Drive Smart Business Decisions",
     catalogSubtext:
       "A modern data stack consolidates siloed company data into a single source of truth, automates executive reporting, and uncovers hidden revenue opportunities.",
@@ -1154,9 +1171,9 @@ export const SERVICES_CONTENT_MAP: Record<string, ServiceContent> = {
   // 8. Cybersecurity & Digital Trust
   cybersecurity: {
     id: "cybersecurity",
-    category: "Services",
-    title: "Cybersecurity & Trust",
-    breadcrumbCategory: "Services & Technology",
+    category: "Technology & Engineering",
+    title: "Cybersecurity & Digital Trust",
+    breadcrumbCategory: "Technology & Engineering",
     heroHeadline: "Cybersecurity & Digital Trust Engineering Services",
     heroSubtext1:
       "Cyber threats, data breaches, and strict compliance regulations require proactive security engineering across all web systems and APIs.",
@@ -1309,11 +1326,863 @@ export const SERVICES_CONTENT_MAP: Record<string, ServiceContent> = {
     ],
     whyUsCtaHeading: "Ready to harden your cybersecurity & achieve compliance?",
   },
+
+  // 9. AI & Agentic Solutions
+  "ai-agentic-solutions": {
+    id: "ai-agentic-solutions",
+    category: "Services",
+    title: "AI & Agentic Solutions",
+    breadcrumbCategory: "Services",
+    heroHeadline: "Autonomous AI & Agentic Solutions for Enterprise",
+    heroSubtext1:
+      "Modern enterprises need intelligent software agents that don't just chat, but execute complex multi-step workflows, make decisions, and collaborate across departments.",
+    heroSubtext2:
+      "We design and deploy autonomous agent swarms, tool-using LLMs, reasoning workflows, and domain-adapted AI engines with zero hallucination and ironclad security.",
+    solutionsInclude: [
+      "Autonomous Agent Swarms",
+      "Tool-Calling & API Execution",
+      "Enterprise RAG & Grounding",
+      "Multi-Agent Orchestration",
+      "Domain Fine-Tuning",
+      "Human-in-the-Loop Oversight",
+      "Agent Observability & Tracing",
+    ],
+    catalogQuestion: "How Can AI & Agentic Solutions Scale Your Business",
+    catalogSubtext:
+      "Autonomous agents eliminate manual operational bottlenecks: parsing unstructured information, orchestrating APIs, automating customer workflows, and executing business operations 24/7.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "Autonomous Agent Swarms",
+        description:
+          "Multi-agent systems using CrewAI, LangGraph, and AutoGen that collaborate to complete complex research, analysis, and operational tasks.",
+      },
+      {
+        step: "2.",
+        title: "Tool-Calling & API Execution",
+        description:
+          "Equipping LLMs with real-time tool access to execute database queries, send communications, and update enterprise CRMs/ERPs.",
+      },
+      {
+        step: "3.",
+        title: "Enterprise RAG & Grounding",
+        description:
+          "Vector database indexing across proprietary docs, codebases, and databases with verifiable citation and guardrails.",
+      },
+      {
+        step: "4.",
+        title: "Human-in-the-Loop Oversight",
+        description:
+          "Configurable approval gates for high-stakes decisions ensuring total compliance, auditing, and organizational control.",
+      },
+      {
+        step: "5.",
+        title: "Fine-Tuned Domain Models",
+        description:
+          "Task-specialized model fine-tuning with LoRA and QLoRA for domain-specific accuracy, lower latency, and reduced token costs.",
+      },
+      {
+        step: "6.",
+        title: "Agent Observability & Tracing",
+        description:
+          "Full tracing of prompt chains, latency, tokens, tool execution, and regression testing using LangSmith and custom telemetry.",
+      },
+    ],
+    servicesTitle: "Engineering Process for Agentic AI",
+    servicesList: [
+      {
+        id: "agent-eval",
+        number: "01",
+        title: "Workflow Analysis & Feasibility",
+        description: "Auditing internal processes to pinpoint high-ROI agentic automation opportunities.",
+      },
+      {
+        id: "agent-arch",
+        number: "02",
+        title: "Multi-Agent System Architecture",
+        description: "Designing agent topologies, memory stores, tool interfaces, and security guardrails.",
+      },
+      {
+        id: "agent-rag",
+        number: "03",
+        title: "Data Grounding & Vector Pipelines",
+        description: "Building hybrid vector search and semantic chunking for factual accuracy.",
+      },
+      {
+        id: "agent-tool",
+        number: "04",
+        title: "Tool & System Integration",
+        description: "Connecting agents to internal APIs, legacy software, databases, and third-party tools.",
+      },
+      {
+        id: "agent-evals",
+        number: "05",
+        title: "Safety Guardrails & Regression Evals",
+        description: "Continuous red-teaming, prompt injection defense, and output deterministic verification.",
+      },
+      {
+        id: "agent-scale",
+        number: "06",
+        title: "Production Deployment & Monitoring",
+        description: "Deploying autoscaling containerized agent clusters with real-time observability.",
+      },
+    ],
+    whyUsSubtext:
+      "Compare our production-ready agentic architectures against traditional single-prompt chatbot wrappers.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Agent Autonomy",
+        capability: "Multi-step tool execution with self-correction",
+        godigitifyStandard: "Fully autonomous with guardrailed error recovery",
+        impactMetric: "10x Operational Speed",
+      },
+      {
+        number: "02",
+        category: "Data Privacy",
+        capability: "Zero-data retention with VPC deployment",
+        godigitifyStandard: "Private tenant VPC isolation with zero model training leakage",
+        impactMetric: "100% Data Confidentiality",
+      },
+      {
+        number: "03",
+        category: "Accuracy",
+        capability: "Hallucination mitigation & citation verification",
+        godigitifyStandard: "Strict RAG grounding with factual verification checks",
+        impactMetric: "99.4% Factual Grounding",
+      },
+      {
+        number: "04",
+        category: "Latency",
+        capability: "Streaming & cached execution pipelines",
+        godigitifyStandard: "Semantic response caching & optimized token routing",
+        impactMetric: "<400ms TTFT",
+      },
+    ],
+    whyUsCtaHeading: "Ready to deploy autonomous AI agents across your organization?",
+  },
+
+  // 10. Intelligent Process Automation
+  "intelligent-process-automation": {
+    id: "intelligent-process-automation",
+    category: "Services",
+    title: "Intelligent Process Automation",
+    breadcrumbCategory: "Services",
+    heroHeadline: "End-to-End Intelligent Process Automation (IPA)",
+    heroSubtext1:
+      "Repetitive manual paperwork, cross-system data entry, and slow approval cycles stall modern business growth.",
+    heroSubtext2:
+      "We combine Robotic Process Automation (RPA), Computer Vision OCR, and Machine Learning to orchestrate flawless zero-touch workflows across your enterprise stack.",
+    catalogQuestion: "How Can Intelligent Process Automation Scale Your Operations",
+    catalogSubtext:
+      "IPA transforms back-office and customer-facing workflows from sluggish manual tasks into instant, self-healing automated pipelines operating 24/7/365.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "Zero-Touch Document Processing",
+        description:
+          "Extracting, validating, and reconciling invoices, bills of lading, and contracts with high-accuracy cognitive OCR.",
+      },
+      {
+        step: "2.",
+        title: "Cross-System RPA Bots",
+        description:
+          "Automating data transfer between disparate ERPs, CRMs, legacy mainframes, and cloud accounting software without API limits.",
+      },
+      {
+        step: "3.",
+        title: "Intelligent Exception Handling",
+        description:
+          "Self-correcting automation with confidence scoring that routes only ambiguous edge-cases to human review queues.",
+      },
+      {
+        step: "4.",
+        title: "Automated Reconciliation",
+        description:
+          "Real-time bank feed reconciliation, ledger matching, and order fulfillment tracking with millisecond precision.",
+      },
+      {
+        step: "5.",
+        title: "Compliance & Audit Logs",
+        description:
+          "Comprehensive cryptographic execution logs documenting every action taken by automation bots for SOX and ISO audits.",
+      },
+      {
+        step: "6.",
+        title: "Workflow Performance Analytics",
+        description:
+          "Live dashboards measuring process cycle times, cost savings, error rates, and bottleneck identification.",
+      },
+    ],
+    servicesTitle: "Process Automation Implementation Roadmap",
+    servicesList: [
+      {
+        id: "ipa-discover",
+        number: "01",
+        title: "Process Mining & Discovery",
+        description: "Mapping end-to-end task flows to quantify automation ROI and identify high-value targets.",
+      },
+      {
+        id: "ipa-design",
+        number: "02",
+        title: "Bot Architecture & Flow Design",
+        description: "Specifying RPA workflows, exception triggers, and data validation rules.",
+      },
+      {
+        id: "ipa-ocr",
+        number: "03",
+        title: "Cognitive Extraction Training",
+        description: "Training tailored extraction models on your specific internal document templates.",
+      },
+      {
+        id: "ipa-build",
+        number: "04",
+        title: "Bot Development & Scripting",
+        description: "Engineering resilient, headless automation bots capable of handling UI updates.",
+      },
+      {
+        id: "ipa-pilot",
+        number: "05",
+        title: "Pilot Run & Exception Calibration",
+        description: "Live parallel testing against human operators to verify 100% reconciliation accuracy.",
+      },
+      {
+        id: "ipa-deploy",
+        number: "06",
+        title: "Enterprise Scaling & Governance",
+        description: "Continuous central bot scheduling, credentials management, and auto-scaling orchestrators.",
+      },
+    ],
+    whyUsSubtext:
+      "Compare Godigitify's intelligent automation platform against fragile legacy desktop macros.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Bot Reliability",
+        capability: "Self-healing selectors & DOM change resilience",
+        godigitifyStandard: "Intelligent cognitive selectors that never break on UI changes",
+        impactMetric: "99.9% Task Completion",
+      },
+      {
+        number: "02",
+        category: "Processing Time",
+        capability: "End-to-end document processing speed",
+        godigitifyStandard: "Sub-second OCR extraction and reconciliation",
+        impactMetric: "95% Cycle Time Reduction",
+      },
+      {
+        number: "03",
+        category: "Audit Trail",
+        capability: "Immutable execution timestamps and screen captures",
+        godigitifyStandard: "Cryptographically signed audit logs with zero tampering risk",
+        impactMetric: "100% Audit Ready",
+      },
+    ],
+    whyUsCtaHeading: "Ready to eliminate manual back-office tasks and automate your workflows?",
+  },
+
+  // 11. UI/UX & Experience Design
+  "ui-ux-design": {
+    id: "ui-ux-design",
+    category: "Services",
+    title: "UI/UX & Experience Design",
+    breadcrumbCategory: "Services",
+    heroHeadline: "UI/UX & Experience Design Engineering",
+    heroSubtext1:
+      "Clunky software and confusing interfaces increase customer churn, reduce adoption, and drain internal support bandwidth.",
+    heroSubtext2:
+      "We design human-centered, high-converting digital interfaces, scalable design systems, and delightful micro-interactions backed by deep user research and usability data.",
+    catalogQuestion: "How Can UI/UX Design Accelerate User Adoption",
+    catalogSubtext:
+      "World-class design is a core business differentiator: intuitive workflows keep users engaged, reduce time-to-value, and dramatically improve retention.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "User Journey & Usability Research",
+        description: "Cognitive load mapping, clickstream telemetry, and customer interviews to eliminate UX friction.",
+      },
+      {
+        step: "2.",
+        title: "Design Systems & Token Architecture",
+        description: "Comprehensive Figma component libraries integrated directly with Tailwind CSS and React code tokens.",
+      },
+      {
+        step: "3.",
+        title: "Interactive High-Fidelity Prototyping",
+        description: "Pixel-perfect interactive prototypes allowing stakeholder testing before a single line of code is written.",
+      },
+      {
+        step: "4.",
+        title: "Conversion Rate Optimization (CRO)",
+        description: "Data-driven onboarding and checkout flow redesigns engineered to maximize funnel conversions.",
+      },
+      {
+        step: "5.",
+        title: "Accessibility & WCAG Compliance",
+        description: "AA/AAA accessibility compliance ensuring your software is fully usable for all audiences.",
+      },
+      {
+        step: "6.",
+        title: "Motion & Micro-Interaction Design",
+        description: "Subtle physics-based animations that guide attention and make digital products feel premium and alive.",
+      },
+    ],
+    servicesTitle: "Our Design & Prototyping Workflow",
+    servicesList: [
+      {
+        id: "ux-disc",
+        number: "01",
+        title: "Stakeholder Discovery & Persona Mapping",
+        description: "Aligning on core user goals, pain points, and technical constraints.",
+      },
+      {
+        id: "ux-wire",
+        number: "02",
+        title: "Information Architecture & Wireframing",
+        description: "Low-fidelity structural layouts organizing complex workflows effortlessly.",
+      },
+      {
+        id: "ux-proto",
+        number: "03",
+        title: "High-Fidelity Visual Design & Tokens",
+        description: "Crafting beautiful typography, color systems, and modern component states.",
+      },
+      {
+        id: "ux-test",
+        number: "04",
+        title: "User Testing & Clickstream Validation",
+        description: "Running moderated usability sessions to validate ease of use.",
+      },
+      {
+        id: "ux-handoff",
+        number: "05",
+        title: "Developer Handoff & Storybook Setup",
+        description: "Detailed component specs, responsive breakpoints, and animations ready for engineering.",
+      },
+      {
+        id: "ux-audit",
+        number: "06",
+        title: "Post-Launch Usability Audits",
+        description: "Continuous iteration and heat-map analysis to refine key conversion metrics.",
+      },
+    ],
+    whyUsSubtext: "Compare our engineering-first design systems against generic graphic design agencies.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Developer Alignment",
+        capability: "Direct code-to-design token synchronization",
+        godigitifyStandard: "1:1 parity between Figma components and React code",
+        impactMetric: "50% Faster Dev Cycles",
+      },
+      {
+        number: "02",
+        category: "Accessibility",
+        capability: "WCAG 2.1 AA/AAA compliance validation",
+        godigitifyStandard: "Audited color contrast, keyboard navigation, and screen reader labels",
+        impactMetric: "100% WCAG AA Certified",
+      },
+      {
+        number: "03",
+        category: "Conversion Impact",
+        capability: "Funnel drop-off reduction through intuitive UX",
+        godigitifyStandard: "Streamlined sign-up and onboarding journeys",
+        impactMetric: "+42% Conversion Lift",
+      },
+    ],
+    whyUsCtaHeading: "Ready to transform your software with an exceptional user experience?",
+  },
+
+  // 12. Digital Brand Engineering™
+  "digital-brand-engineering": {
+    id: "digital-brand-engineering",
+    category: "Services",
+    title: "Digital Brand Engineering™",
+    breadcrumbCategory: "Services",
+    heroHeadline: "Digital Brand Engineering™ & Identity Systems",
+    heroSubtext1:
+      "In crowded digital markets, weak visual branding and disjointed brand messaging cause prospective customers to overlook world-class technical capabilities.",
+    heroSubtext2:
+      "We architect modern brand ecosystems, distinctive digital visual identities, 3D product assets, and authoritative digital presences that position you as an industry leader.",
+    catalogQuestion: "How Does Digital Brand Engineering Drive Enterprise Valuation",
+    catalogSubtext:
+      "Premium branding commands higher enterprise pricing, builds immediate credibility with Fortune 500 buyers, and differentiates your technology in competitive bids.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "Core Brand Positioning & Narrative",
+        description: "Defining category-defining value propositions, messaging pillars, and strategic brand positioning.",
+      },
+      {
+        step: "2.",
+        title: "Comprehensive Visual Identity Kits",
+        description: "Logomarks, modern typography pairings, bespoke color palettes, and global brand guidelines.",
+      },
+      {
+        step: "3.",
+        title: "3D Product Modeling & Motion Graphics",
+        description: "Photorealistic 3D hardware and digital asset rendering for compelling product presentations.",
+      },
+      {
+        step: "4.",
+        title: "Digital Brand Guidelines & Styleguides",
+        description: "Interactive web-based brand guidelines ensuring brand consistency across all global touchpoints.",
+      },
+      {
+        step: "5.",
+        title: "Investor & Sales Presentation Decks",
+        description: "Executive slide decks and collateral engineered to win enterprise bids and investor term sheets.",
+      },
+      {
+        step: "6.",
+        title: "Omnichannel Brand Consistency",
+        description: "Uniform presentation across marketing sites, product dashboards, docs, and mobile applications.",
+      },
+    ],
+    servicesTitle: "Brand Engineering Engagement Phases",
+    servicesList: [
+      {
+        id: "dbe-audit",
+        number: "01",
+        title: "Competitive Landscape & Brand Audit",
+        description: "Analyzing market positioning to identify whitespace and differentiation vectors.",
+      },
+      {
+        id: "dbe-strat",
+        number: "02",
+        title: "Strategic Positioning & Storytelling",
+        description: "Crafting the core value thesis that resonates with enterprise procurement teams.",
+      },
+      {
+        id: "dbe-visual",
+        number: "03",
+        title: "Visual Identity & Design Tokens",
+        description: "Iterative exploration of brand identity, symbols, typography, and color aesthetics.",
+      },
+      {
+        id: "dbe-3d",
+        number: "04",
+        title: "3D Visualization & Brand Motion",
+        description: "Designing dynamic brand motion, video bumpers, and interactive digital elements.",
+      },
+      {
+        id: "dbe-kit",
+        number: "05",
+        title: "Collateral & Pitch Kit Production",
+        description: "Creating print, digital, presentation, and marketing templates.",
+      },
+      {
+        id: "dbe-launch",
+        number: "06",
+        title: "Global Brand Rollout & Governance",
+        description: "Deploying updated brand assets across all digital surfaces with brand asset portals.",
+      },
+    ],
+    whyUsSubtext: "Compare our engineering-backed digital branding against traditional creative design houses.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Technical Integration",
+        capability: "Direct CSS/Token exports for developers",
+        godigitifyStandard: "Ready-to-import design tokens and SVG asset libraries",
+        impactMetric: "Zero Asset Friction",
+      },
+      {
+        number: "02",
+        category: "Brand Consistency",
+        capability: "Web-based global brand guidelines",
+        godigitifyStandard: "Interactive living styleguide updated in real time",
+        impactMetric: "100% Brand Cohesion",
+      },
+      {
+        number: "03",
+        category: "Market Authority",
+        capability: "Executive-grade visual credibility",
+        godigitifyStandard: "World-class aesthetic positioning for enterprise buyers",
+        impactMetric: "3x Buyer Trust",
+      },
+    ],
+    whyUsCtaHeading: "Ready to elevate your company with Digital Brand Engineering™?",
+  },
+
+  // 13. Managed Technology Services
+  "managed-tech-services": {
+    id: "managed-tech-services",
+    category: "Services",
+    title: "Managed Technology Services",
+    breadcrumbCategory: "Services",
+    heroHeadline: "24/7 Managed Technology & Infrastructure Services",
+    heroSubtext1:
+      "Managing complex cloud architecture, patching zero-day vulnerabilities, and scaling database clusters drains in-house engineering focus from core product features.",
+    heroSubtext2:
+      "We provide 24/7/365 Site Reliability Engineering (SRE), managed cloud operations, proactive security monitoring, and guaranteed 99.99% uptime SLAs.",
+    catalogQuestion: "Why Partner With Godigitify for Managed Services",
+    catalogSubtext:
+      "Outsourcing infrastructure maintenance to our certified cloud architects ensures enterprise-grade reliability, SOC 2 compliance, and drastic cloud bill optimizations.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "24/7/365 NOC & Incident Response",
+        description: "Real-time monitoring with sub-15 minute response time SLAs for mission-critical production outages.",
+      },
+      {
+        step: "2.",
+        title: "Cloud FinOps & Cost Optimization",
+        description: "Continuous cloud cost rightsizing, spot instance orchestration, and reserved capacity management.",
+      },
+      {
+        step: "3.",
+        title: "Continuous Security & Patch Management",
+        description: "Automated vulnerability scanning, OS kernel patching, and compliance auditing without downtime.",
+      },
+      {
+        step: "4.",
+        title: "Automated Backup & Disaster Recovery",
+        description: "Multi-region encrypted snapshots with automated failover testing ensuring zero data loss.",
+      },
+      {
+        step: "5.",
+        title: "Database Administration (DBA)",
+        description: "Managed PostgreSQL, Redis, and MongoDB maintenance, query indexing, and connection pooling.",
+      },
+      {
+        step: "6.",
+        title: "Dedicated Fractional DevOps Team",
+        description: "Experienced cloud engineers on demand to execute CI/CD upgrades and architecture refactors.",
+      },
+    ],
+    servicesTitle: "Managed Services Operating Framework",
+    servicesList: [
+      {
+        id: "mts-audit",
+        number: "01",
+        title: "Infrastructure Onboarding & Health Audit",
+        description: "Comprehensive inspection of AWS/Azure/GCP environments and security baselines.",
+      },
+      {
+        id: "mts-telemetry",
+        number: "02",
+        title: "Telemetry & APM Setup",
+        description: "Deploying Datadog/Prometheus monitoring with proactive anomaly detection.",
+      },
+      {
+        id: "mts-runbooks",
+        number: "03",
+        title: "Incident Runbook Codification",
+        description: "Documenting automated triage playbooks and incident escalation matrix.",
+      },
+      {
+        id: "mts-ops",
+        number: "04",
+        title: "24/7 Active Operations & Triage",
+        description: "Round-the-clock eyes on glass monitoring and automated alert remediation.",
+      },
+      {
+        id: "mts-reviews",
+        number: "05",
+        title: "Monthly FinOps & Health Reviews",
+        description: "Detailed monthly executive reporting on uptime metrics, latency, and cost savings.",
+      },
+      {
+        id: "mts-evolve",
+        number: "06",
+        title: "Architecture Modernization Sprints",
+        description: "Continuous improvements to infrastructure as code, security hardening, and caching.",
+      },
+    ],
+    whyUsSubtext: "Compare our dedicated SRE managed services against expensive in-house 24/7 NOC hiring.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "SLA Guarantee",
+        capability: "Contractual uptime and response time SLA",
+        godigitifyStandard: "99.99% uptime SLA with <15min critical incident response",
+        impactMetric: "99.99% Production Uptime",
+      },
+      {
+        number: "02",
+        category: "Cost Efficiency",
+        capability: "Cloud bill reduction and rightsizing",
+        godigitifyStandard: "Automated idle resource teardown and spot allocation",
+        impactMetric: "35% Cloud Cost Reduction",
+      },
+      {
+        number: "03",
+        category: "Coverage",
+        capability: "Round-the-clock engineering coverage",
+        godigitifyStandard: "True 24/7 follow-the-sun SRE team on duty",
+        impactMetric: "24/7/365 Guaranteed",
+      },
+    ],
+    whyUsCtaHeading: "Ready for stress-free cloud reliability with 24/7 Managed Technology Services?",
+  },
+
+  // 14. Enterprise Integrations
+  "enterprise-integrations": {
+    id: "enterprise-integrations",
+    category: "Technology & Engineering",
+    title: "Enterprise Integrations",
+    breadcrumbCategory: "Technology & Engineering",
+    heroHeadline: "Enterprise Integrations & API Architecture",
+    heroSubtext1:
+      "Siloed enterprise systems, incompatible data formats, and brittle point-to-point connections create operational blind spots and data desynchronization.",
+    heroSubtext2:
+      "We architect event-driven enterprise service buses, resilient API gateways, and automated sync engines connecting Salesforce, SAP, Oracle, Stripe, and proprietary platforms.",
+    catalogQuestion: "How Enterprise Integrations Eliminate Data Silos",
+    catalogSubtext:
+      "Modern integration architecture connects every application in real-time with event streaming, guaranteed delivery, and automated schema validation.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "Event-Driven Architecture (Kafka / RabbitMQ)",
+        description: "High-throughput asynchronous messaging handling millions of events per second with zero drop.",
+      },
+      {
+        step: "2.",
+        title: "Enterprise Service Bus (ESB) & iPaaS",
+        description: "Connecting legacy on-premises ERPs with modern cloud SaaS platforms through robust middleware.",
+      },
+      {
+        step: "3.",
+        title: "REST, GraphQL & gRPC API Gateways",
+        description: "Unified API facades with rate limiting, token authentication, and centralized logging.",
+      },
+      {
+        step: "4.",
+        title: "Bidirectional Data Synchronization",
+        description: "Real-time, conflict-free data replication between CRMs, billing systems, and inventory databases.",
+      },
+      {
+        step: "5.",
+        title: "Webhook & Event Orchestration",
+        description: "Resilient webhook dispatchers with exponential backoff, dead-letter queues, and idempotency keys.",
+      },
+      {
+        step: "6.",
+        title: "Enterprise Security & mTLS",
+        description: "Mutual TLS encryption, IP whitelisting, and OAuth2 token authorization for all cross-system calls.",
+      },
+    ],
+    servicesTitle: "Integration Engineering Methodology",
+    servicesList: [
+      {
+        id: "ei-audit",
+        number: "01",
+        title: "API Inventory & Data Flow Mapping",
+        description: "Cataloging all existing endpoints, rate limits, data schemas, and synchronization needs.",
+      },
+      {
+        id: "ei-arch",
+        number: "02",
+        title: "Event & Middleware Architecture",
+        description: "Selecting the optimal integration pattern: event streaming, webhook queues, or ETL.",
+      },
+      {
+        id: "ei-security",
+        number: "03",
+        title: "Security & Credential Vaulting",
+        description: "Securing API keys and certificates with AWS Secrets Manager or HashiCorp Vault.",
+      },
+      {
+        id: "ei-build",
+        number: "04",
+        title: "Connector Development & Testing",
+        description: "Building robust, typed integration adapters with schema validation and error handling.",
+      },
+      {
+        id: "ei-bench",
+        number: "05",
+        title: "Load Testing & Chaos Verification",
+        description: "Simulating network partitions, endpoint downtime, and high traffic spikes to verify retry logic.",
+      },
+      {
+        id: "ei-monitor",
+        number: "06",
+        title: "Live Telemetry & Production Handover",
+        description: "Full dashboard monitoring for payload sizes, queue depths, and end-to-end sync latencies.",
+      },
+    ],
+    whyUsSubtext:
+      "Compare our robust event-driven integration architecture with fragile direct point-to-point webhooks.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Fault Tolerance",
+        capability: "Dead-letter queues and automated idempotent retries",
+        godigitifyStandard: "Zero data loss even during third-party API outages",
+        impactMetric: "100% Delivery Guarantee",
+      },
+      {
+        number: "02",
+        category: "Throughput",
+        capability: "Event processing capacity under peak load",
+        godigitifyStandard: "Scales to 100k+ events/sec with Kafka streaming",
+        impactMetric: "<50ms End-to-End Sync",
+      },
+      {
+        number: "03",
+        category: "Schema Validation",
+        capability: "Runtime JSON Schema & Protobuf verification",
+        godigitifyStandard: "Strict schema contracts preventing corrupt data ingestion",
+        impactMetric: "Zero Corrupt Records",
+      },
+    ],
+    whyUsCtaHeading: "Ready to connect your enterprise software with unified integration architecture?",
+  },
+
+  // 15. Quality Engineering & Testing
+  "quality-engineering": {
+    id: "quality-engineering",
+    category: "Technology & Engineering",
+    title: "Quality Engineering & Testing",
+    breadcrumbCategory: "Technology & Engineering",
+    heroHeadline: "Quality Engineering & Automated Testing",
+    heroSubtext1:
+      "Production bugs, performance regressions, and broken releases cost millions in customer trust and emergency engineering hotfixes.",
+    heroSubtext2:
+      "We build end-to-end automated test suites, CI/CD regression gates, performance load testing, and security vulnerability scans to guarantee zero-defect releases.",
+    catalogQuestion: "How Quality Engineering Accelerates Release Velocity",
+    catalogSubtext:
+      "Automated testing doesn't slow developers down—it gives teams the confidence to ship multiple times a day with zero fear of breaking production.",
+    valuePropositions: [
+      {
+        step: "1.",
+        title: "End-to-End Automation (Playwright / Cypress)",
+        description: "Cross-browser regression suites running in parallel across desktop and mobile form factors.",
+      },
+      {
+        step: "2.",
+        title: "API & Contract Testing",
+        description: "Automated verification of request/response contracts preventing breaking backend changes.",
+      },
+      {
+        step: "3.",
+        title: "Performance & Stress Load Testing (k6 / Locust)",
+        description: "Benchmarking application throughput, memory leaks, and database bottlenecks under 100k+ concurrent users.",
+      },
+      {
+        step: "4.",
+        title: "CI/CD Deployment Gates",
+        description: "Automated quality gates blocking pull requests that introduce test failures or test coverage regressions.",
+      },
+      {
+        step: "5.",
+        title: "Accessibility & Visual Regression Testing",
+        description: "Automated screenshot diffing and axe-core accessibility compliance checks on every commit.",
+      },
+      {
+        step: "6.",
+        title: "Chaos Engineering & Resiliency Testing",
+        description: "Simulating cloud provider outages and slow networks to ensure graceful frontend degradation.",
+      },
+    ],
+    servicesTitle: "Quality Engineering Lifecycle",
+    servicesList: [
+      {
+        id: "qe-audit",
+        number: "01",
+        title: "Test Gap & Risk Assessment",
+        description: "Auditing current test coverage, flake rates, and identifying critical user path risks.",
+      },
+      {
+        id: "qe-framework",
+        number: "02",
+        title: "Automation Framework Setup",
+        description: "Configuring Playwright test runners with Dockerized parallel execution pipelines.",
+      },
+      {
+        id: "qe-suite",
+        number: "03",
+        title: "Critical Path Test Authoring",
+        description: "Writing deterministic test scenarios covering authentication, checkout, and data entry.",
+      },
+      {
+        id: "qe-cicd",
+        number: "04",
+        title: "GitHub Actions / GitLab CI Integration",
+        description: "Plugging automated tests directly into deployment workflows with artifact reporting.",
+      },
+      {
+        id: "qe-perf",
+        number: "05",
+        title: "Performance & Soak Load Testing",
+        description: "Executing simulated high-traffic spikes to determine breaking points and auto-scale limits.",
+      },
+      {
+        id: "qe-maintain",
+        number: "06",
+        title: "Flake Elimination & Test Maintenance",
+        description: "Continuous test suite tuning to keep execution times under 5 minutes with zero false positives.",
+      },
+    ],
+    whyUsSubtext: "Compare our automated continuous quality engineering against slow, error-prone manual QA testing.",
+    whyUsRows: [
+      {
+        number: "01",
+        category: "Test Execution Time",
+        capability: "Full regression suite run duration",
+        godigitifyStandard: "Parallelized cloud test execution completed in under 4 minutes",
+        impactMetric: "10x Faster Releases",
+      },
+      {
+        number: "02",
+        category: "Bug Prevention",
+        capability: "Production defect escape rate",
+        godigitifyStandard: "Automated gates catch 98%+ of regressions before merge",
+        impactMetric: "<0.2% Bug Escape Rate",
+      },
+      {
+        number: "03",
+        category: "Test Flakiness",
+        capability: "False-positive test failures",
+        godigitifyStandard: "Deterministic wait conditions with auto-retry mechanisms",
+        impactMetric: "Zero Flaky Tests",
+      },
+    ],
+    whyUsCtaHeading: "Ready to eliminate production bugs with automated Quality Engineering?",
+  },
 };
 
-export const DEFAULT_SERVICE_KEY = "ai-automation";
+export const DEFAULT_SERVICE_KEY = "ai-agentic-solutions";
+
+const ALIAS_MAP: Record<string, string> = {
+  "ai-automation": "ai-agentic-solutions",
+  "ai": "ai-agentic-solutions",
+  "agentic": "ai-agentic-solutions",
+  "intelligent-automation": "intelligent-process-automation",
+  "automation": "intelligent-process-automation",
+  "rpa": "intelligent-process-automation",
+  "software": "custom-software",
+  "custom": "custom-software",
+  "web": "web-digital",
+  "digital": "web-digital",
+  "mobile": "mobile-apps",
+  "app": "mobile-apps",
+  "apps": "mobile-apps",
+  "saas": "product-saas",
+  "product": "product-saas",
+  "uiux": "ui-ux-design",
+  "ui-ux": "ui-ux-design",
+  "design": "ui-ux-design",
+  "brand": "digital-brand-engineering",
+  "branding": "digital-brand-engineering",
+  "managed": "managed-tech-services",
+  "managed-services": "managed-tech-services",
+  "cloud": "cloud-modernization",
+  "modernization": "cloud-modernization",
+  "security": "cybersecurity",
+  "data": "data-analytics",
+  "analytics": "data-analytics",
+  "integration": "enterprise-integrations",
+  "integrations": "enterprise-integrations",
+  "qa": "quality-engineering",
+  "testing": "quality-engineering",
+  "quality": "quality-engineering",
+};
 
 export function getServiceContent(key: string): ServiceContent {
-  const normalizedKey = key.replace("#", "").toLowerCase();
-  return SERVICES_CONTENT_MAP[normalizedKey] || SERVICES_CONTENT_MAP[DEFAULT_SERVICE_KEY];
+  const normalizedKey = key.replace("#", "").toLowerCase().trim();
+  const resolvedKey = ALIAS_MAP[normalizedKey] || normalizedKey;
+  return SERVICES_CONTENT_MAP[resolvedKey] || SERVICES_CONTENT_MAP[DEFAULT_SERVICE_KEY];
 }
+

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 /* =========================================================================
    COMPANY LOGOS (Inline SVG Components)
@@ -255,6 +256,7 @@ type Slide = {
   title: string;
   description: string;
   button: string;
+  href: string;
 };
 
 const slides: Slide[] = [
@@ -265,6 +267,7 @@ const slides: Slide[] = [
     description:
       "End-to-end development of high-performance web, mobile apps, and enterprise SaaS platforms.",
     button: "Software Engineering",
+    href: "/solutions#software-engineering",
   },
   {
     image:
@@ -273,6 +276,7 @@ const slides: Slide[] = [
     description:
       "Deploying machine learning models, smart workflows, and LLMs that solve complex problems.",
     button: "AI & Automation",
+    href: "/solutions#ai-automation",
   },
   {
     image:
@@ -281,6 +285,7 @@ const slides: Slide[] = [
     description:
       "Scalable multi-cloud deployments, containerization, and automated zero-downtime CI/CD pipelines.",
     button: "Cloud Infrastructure",
+    href: "/solutions#cloud-infrastructure",
   },
   {
     image:
@@ -289,6 +294,7 @@ const slides: Slide[] = [
     description:
       "Transforming complex, raw enterprise data into real-time dashboards and predictive insights.",
     button: "Data Solutions",
+    href: "/solutions#data-solutions",
   },
   {
     image:
@@ -297,6 +303,7 @@ const slides: Slide[] = [
     description:
       "Safeguarding digital assets, zero-trust security frameworks, and seamless system integration.",
     button: "Security & Consulting",
+    href: "/solutions#security-consulting",
   },
 ];
 
@@ -336,9 +343,6 @@ export default function HeroSection() {
 
   return (
     <main className="relative min-h-[720px] w-full overflow-hidden bg-[#fbfaf8] text-gray-900 pt-24">
-      {/* Black Navbar Background Area */}
-      <div className="absolute top-0 left-0 right-0 h-[90px] bg-black z-30" />
-
       {/* Bottom perspective grid */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[55%] overflow-hidden">
         <div className="hero-grid absolute left-1/2 h-[180%] w-[150%] -translate-x-1/2" />
@@ -361,16 +365,24 @@ export default function HeroSection() {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 lg:mt-7">
-              <button
-                type="button"
-                className="rounded-[4px] bg-[#47216B] px-5 py-3 text-[16px] font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-[#32174d] hover:shadow-md"
+              <Link
+                href="/contact"
+                className="rounded-[4px] bg-[#47216B] px-5 py-3 text-[16px] font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-[#32174d] hover:shadow-md inline-flex items-center justify-center"
               >
                 Talk to an Expert
-              </button>
+              </Link>
 
               <button
                 type="button"
-                className="rounded-[4px] bg-gray-900 px-5 py-3 text-[16px] font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-gray-800 hover:shadow-md"
+                onClick={() => {
+                  const section = document.getElementById("our-work");
+                  if (section) {
+                    section.scrollIntoView({ behavior: "smooth" });
+                  } else {
+                    window.location.href = "/#our-work";
+                  }
+                }}
+                className="rounded-[4px] bg-gray-900 px-5 py-3 text-[16px] font-semibold text-white shadow-sm transition hover:-translate-y-px hover:bg-gray-800 hover:shadow-md cursor-pointer inline-flex items-center justify-center"
               >
                 See Our Work
               </button>
@@ -504,9 +516,9 @@ export default function HeroSection() {
                     {activeSlide.description}
                   </p>
 
-                  <button
-                    type="button"
-                    className="mt-7 inline-flex items-center gap-2 rounded-[5px] bg-white px-4 py-[9px] text-[13.5px] font-semibold text-[#47216B] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#47216B] hover:text-white hover:shadow-md active:translate-y-0 sm:mt-8 sm:px-5 sm:py-[10px] sm:text-[14px]"
+                  <Link
+                    href={activeSlide.href}
+                    className="mt-7 inline-flex items-center gap-2 rounded-[5px] bg-white px-4 py-[9px] text-[13.5px] font-semibold text-[#47216B] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#47216B] hover:text-white hover:shadow-md active:translate-y-0 sm:mt-8 sm:px-5 sm:py-[10px] sm:text-[14px] cursor-pointer group"
                   >
                     <span>{activeSlide.button}</span>
                     <svg
@@ -518,12 +530,12 @@ export default function HeroSection() {
                       strokeWidth="2.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="transition-transform duration-300 group-hover:translate-x-0.5"
+                      className="transition-transform duration-300 group-hover:translate-x-1"
                     >
                       <path d="M5 12h14" />
                       <path d="m12 5 7 7-7 7" />
                     </svg>
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>

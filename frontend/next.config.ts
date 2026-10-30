@@ -34,6 +34,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return [
+      {
+        source: "/why-Godigitify",
+        destination: "/why-godigitify",
+      },
+      {
+        source: "/why-Godigitify/:path*",
+        destination: "/why-godigitify/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

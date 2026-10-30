@@ -6,6 +6,11 @@
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
     "start": "npm --prefix frontend run start",
-    "lint": "npm --prefix frontend run lint"
+    "lint": "npm --prefix frontend run lint",
+    "dev:backend": "npm --prefix backend run start:dev",
+    "build:backend": "npm --prefix backend run build",
+    "start:backend": "npm --prefix backend run start:prod",
+    "test:backend": "npm --prefix backend run test:e2e",
+    "prisma:studio": "npm --prefix backend run prisma:studio"
   }
 }

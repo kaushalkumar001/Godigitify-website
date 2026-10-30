@@ -35,21 +35,107 @@ const clarkson = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Godigitify™ — A website makes it real",
-  description:
-    "The modern design & commerce ecosystem for visionary entrepreneurs, creators, and brands. Build iconic websites with intuitive AI tools, seamless bookings, and global online stores.",
-  keywords: [
-    "Godigitify",
-    "website builder",
-    "ecommerce platform",
-    "online store",
-    "designer templates",
-    "booking system",
-    "AI website generator",
-  ],
-  icons: {
-    icon: "/images/godigitify-logo.svg",
+  metadataBase: new URL("https://godigitify.com"),
+  title: {
+    default: "Godigitify™ | We Digitify Possibilities. Intelligent Growth",
+    template: "%s | Godigitify™",
   },
+  description:
+    "Godigitify™ combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges. Digitify your enterprise possibilities.",
+  keywords: [
+    "technology services and consulting company",
+    "AI digital solutions",
+    "enterprise software development",
+    "autonomous AI workflows",
+    "digital transformation",
+    "intelligent process automation",
+    "custom software development",
+    "data engineering pipelines",
+    "Next.js web applications",
+    "Godigitify",
+  ],
+  authors: [{ name: "Godigitify Technologies", url: "https://godigitify.com" }],
+  creator: "Godigitify Technologies",
+  publisher: "Godigitify Technologies",
+  alternates: {
+    canonical: "https://godigitify.com",
+  },
+  openGraph: {
+    title: "Godigitify™ | We Digitify Possibilities. Intelligent Growth",
+    description:
+      "Godigitify™ combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges. Digitify your enterprise possibilities.",
+    url: "https://godigitify.com",
+    siteName: "Godigitify™",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/logo/GodigitifyColoredLogo.png",
+        width: 1200,
+        height: 630,
+        alt: "Godigitify™ — We Digitify Possibilities. Ideas Into Intelligent Growth.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Godigitify™ | We Digitify Possibilities. Intelligent Growth",
+    description:
+      "Godigitify™ combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges.",
+    images: ["/logo/GodigitifyColoredLogo.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/logo/favicon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/logo/favicon.png",
+    apple: [
+      { url: "/logo/favicon.png", type: "image/png" },
+    ],
+  },
+};
+
+const jsonLdCorporation = {
+  "@context": "https://schema.org",
+  "@type": "Corporation",
+  "name": "Godigitify™",
+  "legalName": "Godigitify Technologies",
+  "slogan": "We Digitify Possibilities. Ideas Into Intelligent Growth.",
+  "description":
+    "Godigitify™ is a technology services and consulting company that combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges.",
+  "url": "https://godigitify.com",
+  "logo": "https://godigitify.com/logo/GodigitifyColoredLogo.png",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-800-GODIGIT",
+    "contactType": "sales",
+    "email": "hello@godigitify.com",
+    "availableLanguage": ["English"]
+  }
+};
+
+const jsonLdWebSite = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Godigitify™",
+  "url": "https://godigitify.com",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://godigitify.com/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
 };
 
 export default function RootLayout({
@@ -59,6 +145,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${clarkson.variable} ${anton.variable} ${clarkson.className} dark bg-black text-white`}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdCorporation) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebSite) }}
+        />
+      </head>
       <body className={`${clarkson.className} min-h-screen flex flex-col bg-black text-neutral-100 antialiased`}>
         <GlobalLayout>{children}</GlobalLayout>
       </body>

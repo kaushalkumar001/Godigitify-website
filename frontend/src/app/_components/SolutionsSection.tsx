@@ -84,13 +84,43 @@ interface SolutionItem {
   };
 }
 
+export function getSolutionHrefFromTitle(title: string): string {
+  const normalized = title.toLowerCase().trim();
+
+  if (normalized.includes("website") || normalized.includes("web design")) {
+    return "/solutions#website-design-development";
+  }
+  if (
+    normalized.includes("custom web") ||
+    normalized.includes("application") ||
+    normalized.includes("software")
+  ) {
+    return "/solutions#custom-web-application-development";
+  }
+  if (normalized.includes("ai") || normalized.includes("automation")) {
+    return "/solutions#ai-automation-architecture";
+  }
+  if (normalized.includes("commerce") || normalized.includes("revenue")) {
+    return "/solutions#ecommerce-revenue-infrastructure";
+  }
+  if (normalized.includes("cloud") || normalized.includes("devops") || normalized.includes("sre")) {
+    return "/solutions#cloud-architecture-devops-sre";
+  }
+
+  const slug = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+  return `/solutions#${slug}`;
+}
+
 const SOLUTIONS_DATA: SolutionItem[] = [
   {
     number: "[01]",
     title: "Website Design and Development",
     description:
       "A website is often the first and only conversation a prospect has with your business before deciding whether to call. We've built 480+ of them, across WordPress, Webflow, and Next.js, choosing whichever fits the job instead of whichever's easiest to pitch. What stays constant is a site that loads fast, is structured properly, and doesn't need us for every small change after launch.",
-    href: "/solutions",
+    href: getSolutionHrefFromTitle("Website Design and Development"),
     theme: {
       accentColor: "#47216B",
       cardBg: "bg-[#111113]",
@@ -127,7 +157,7 @@ const SOLUTIONS_DATA: SolutionItem[] = [
     title: "Custom Web Application Development",
     description:
       "Off–the–shelf tools work until a business outgrows them. That's usually when we get the call – to build something custom: a customer portal, an internal dashboard, a booking system, whatever the actual workflow needs instead of a generic template.",
-    href: "/solutions",
+    href: getSolutionHrefFromTitle("Custom Web Application Development"),
     theme: {
       accentColor: "#47216B",
       cardBg: "bg-white",
@@ -170,7 +200,7 @@ const SOLUTIONS_DATA: SolutionItem[] = [
     title: "AI & Automation Architecture",
     description:
       "AI isn't a gimmick when it cuts 80% of repetitive operational hours. We architect autonomous agent workflows, enterprise RAG search engines, and intelligent customer pipelines that connect deeply with your CRM, databases, and daily tools.",
-    href: "/solutions",
+    href: getSolutionHrefFromTitle("AI & Automation Architecture"),
     theme: {
       accentColor: "#47216B",
       cardBg: "bg-white",
@@ -207,7 +237,7 @@ const SOLUTIONS_DATA: SolutionItem[] = [
     title: "E-Commerce & Revenue Infrastructure",
     description:
       "Speed and checkout frictionless design dictate your bottom line. We engineer high-converting digital storefronts, custom subscription engines, and automated multi-warehouse inventory systems built to maximize Average Order Value and eliminate cart abandonment.",
-    href: "/solutions/ecommerce-revenue-infrastructure",
+    href: getSolutionHrefFromTitle("E-Commerce & Revenue Infrastructure"),
     theme: {
       accentColor: "#47216B",
       cardBg: "bg-white",
@@ -244,7 +274,7 @@ const SOLUTIONS_DATA: SolutionItem[] = [
     title: "Cloud Architecture & DevOps SRE",
     description:
       "Zero downtime isn't an accident — it's engineered. We design resilient cloud infrastructure with automated CI/CD deployment pipelines, containerized microservices, multi-region failovers, and 24/7 telemetry monitoring to guarantee 99.99% uptime.",
-    href: "/solutions/cloud-devops-sre",
+    href: getSolutionHrefFromTitle("Cloud Architecture & DevOps SRE"),
     theme: {
       accentColor: "#47216B",
       cardBg: "bg-white",
@@ -445,7 +475,7 @@ export default function SolutionsSection() {
       <div className="w-full px-4 sm:px-6 lg:px-8 max-w-[1540px] mx-auto">
         {/* Header: ONLY "Our Solutions" */}
         <div className="mb-8 sm:mb-12 text-center">
-          <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-medium tracking-tight text-neutral-950 leading-tight">
+          <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-normal tracking-tight text-neutral-950 leading-tight">
             Our Solutions
           </h2>
         </div>
@@ -509,7 +539,7 @@ export default function SolutionsSection() {
                       {/* Learn More Button */}
                       <div className="mb-7">
                         <Link
-                          href={solution.href}
+                          href={solution.href || getSolutionHrefFromTitle(solution.title)}
                           className={`group inline-flex items-center gap-2 px-5 py-2.5 rounded-none text-xs sm:text-sm font-semibold transition-all duration-300 active:scale-95 shadow-sm ${
                             isLight
                               ? "bg-black text-white hover:bg-neutral-800 border border-black"

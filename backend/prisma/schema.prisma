@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  CLIENT
+  ADMIN
+}
+
+enum InquiryStatus {
+  PENDING
+  IN_REVIEW
+  RESOLVED
+  ARCHIVED
+}
+
+enum ProjectStatus {
+  DRAFT
+  BUILDING
+  DEPLOYED
+  SUSPENDED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  RESCHEDULED
+  CANCELLED
+  COMPLETED
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  REVIEWING
+  INTERVIEW
+  OFFER
+  REJECTED
+}
+
+model User {
+  id                 String           @id @default(uuid())
+  email              String           @unique
+  password           String?
+  firstName          String?
+  lastName           String?
+  company            String?
+  role               Role             @default(CLIENT)
+  magicToken         String?
+  magicTokenExpires  DateTime?
+  refreshToken       String?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  inquiries          ContactInquiry[]
+  projects           Project[]
+  bookings           Booking[]
+}
+
+model ContactInquiry {
+  id           String        @id @default(uuid())
+  firstName    String
+  lastName     String
+  email        String
+  phone        String?
+  company      String?
+  message      String
+  inquiryType  String?       @default("General")
+  inquiryTitle String?
+  agreeComm    Boolean       @default(false)
+  agreeConsent Boolean       @default(false)
+  status       InquiryStatus @default(PENDING)
+  notes        String?
+  userId       String?
+  user         User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model NewsletterSubscriber {
+  id             String    @id @default(uuid())
+  email          String    @unique
+  source         String?   @default("footer")
+  isActive       Boolean   @default(true)
+  unsubscribedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model Project {
+  id           String        @id @default(uuid())
+  name         String
+  slug         String        @unique
+  goal         String
+  template     String
+  subdomain    String        @unique
+  customDomain String?
+  status       ProjectStatus @default(DRAFT)
+  config       String?       // Stored JSON configuration
+  ownerId      String?
+  owner        User?         @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Booking {
+  id            String        @id @default(uuid())
+  fullName      String
+  email         String
+  phone         String?
+  serviceType   String
+  preferredDate DateTime
+  timeSlot      String
+  notes         String?
+  status        BookingStatus @default(PENDING)
+  userId        String?
+  user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model JobOpening {
+  id               String           @id @default(uuid())
+  slug             String           @unique
+  title            String
+  categoryId       String
+  categoryName     String
+  location         String
+  type             String           @default("Full-Time")
+  experience       String
+  summary          String
+  responsibilities String           // JSON array string
+  requirements     String           // JSON array string
+  isActive         Boolean          @default(true)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  applications     JobApplication[]
+}
+
+model JobApplication {
+  id              String            @id @default(uuid())
+  jobId           String
+  job             JobOpening        @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  fullName        String
+  email           String
+  phone           String?
+  linkedinUrl     String
+  experienceYears String
+  coverLetter     String
+  resumeUrl       String?
+  status          ApplicationStatus @default(SUBMITTED)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+model CatalogItem {
+  id          String   @id @default(uuid())
+  category    String
+  title       String
+  slug        String   @unique
+  description String
+  icon        String?
+  badge       String?
+  features    String?  // JSON array string
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+

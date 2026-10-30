@@ -2,29 +2,36 @@
 
 import React from "react";
 import Link from "next/link";
+import { SolutionContent } from "./solutionsContentData";
 
-export default function SolutionsCTA() {
+interface SolutionsCTAProps {
+  solution?: SolutionContent;
+}
+
+export default function SolutionsCTA({ solution }: SolutionsCTAProps = {}) {
+  const title = solution?.title || "digital growth";
+
   return (
-    <section className="py-20 border-t border-white/10 bg-[#0B0F17] text-center">
+    <section className="py-20 lg:py-28 border-t border-white/10 bg-[#0B0F17] text-center select-text">
       <div className="max-w-4xl mx-auto px-6 sm:px-12 lg:px-16">
         <h2 className="text-3xl sm:text-5xl font-light text-white tracking-tight mb-5">
-          Ready to accelerate your digital growth?
+          Ready to engineer your {title}?
         </h2>
-        <p className="text-sm sm:text-base text-neutral-400 max-w-2xl mx-auto mb-8 font-light">
-          Whether you need a full site redesign, technical SEO overhaul, or unified analytics infrastructure, our solution architects are ready to build your roadmap.
+        <p className="text-sm sm:text-base text-neutral-300 max-w-2xl mx-auto mb-8 font-light leading-relaxed">
+          Whether you need an enterprise architecture review, zero-downtime migration, or dedicated engineering sprints, our solution specialists are ready to build your roadmap.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Link
-            href="/get-started"
+            href="/contact"
             className="bg-white hover:bg-neutral-100 text-black font-semibold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-sm transition-all shadow-xl hover:scale-[1.02]"
           >
-            Get Started Free
+            Schedule a Consultation
           </Link>
           <Link
             href="/contact"
-            className="border border-white/20 hover:border-white/40 hover:bg-white/5 text-white font-semibold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-sm transition-all"
+            className="border border-white/20 hover:border-[#47216B] hover:bg-[#47216B]/20 text-white font-semibold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-sm transition-all"
           >
-            Book a Strategy Call
+            Talk to an Architect
           </Link>
         </div>
       </div>

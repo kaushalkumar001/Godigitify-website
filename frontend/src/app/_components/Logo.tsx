@@ -5,12 +5,15 @@ import Image from "next/image";
 interface LogoProps {
   className?: string;
   size?: "sm" | "md" | "lg" | "xl";
-  theme?: "light" | "dark" | "adaptive";
+  theme?: "light" | "dark" | "colored" | "adaptive";
+  src?: string;
 }
 
 export function Logo({
   className = "",
   size = "md",
+  theme = "colored",
+  src,
 }: LogoProps) {
   // Height configurations - increased for bold brand impact
   const heightClasses = {
@@ -20,6 +23,12 @@ export function Logo({
     xl: "h-14 sm:h-16",
   }[size];
 
+  const logoSrc =
+    src ||
+    (theme === "dark"
+      ? "/logo/GodigitifyCropWhite-logo.png"
+      : "/logo/GodigitifyColoredLogo.png");
+
   return (
     <Link
       href="/"
@@ -28,7 +37,7 @@ export function Logo({
     >
       <div className={`relative ${heightClasses} w-auto flex items-center`}>
         <Image
-          src="/logo/GodigitifyCropWhite-logo.png"
+          src={logoSrc}
           alt="Godigitify™"
           width={240}
           height={56}
@@ -41,3 +50,4 @@ export function Logo({
 }
 
 export default Logo;
+

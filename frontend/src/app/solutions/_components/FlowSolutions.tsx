@@ -1,139 +1,112 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { PlusSquare, Database, Cloud, Smartphone, BrainCircuit, CheckCircle2 } from "lucide-react";
+import {
+  Brain,
+  Code,
+  Globe,
+  Smartphone,
+  Cloud,
+  ShieldCheck,
+  Database,
+  Palette,
+  CheckCircle2,
+  Sparkles,
+  Layers,
+  Cpu,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { SolutionContent } from "./solutionsContentData";
 
-export const HEALTHCARE_SERVICES = [
-  {
-    id: "healthcare-management",
-    title: "Healthcare Management",
-    subtext: "Custom platforms for care coordination, treatment tracking, and better patient outcomes",
-    icon: PlusSquare,
-    details: {
-      title: "Care Management",
-      description: "Smart Data builds custom platforms that empower healthcare teams to manage care plans, track assessments, and improve collaboration across the continuum of care. Our tools support both clinical and administrative workflows, boosting efficiency and outcomes.",
-      bullets: [
-        "Build or integrate with care, case and claims management systems.",
-        "Enable treatment tracking, plan authoring, and field assessments",
-        "Support offline mobile access for in-home or remote care teams"
-      ],
-      image: "/images/solutions/process-discovery.jpg" 
-    }
-  },
-  {
-    id: "data-analytics",
-    title: "Data & Analytics",
-    subtext: "Turn siloed healthcare data into actionable insights with modern data pipelines and reporting",
-    icon: Database,
-    details: {
-      title: "Data & Analytics",
-      description: "Unlock the full potential of your healthcare data. We design secure data lakes, enterprise data warehouses, and advanced BI dashboards that turn raw information into strategic insights for better patient care.",
-      bullets: [
-        "Centralize disparate healthcare data into secure repositories.",
-        "Design interactive dashboards for clinical and financial metrics.",
-        "Implement real-time reporting for population health management."
-      ],
-      image: "/images/solutions/process-development.jpg"
-    }
-  },
-  {
-    id: "cloud-integration",
-    title: "Cloud & Integration",
-    subtext: "Modernize legacy systems and connect your health ecosystem with secure, cloud-native solutions",
-    icon: Cloud,
-    details: {
-      title: "Cloud & Integration",
-      description: "Seamlessly integrate your healthcare applications. We specialize in HL7, FHIR, and API-driven architectures to ensure secure, interoperable data exchange between EHRs, lab systems, and patient portals.",
-      bullets: [
-        "Modernize legacy infrastructure to secure cloud environments.",
-        "Ensure seamless interoperability with HL7 and FHIR standards.",
-        "Develop robust APIs for secure third-party health integrations."
-      ],
-      image: "/images/solutions/process-design.jpg"
-    }
-  },
-  {
-    id: "mobile-portals",
-    title: "Mobile & Portals",
-    subtext: "Deliver HIPAA-compliant mobile apps and web portals that empower patients and providers",
-    icon: Smartphone,
-    details: {
-      title: "Mobile & Portals",
-      description: "Engage patients and streamline provider workflows with intuitive mobile applications and web portals. We build secure, HIPAA-compliant platforms for telehealth, appointment scheduling, and patient engagement.",
-      bullets: [
-        "Build secure patient portals for lab results and messaging.",
-        "Develop telehealth applications with secure video integration.",
-        "Design provider apps for on-the-go access to patient records."
-      ],
-      image: "/images/solutions/process-discovery.jpg"
-    }
-  },
-  {
-    id: "ai-automation",
-    title: "AI & Automation",
-    subtext: "Prepare for the future with predictive analytics, RPA, and AI-powered healthcare tools",
-    icon: BrainCircuit,
-    details: {
-      title: "AI & Automation",
-      description: "Leverage artificial intelligence to automate administrative tasks, predict patient risks, and assist in clinical decision-making. Our AI solutions reduce burnout and improve the quality of care.",
-      bullets: [
-        "Implement predictive models for patient risk stratification.",
-        "Automate repetitive administrative workflows with RPA.",
-        "Deploy AI-driven tools for medical image analysis and diagnostics."
-      ],
-      image: "/images/solutions/process-development.jpg"
-    }
-  }
-];
+const ICON_MAP: Record<string, React.ElementType> = {
+  brain: Brain,
+  code: Code,
+  globe: Globe,
+  smartphone: Smartphone,
+  cloud: Cloud,
+  shield: ShieldCheck,
+  database: Database,
+  palette: Palette,
+  checkCircle: CheckCircle2,
+  sparkles: Sparkles,
+  layers: Layers,
+  cpu: Cpu,
+};
 
-export default function FlowSolutions() {
-  const [activeTab, setActiveTab] = useState(HEALTHCARE_SERVICES[0].id);
+interface FlowSolutionsProps {
+  solution: SolutionContent;
+}
 
-  const activeService = HEALTHCARE_SERVICES.find(s => s.id === activeTab) || HEALTHCARE_SERVICES[0];
+export default function FlowSolutions({ solution }: FlowSolutionsProps) {
+  const [activeTab, setActiveTab] = useState<string>(
+    solution?.pillars?.[0]?.id || ""
+  );
+
+  useEffect(() => {
+    if (solution?.pillars && solution.pillars.length > 0) {
+      setActiveTab(solution.pillars[0].id);
+    }
+  }, [solution?.id]);
+
+  const activePillar =
+    solution?.pillars?.find((p) => p.id === activeTab) ||
+    solution?.pillars?.[0];
+
+  if (!solution || !activePillar) return null;
 
   return (
-    <section className="py-20 lg:py-24 bg-white text-neutral-900 w-full overflow-hidden">
+    <section className="py-20 lg:py-28 bg-white text-neutral-900 w-full overflow-hidden select-text border-t border-neutral-100">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
-        
         {/* Header */}
-        <div className="mb-10 lg:mb-12">
-          <h3 className="text-[#47216B] font-medium text-lg sm:text-xl tracking-wide mb-3">
-            Our Healthcare Services
+        <div className="mb-10 lg:mb-14">
+          <h3 className="text-[#47216B] font-semibold text-sm sm:text-base tracking-wider uppercase mb-3">
+            {solution.tagline}
           </h3>
-          <h2 className="text-4xl sm:text-5xl font-bold text-neutral-900 tracking-tight">
-            Smart Data. Smarter Insights.
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-900 tracking-tight">
+            How We Deliver {solution.title}
           </h2>
         </div>
 
         {/* Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-          
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left Column: Tabs */}
-          <div className="lg:col-span-4 flex flex-col gap-4">
-            {HEALTHCARE_SERVICES.map((service) => {
-              const isActive = activeTab === service.id;
-              const Icon = service.icon;
+          <div className="lg:col-span-5 flex flex-col gap-3.5">
+            {solution.pillars.map((pillar) => {
+              const isActive = activeTab === pillar.id;
+              const Icon = ICON_MAP[pillar.iconName] || Cpu;
 
               return (
                 <button
-                  key={service.id}
-                  onClick={() => setActiveTab(service.id)}
-                  className={`text-left w-full p-5 lg:p-6 rounded-xl border-2 transition-all duration-300 ${
-                    isActive 
-                      ? "bg-white border-[#47216B] shadow-sm" 
-                      : "bg-[#F9F9F9] border-transparent hover:bg-neutral-50"
+                  key={pillar.id}
+                  type="button"
+                  onClick={() => setActiveTab(pillar.id)}
+                  className={`text-left w-full p-5 lg:p-6 rounded-xl border-2 transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? "bg-white border-[#47216B] shadow-md ring-1 ring-[#47216B]/20"
+                      : "bg-[#F9F9F9] border-transparent hover:bg-neutral-100/70"
                   }`}
                 >
                   <div className="flex items-start gap-4">
-                    <Icon className={`w-6 h-6 shrink-0 mt-0.5 ${isActive ? "text-[#47216B]" : "text-gray-500"}`} />
+                    <div
+                      className={`p-2.5 rounded-lg shrink-0 ${
+                        isActive
+                          ? "bg-[#47216B]/10 text-[#47216B]"
+                          : "bg-neutral-200/60 text-gray-600"
+                      }`}
+                    >
+                      <Icon className="w-5 h-5 stroke-[2.2]" />
+                    </div>
                     <div>
-                      <h4 className={`text-lg font-semibold mb-1 ${isActive ? "text-gray-900" : "text-gray-700"}`}>
-                        {service.title}
+                      <h4
+                        className={`text-base sm:text-lg font-semibold mb-1 ${
+                          isActive ? "text-gray-950 font-bold" : "text-gray-800"
+                        }`}
+                      >
+                        {pillar.title}
                       </h4>
-                      <p className="text-[13px] sm:text-sm text-gray-700 leading-relaxed font-medium pr-2">
-                        {service.subtext}
+                      <p className="text-[13px] sm:text-sm text-gray-700 leading-relaxed font-normal pr-2">
+                        {pillar.subtext}
                       </p>
                     </div>
                   </div>
@@ -143,30 +116,28 @@ export default function FlowSolutions() {
           </div>
 
           {/* Right Column: Detailed Content */}
-          <div className="lg:col-span-8">
-            <div className="bg-[#F8F9F6] rounded-2xl p-8 lg:p-12 h-full flex flex-col">
+          <div className="lg:col-span-7">
+            <div className="bg-[#F8F9F6] rounded-2xl p-8 lg:p-12 h-full flex flex-col border border-neutral-200/80">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeService.id}
+                  key={activePillar.id}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
+                  transition={{ duration: 0.28, ease: "easeInOut" }}
                   className="flex-grow flex flex-col"
                 >
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 mb-10">
-                    <div>
-                      <h3 className="text-2xl sm:text-[32px] font-semibold text-gray-900 mb-5 tracking-tight">
-                        {activeService.details.title}
-                      </h3>
-                      <p className="text-gray-700 text-[15px] sm:text-base leading-relaxed">
-                        {activeService.details.description}
-                      </p>
-                    </div>
-                    
-                    <div className="flex flex-col gap-4 justify-center md:pl-4">
-                      {activeService.details.bullets.map((bullet, idx) => (
-                        <div key={idx} className="flex items-start gap-3.5">
+                  <div className="mb-8">
+                    <h3 className="text-2xl sm:text-[30px] font-bold text-gray-950 mb-4 tracking-tight leading-snug">
+                      {activePillar.details.title}
+                    </h3>
+                    <p className="text-gray-700 text-[15px] sm:text-base leading-relaxed mb-6 font-normal">
+                      {activePillar.details.description}
+                    </p>
+
+                    <div className="grid grid-cols-1 gap-3.5 pt-2">
+                      {activePillar.details.bullets.map((bullet, idx) => (
+                        <div key={idx} className="flex items-start gap-3">
                           <CheckCircle2 className="w-[18px] h-[18px] shrink-0 text-[#47216B] mt-1 stroke-[2.5]" />
                           <p className="text-[14px] sm:text-[15px] text-gray-700 leading-relaxed font-medium">
                             {bullet}
@@ -176,19 +147,19 @@ export default function FlowSolutions() {
                     </div>
                   </div>
 
-                  <div className="relative w-full h-[280px] sm:h-[340px] rounded-xl overflow-hidden mt-auto shadow-sm">
+                  <div className="relative w-full h-[280px] sm:h-[340px] rounded-xl overflow-hidden mt-auto shadow-md border border-neutral-200 bg-neutral-900">
                     <Image
-                      src={activeService.details.image}
-                      alt={activeService.details.title}
+                      src={activePillar.details.image}
+                      alt={activePillar.details.title}
                       fill
                       className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 55vw"
                     />
                   </div>
                 </motion.div>
               </AnimatePresence>
             </div>
           </div>
-          
         </div>
       </div>
     </section>

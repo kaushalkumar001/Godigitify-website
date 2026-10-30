@@ -105,7 +105,7 @@ const Card = ({
   );
 };
 
-export default function DeliverSolutions() {
+export default function DeliverSolutions({ solutionTitle }: { solutionTitle?: string } = {}) {
   const containerRef = useRef(null);
   
   // Setup scroll progress for Parallax effect
@@ -130,7 +130,7 @@ export default function DeliverSolutions() {
   const rightColumnCards = CARDS_DATA.filter((_, idx) => idx % 2 === 0); // 01, 03, 05 (Even indices)
 
   return (
-    <section ref={containerRef} className="py-20 lg:py-32 bg-white w-full overflow-hidden">
+    <section ref={containerRef} className="py-20 lg:py-32 bg-white w-full overflow-hidden select-text">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
         
         {/* Header Section */}
@@ -144,7 +144,7 @@ export default function DeliverSolutions() {
           >
             <span className="text-[#47216B]">DELIVERY</span> Framework
             <span className="block text-2xl sm:text-3xl font-medium mt-6 text-gray-700 tracking-normal">
-              — The Godigitify™ Digital Transformation
+              {solutionTitle ? `— Engineering ${solutionTitle} at Enterprise Scale` : "— The Godigitify™ Digital Transformation"}
             </span>
           </motion.h2>
         </div>

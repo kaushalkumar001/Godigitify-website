@@ -26,10 +26,35 @@ graph TD
         DataStore[worldDots.json Geographic Point Cloud]
     end
 
-    subgraph "Backend Layer (Planned Microservices)"
-        APIGateway[API Gateway / Server Actions]
-        AuthService[Auth & Session Service]
-        ContactService[Inquiry & CRM Pipeline]
+    subgraph "Backend Layer (NestJS 10 + Prisma ORM)"
+        APIGateway[API Gateway & Router /api/v1]
+        AuthModule[Auth & JWT Session Service]
+        ContactModule[Inquiry & CRM Pipeline]
+        NewsletterModule[Lead Capture & Subscriptions]
+        ProjectsModule[Multi-Tenant Onboarding Engine]
+        BookingsModule[Appointments & Scheduling Engine]
+        CareersModule[Openings & Candidate Pipeline]
+        CatalogModule[Products & Solutions Engine]
+        HealthModule[Uptime & Telemetry Service]
+        PrismaORM[Prisma ORM SQLite / PostgreSQL]
+        
+        APIGateway --> AuthModule
+        APIGateway --> ContactModule
+        APIGateway --> NewsletterModule
+        APIGateway --> ProjectsModule
+        APIGateway --> BookingsModule
+        APIGateway --> CareersModule
+        APIGateway --> CatalogModule
+        APIGateway --> HealthModule
+        
+        AuthModule --> PrismaORM
+        ContactModule --> PrismaORM
+        NewsletterModule --> PrismaORM
+        ProjectsModule --> PrismaORM
+        BookingsModule --> PrismaORM
+        CareersModule --> PrismaORM
+        CatalogModule --> PrismaORM
+        HealthModule --> PrismaORM
     end
 
     Edge -.-> APIGateway

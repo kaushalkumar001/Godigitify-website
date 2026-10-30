@@ -341,26 +341,26 @@ export default function FAQSection() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-[#4b5563]/40">
                   <div className="p-6 bg-neutral-900/60 border border-[#4b5563]/40 rounded-sm">
                     <h3 className="text-lg font-semibold text-white mb-2">
-                      Direct Engineer Access
+                      Direct Access to Experts
                     </h3>
                     <p className="text-sm text-neutral-400 leading-relaxed">
-                      Dedicated Slack or Microsoft Teams channel directly with our lead architects and engineers for real-time collaboration.
+                      Collaborate directly with Godigitify’s engineers, technical leads, and solution architects for faster decisions, clear communication, and seamless project execution.
                     </p>
                   </div>
                   <div className="p-6 bg-neutral-900/60 border border-[#4b5563]/40 rounded-sm">
                     <h3 className="text-lg font-semibold text-white mb-2">
-                      99.99% Uptime SLA
+                      Reliable Performance & Proactive Monitoring
                     </h3>
                     <p className="text-sm text-neutral-400 leading-relaxed">
-                      Automated 24/7 telemetry monitoring with sub-15 minute critical incident response guarantees.
+                      Keep critical systems running smoothly with proactive monitoring, performance optimization, and responsive technical support tailored to your business needs.
                     </p>
                   </div>
                   <div className="p-6 bg-neutral-900/60 border border-[#4b5563]/40 rounded-sm">
                     <h3 className="text-lg font-semibold text-white mb-2">
-                      Global Timezone Coverage
+                      Flexible Global Collaboration
                     </h3>
                     <p className="text-sm text-neutral-400 leading-relaxed">
-                      Continuous follow-the-sun support across US, European, and Asian operating hours.
+                      Work seamlessly across time zones with flexible communication, coordinated delivery, and collaboration designed to support distributed teams and global business operations.
                     </p>
                   </div>
                 </div>

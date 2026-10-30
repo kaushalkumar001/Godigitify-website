@@ -1,10 +1,26 @@
 import React from "react";
+import type { Metadata } from "next";
 import AboutHero from "./_components/AboutHero";
 import AboutFounder from "./_components/AboutFounder";
 import AboutStats from "./_components/AboutStats";
 import AboutCards from "./_components/AboutCards";
 import ReviewSection from "../_components/ReviewSection";
 import ProductsCTA from "../products/_components/ProductsCTA";
+
+export const metadata: Metadata = {
+  title: "About Godigitify™ | Transforming Ideas Into Intelligent Growth",
+  description:
+    "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our founders and explore our philosophy of precision, craftsmanship, and AI excellence.",
+  alternates: {
+    canonical: "https://godigitify.com/about",
+  },
+  openGraph: {
+    title: "About Godigitify™ | Transforming Ideas Into Intelligent Growth",
+    description:
+      "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our founders and explore our philosophy of precision, craftsmanship, and AI excellence.",
+    url: "https://godigitify.com/about",
+  },
+};
 
 export default function AboutPage() {
   return (

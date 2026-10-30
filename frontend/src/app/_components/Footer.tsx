@@ -2,185 +2,284 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { motion } from "framer-motion";
 import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
   FaXTwitter,
-  FaWhatsapp,
+  FaFacebookF,
+  FaLinkedinIn,
+  FaYoutube,
+  FaInstagram,
+  FaTiktok,
+  FaEnvelope,
 } from "react-icons/fa6";
 
 export default function Footer() {
+  // Directly mirrored from PRODUCTS_MEGA_DATA in Navbar.tsx
+  const services = [
+    { label: "AI & Agentic Solutions", href: "/products#ai-agentic-solutions" },
+    { label: "Intelligent Process Automation", href: "/products#intelligent-process-automation" },
+    { label: "Custom Software Engineering", href: "/products#custom-software" },
+    { label: "Web & Digital Experience Engineering", href: "/products#web-digital" },
+    { label: "Mobile App Development", href: "/products#mobile-apps" },
+    { label: "SaaS & Product Engineering", href: "/products#product-saas" },
+    { label: "UI/UX & Experience Design", href: "/products#ui-ux-design" },
+    { label: "Digital Brand Engineering™", href: "/products#digital-brand-engineering" },
+    { label: "Managed Technology Services", href: "/products#managed-tech-services" },
+  ];
+
+  // Directly mirrored from SOLUTIONS_CARDS_DATA in Navbar.tsx
+  const coreSolutions = [
+    { label: "Data Engineering & Pipelines", href: "/solutions#data-engineering-pipelines" },
+    { label: "Data Warehousing & Architecture", href: "/solutions#data-warehousing-architecture" },
+    { label: "Data Integration & Connectivity", href: "/solutions#data-integration-connectivity" },
+    { label: "Business Intelligence & Reporting", href: "/solutions#business-intelligence-reporting" },
+    { label: "Real-Time Data Dashboards", href: "/solutions#real-time-data-dashboards" },
+    { label: "Executive & MIS Dashboards", href: "/solutions#executive-mis-dashboards" },
+    { label: "Predictive & Advanced Analytics", href: "/solutions#predictive-advanced-analytics" },
+    { label: "Customer Analytics", href: "/solutions#customer-analytics" },
+    { label: "Marketing & Campaign Analytics", href: "/solutions#marketing-campaign-analytics" },
+    { label: "Operational Performance Analytics", href: "/solutions#operational-performance-analytics" },
+    { label: "AI-Ready Data Architecture", href: "/solutions#ai-ready-data-architecture" },
+    { label: "Data Visualization & Insights", href: "/solutions#data-visualization-insights" },
+  ];
+
+  // Directly mirrored from Technology & Engineering in Navbar.tsx
+  const technologyEngineering = [
+    { label: "Cloud & Application Modernization", href: "/products#cloud-modernization" },
+    { label: "Cybersecurity & Digital Trust", href: "/products#cybersecurity" },
+    { label: "Data Engineering & Analytics", href: "/products#data-analytics" },
+    { label: "Enterprise Integrations", href: "/products#enterprise-integrations" },
+    { label: "Quality Engineering & Testing", href: "/products#quality-engineering" },
+  ];
+
+  // Directly mirrored from COMPANY_CARDS_DATA & Navbar items
+  const company = [
+    { label: "About Godigitify", href: "/about" },
+    { label: "Founder & Leadership", href: "/about" },
+    { label: "Careers", href: "/careers" },
+    { label: "Get in Touch", href: "/contact" },
+    { label: "Contact Us", href: "/contact" },
+  ];
+
+  // Directly mirrored from Navbar Actions & Connect
+  const quickLinks = [
+    { label: "Get Started", href: "/get-started" },
+    { label: "Schedule Consultation", href: "/contact" },
+    { label: "hello@godigitify.com", href: "mailto:hello@godigitify.com" },
+    { label: "Privacy Policy", href: "/privacy-notice" },
+    { label: "Terms & Conditions", href: "/terms-of-use" },
+  ];
+
+  const legalLinks = [
+    { label: "Terms of Use", href: "/terms-of-use" },
+    { label: "Privacy Notice", href: "/privacy-notice" },
+    { label: "Cookie Notice", href: "/cookie-notice" },
+    { label: "Cookie Settings", href: "/cookie-settings" },
+    { label: "Security & Trust Centre", href: "/security-trust-centre" },
+  ];
+
   return (
-    <footer className="w-full bg-white text-gray-700 pt-14 sm:pt-20 pb-6 sm:pb-10 px-6 sm:px-10 lg:px-14 xl:px-16 overflow-hidden select-none border-t border-gray-200">
+    <footer className="w-full bg-white text-gray-700 pt-16 sm:pt-20 lg:pt-24 pb-12 sm:pb-16 px-8 sm:px-14 md:px-20 lg:px-28 xl:px-36 2xl:px-44 font-sans select-text antialiased border-t border-gray-200">
       <div className="max-w-[1550px] mx-auto">
-        {/* Top 4-Column Grid with Vertical Dividers */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-16 sm:pb-24 items-start">
-          {/* Column 1: COMPANY */}
-          <div className="lg:col-span-3 border-l border-gray-200 pl-5 sm:pl-6">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-[#47216B] mb-6">
-              COMPANY
+        {/* 5-Column Grid directly mirroring Navbar categories */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 lg:gap-8 xl:gap-12 pb-14 sm:pb-16 items-start">
+          {/* Column 1: Services */}
+          <div>
+            <h3 className="text-[#47216B] text-[16.5px] sm:text-[17px] font-semibold tracking-tight mb-5">
+              Services
             </h3>
-            <ul className="space-y-2.5 text-base sm:text-[17px] text-gray-700 font-normal">
-              <li>
-                <Link href="/" className="hover:text-[#47216B] transition-colors block">
-                  Homepage
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-[#47216B] transition-colors block">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/careers" className="hover:text-[#47216B] transition-colors block">
-                  Careers
-                </Link>
-              </li>
-              <li>
-                <Link href="/solutions" className="hover:text-[#47216B] transition-colors block">
-                  Solutions
-                </Link>
-              </li>
-              <li>
-                <Link href="/products" className="hover:text-[#47216B] transition-colors block">
-                  Products
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-[#47216B] transition-colors block">
-                  Contact Us
-                </Link>
-              </li>
+            <ul className="space-y-3 text-[14px] text-gray-700">
+              {services.map((item, idx) => (
+                <li key={idx}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-[#47216B] transition-colors duration-150 inline-block"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Column 2: SOLUTIONS */}
-          <div className="lg:col-span-3 border-l border-gray-200 pl-5 sm:pl-6">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-[#47216B] mb-6">
-              SOLUTIONS
+          {/* Column 2: Core Solutions */}
+          <div>
+            <h3 className="text-[#47216B] text-[16.5px] sm:text-[17px] font-semibold tracking-tight mb-5">
+              Solutions
             </h3>
-            <ul className="space-y-2.5 text-base sm:text-[17px] text-gray-700 font-normal">
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">AI & Automation</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">Custom Software</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">Web & Digital Experiences</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">Mobile Apps</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">SaaS & Digital Products</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">Cloud & Modernization</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">Cybersecurity</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">Data & Analytics</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">UI/UX & Experience Design</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">Quality Engineering & Testing</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">Digital Brand Engineering™</Link></li>
-              <li><Link href="/solutions" className="hover:text-[#47216B] transition-colors block">Managed Technology Services</Link></li>
+            <ul className="space-y-3 text-[14px] text-gray-700">
+              {coreSolutions.map((item, idx) => (
+                <li key={idx}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-[#47216B] transition-colors duration-150 inline-block"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Column 3: PRODUCTS */}
-          <div className="lg:col-span-3 border-l border-gray-200 pl-5 sm:pl-6">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-[#47216B] mb-6">
-              PRODUCTS
+          {/* Column 3: Technology & Engineering */}
+          <div>
+            <h3 className="text-[#47216B] text-[16.5px] sm:text-[17px] font-semibold tracking-tight mb-5">
+              Technology & Engineering
             </h3>
-            <ul className="space-y-2.5 text-base sm:text-[17px] text-gray-700 font-normal">
-              <li><Link href="/products#ai-automation" onClick={() => { if (typeof window !== "undefined" && window.location.pathname === "/products") window.scrollTo({ top: 0, behavior: "smooth" }) }} className="hover:text-[#47216B] transition-colors block">AI & Intelligent Automation</Link></li>
-              <li><Link href="/products#custom-software" onClick={() => { if (typeof window !== "undefined" && window.location.pathname === "/products") window.scrollTo({ top: 0, behavior: "smooth" }) }} className="hover:text-[#47216B] transition-colors block">Custom Software Engineering</Link></li>
-              <li><Link href="/products#product-saas" onClick={() => { if (typeof window !== "undefined" && window.location.pathname === "/products") window.scrollTo({ top: 0, behavior: "smooth" }) }} className="hover:text-[#47216B] transition-colors block">Product & SaaS Engineering</Link></li>
-              <li><Link href="/products#web-digital" onClick={() => { if (typeof window !== "undefined" && window.location.pathname === "/products") window.scrollTo({ top: 0, behavior: "smooth" }) }} className="hover:text-[#47216B] transition-colors block">Web & Digital Experience Engineering</Link></li>
-              <li><Link href="/products#mobile-apps" onClick={() => { if (typeof window !== "undefined" && window.location.pathname === "/products") window.scrollTo({ top: 0, behavior: "smooth" }) }} className="hover:text-[#47216B] transition-colors block">Mobile App Development</Link></li>
-              <li><Link href="/products#cloud-modernization" onClick={() => { if (typeof window !== "undefined" && window.location.pathname === "/products") window.scrollTo({ top: 0, behavior: "smooth" }) }} className="hover:text-[#47216B] transition-colors block">Cloud & Application Modernization</Link></li>
-              <li><Link href="/products#data-analytics" onClick={() => { if (typeof window !== "undefined" && window.location.pathname === "/products") window.scrollTo({ top: 0, behavior: "smooth" }) }} className="hover:text-[#47216B] transition-colors block">Data Engineering & Analytics</Link></li>
-              <li><Link href="/products#cybersecurity" onClick={() => { if (typeof window !== "undefined" && window.location.pathname === "/products") window.scrollTo({ top: 0, behavior: "smooth" }) }} className="hover:text-[#47216B] transition-colors block">Cybersecurity & Digital Trust</Link></li>
+            <ul className="space-y-3 text-[14px] text-gray-700">
+              {technologyEngineering.map((item, idx) => (
+                <li key={idx}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-[#47216B] transition-colors duration-150 inline-block"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Column 4: SAY HELLO */}
-          <div className="lg:col-span-3 space-y-6">
-            <div>
-              <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-[#47216B] mb-4">
-                SAY HELLO
-              </h3>
-              <a
-                href="mailto:hello@godigitify.com"
-                className="text-2xl sm:text-3xl lg:text-[34px] font-serif font-normal text-[#47216B] underline underline-offset-8 decoration-1 hover:opacity-80 transition-opacity inline-block tracking-tight"
-              >
-                hello@godigitify.com
-              </a>
-            </div>
+          {/* Column 4: Company */}
+          <div>
+            <h3 className="text-[#47216B] text-[16.5px] sm:text-[17px] font-semibold tracking-tight mb-5">
+              Company
+            </h3>
+            <ul className="space-y-3 text-[14px] text-gray-700">
+              {company.map((item, idx) => (
+                <li key={idx}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-[#47216B] transition-colors duration-150 inline-block"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            {/* Sub-links & Copyright */}
-            <div className="flex items-center flex-wrap gap-x-4 gap-y-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-gray-700 font-semibold pt-1">
-              <Link href="/contact" className="hover:text-[#47216B] hover:underline transition-colors">
-                PRIVACY POLICY
-              </Link>
-              <Link href="/contact" className="hover:text-[#47216B] hover:underline transition-colors">
-                TERMS & CONDITIONS
-              </Link>
-              <span>COPYRIGHT 2026</span>
-            </div>
-
-            {/* Social Icons Row in Outline Style */}
-            <div className="flex items-center gap-3 pt-2 text-gray-700">
-              <a
-                href="https://www.facebook.com/godigitify/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center hover:bg-[#47216B] hover:text-white hover:border-[#47216B] transition-all"
-              >
-                <FaFacebookF className="w-3 h-3" />
-              </a>
-              <a
-                href="https://www.instagram.com/techlearnsofficial?stkn=MWJtZTFiY2RvMmp3OA=="
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center hover:bg-[#47216B] hover:text-white hover:border-[#47216B] transition-all"
-              >
-                <FaInstagram className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href="https://www.linkedin.com/company/godigitifyofficial/posts/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center hover:bg-[#47216B] hover:text-white hover:border-[#47216B] transition-all"
-              >
-                <FaLinkedinIn className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href="https://x.com/godigitify"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Twitter"
-                className="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center hover:bg-[#47216B] hover:text-white hover:border-[#47216B] transition-all"
-              >
-                <FaXTwitter className="w-3.5 h-3.5" />
-              </a>
-            </div>
+          {/* Column 5: Quick Links & Actions */}
+          <div>
+            <h3 className="text-[#47216B] text-[16.5px] sm:text-[17px] font-semibold tracking-tight mb-5">
+              Get Started
+            </h3>
+            <ul className="space-y-3 text-[14px] text-gray-700">
+              {quickLinks.map((item, idx) => (
+                <li key={idx}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-[#47216B] transition-colors duration-150 inline-block"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Logo Image with Re-triggering Ultra Slow Scroll Animation */}
-        <div className="pt-2 sm:pt-4 border-t border-gray-200 flex items-center justify-center w-full overflow-hidden">
-          <motion.div
-            initial={{ opacity: 0, y: 80, scale: 0.88 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 5.5, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-[1400px] h-20 sm:h-36 md:h-48 lg:h-60 xl:h-72 flex items-center justify-center select-none will-change-transform"
-          >
-            <Image
-              src="/logo/GodigitifyColoredLogo.png"
-              alt="Godigitify"
-              fill
-              className="object-contain object-bottom"
-              priority
-            />
-          </motion.div>
+        {/* Divider Line */}
+        <div className="w-full border-t border-gray-200 my-10 sm:my-14" />
+
+        {/* Mid-Row: "How can we help? Contact us" & Social Icons */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 sm:pb-14">
+          <div>
+            <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-medium tracking-tight text-gray-900 leading-snug">
+              How can we help?{" "}
+              <Link
+                href="/contact"
+                className="text-[#47216B] underline underline-offset-4 decoration-[#47216B] decoration-2 hover:opacity-85 transition-opacity inline-block font-medium"
+              >
+                Contact us
+              </Link>
+            </h2>
+          </div>
+
+          {/* Social Icons */}
+          <div className="flex items-center gap-5 sm:gap-6 text-gray-700">
+            <a
+              href="https://x.com/godigitify"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X (formerly Twitter)"
+              className="text-gray-700 hover:text-[#47216B] transition-colors"
+            >
+              <FaXTwitter className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
+            </a>
+            <a
+              href="https://www.facebook.com/godigitify/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="text-gray-700 hover:text-[#47216B] transition-colors"
+            >
+              <FaFacebookF className="w-5 h-5 sm:w-[20px] sm:h-[20px]" />
+            </a>
+            <a
+              href="https://www.linkedin.com/company/godigitifyofficial/posts/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="text-gray-700 hover:text-[#47216B] transition-colors"
+            >
+              <FaLinkedinIn className="w-5 h-5 sm:w-[21px] sm:h-[21px]" />
+            </a>
+            <a
+              href="https://youtube.com/@godigitify"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+              className="text-gray-700 hover:text-[#47216B] transition-colors"
+            >
+              <FaYoutube className="w-5 h-5 sm:w-[23px] sm:h-[23px]" />
+            </a>
+            <a
+              href="https://www.instagram.com/godigitify/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="text-gray-700 hover:text-[#47216B] transition-colors"
+            >
+              <FaInstagram className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
+            </a>
+            <a
+              href="https://tiktok.com/@godigitify"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok"
+              className="text-gray-700 hover:text-[#47216B] transition-colors"
+            >
+              <FaTiktok className="w-5 h-5 sm:w-[21px] sm:h-[21px]" />
+            </a>
+          </div>
+        </div>
+
+        {/* Bottom Row: Legal Links & Copyright */}
+        <div className="flex flex-wrap items-center gap-x-6 sm:gap-x-7 gap-y-2 text-xs sm:text-[13px] text-gray-700 pt-2">
+          {legalLinks.map((item, idx) => (
+            <Link
+              key={idx}
+              href={item.href}
+              className="hover:text-[#47216B] transition-colors duration-150"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <span className="text-gray-700 font-medium">
+            © 2026 Godigitify LLP. All rights reserved.
+          </span>
         </div>
       </div>
+
+      {/* Floating Contact Sales Button */}
+      <a
+        href="/contact"
+        aria-label="Contact Sales"
+        className="fixed bottom-6 right-6 z-50 bg-[#47216B] hover:bg-[#381a54] text-white font-semibold text-[14px] px-5 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+      >
+        <FaEnvelope className="w-4 h-4 text-white" />
+        <span>Contact Sales</span>
+      </a>
     </footer>
   );
 }
