@@ -1,7 +1,7 @@
 # GoDigitify deployment pipeline (Azure DevOps)
 #
 # Pick what to deploy with the three run-time parameters (all three = full release):
-#   deployFrontend   - build Next.js (client/) and deploy to the frontend Web App
+#   deployFrontend   - build Next.js (frontend/) and deploy to the frontend Web App
 #   deployBackend    - build backend container (backend/) in ACR and roll the backend Web App onto it
 #   syncEnvVariables - push environment variables to Web App settings
 #                      (.env secure files + Azure Key Vault secrets)
@@ -220,8 +220,8 @@ stages:
                 inputs:
                   secureFile: 'frontend.env'
 
-              - script: cp "$(frontendEnvBuild.secureFilePath)" client/.env.production
-                displayName: 'Place frontend.env as client/.env.production'
+              - script: cp "$(frontendEnvBuild.secureFilePath)" frontend/.env.production
+                displayName: 'Place frontend.env as frontend/.env.production'
 
               - script: |
                   set -euo pipefail
@@ -241,12 +241,12 @@ stages:
                   mkdir -p .next/standalone/.next
                   cp -r .next/static .next/standalone/.next/
                 displayName: 'Install, build, assemble standalone output'
-                workingDirectory: client
+                workingDirectory: frontend
 
               - task: ArchiveFiles@2
                 displayName: 'Archive application'
                 inputs:
-                  rootFolderOrFile: '$(Build.SourcesDirectory)/client/.next/standalone'
+                  rootFolderOrFile: '$(Build.SourcesDirectory)/frontend/.next/standalone'
                   includeRootFolder: false
                   archiveType: zip
                   archiveFile: '$(Build.ArtifactStagingDirectory)/frontend.zip'
