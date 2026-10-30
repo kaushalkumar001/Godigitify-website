@@ -4,11 +4,12 @@
 #   deployFrontend   - build Next.js (frontend/) and deploy to the frontend Web App
 #   deployBackend    - build backend container (backend/) in ACR and roll the backend Web App onto it
 #   syncEnvVariables - push environment variables to Web App settings
-#                      (.env secure files + Azure Key Vault secrets)
+#                      (docs/secure-files/ + Azure Key Vault secrets)
 #
-# One-time setup (Pipelines > Library > Secure files):
-#   backend.env   - KEY=value lines for the backend (non-secret + secret values)
-#   frontend.env  - KEY=value lines for the frontend (NEXT_PUBLIC_* inlined at build time)
+# Environment Configuration:
+#   docs/secure-files/backend.env   - KEY=value lines for backend Web App & container
+#   docs/secure-files/frontend.env  - KEY=value lines for frontend Next.js production build
+#   Azure Key Vault secrets automatically overlay into app settings with @Microsoft.KeyVault references.
 
 trigger:
   branches:
@@ -64,18 +65,6 @@ stages:
             pool:
               vmImage: ubuntu-latest
             steps:
-              - task: DownloadSecureFile@1
-                name: backendEnv
-                displayName: 'Download backend.env'
-                inputs:
-                  secureFile: 'backend.env'
-
-              - task: DownloadSecureFile@1
-                name: frontendEnv
-                displayName: 'Download frontend.env'
-                inputs:
-                  secureFile: 'frontend.env'
-
               - task: AzureCLI@2
                 displayName: 'Backend: .env + Key Vault -> app settings'
                 inputs:
@@ -84,12 +73,13 @@ stages:
                   scriptLocation: inlineScript
                   inlineScript: |
                     set -euo pipefail
+                    ENV_FILE="$(Build.SourcesDirectory)/docs/secure-files/backend.env"
                     OUT="$(Agent.TempDirectory)/backend-settings.json"
 
                     # 1) .env -> settings, 2) Key Vault secret names -> Key Vault references
                     az keyvault secret list --vault-name "$(keyVaultName)" --query "[].name" -o tsv > "$(Agent.TempDirectory)/kv-names.txt" 2>/dev/null || touch "$(Agent.TempDirectory)/kv-names.txt"
 
-                    python3 - "$(backendEnv.secureFilePath)" "$(Agent.TempDirectory)/kv-names.txt" "$(keyVaultName)" "$OUT" <<'PY'
+                    python3 - "$ENV_FILE" "$(Agent.TempDirectory)/kv-names.txt" "$(keyVaultName)" "$OUT" <<'PY'
                     import json, sys
                     env_file, names_file, vault, out = sys.argv[1:5]
                     settings = {}
@@ -133,8 +123,9 @@ stages:
                   scriptLocation: inlineScript
                   inlineScript: |
                     set -euo pipefail
+                    ENV_FILE="$(Build.SourcesDirectory)/docs/secure-files/frontend.env"
                     OUT="$(Agent.TempDirectory)/frontend-settings.json"
-                    python3 - "$(frontendEnv.secureFilePath)" "$OUT" <<'PY'
+                    python3 - "$ENV_FILE" "$OUT" <<'PY'
                     import json, sys
                     env_file, out = sys.argv[1:3]
                     settings = {}
@@ -214,13 +205,9 @@ stages:
                 inputs:
                   version: $(nodeVersion)
 
-              - task: DownloadSecureFile@1
-                name: frontendEnvBuild
-                displayName: 'Download frontend.env'
-                inputs:
-                  secureFile: 'frontend.env'
-
-              - script: cp "$(frontendEnvBuild.secureFilePath)" frontend/.env.production
+              - script: |
+                  set -euo pipefail
+                  cp docs/secure-files/frontend.env frontend/.env.production
                 displayName: 'Place frontend.env as frontend/.env.production'
 
               - script: |
