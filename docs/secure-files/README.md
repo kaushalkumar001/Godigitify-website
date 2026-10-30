@@ -42,3 +42,4 @@ CRM_WEBHOOK_URL=https://api.godigitify.com/webhooks/crm-lead
 NEXT_PUBLIC_API_URL=https://app-godigitify-prod-cin.azurewebsites.net/api/v1
 NEXT_PUBLIC_SITE_URL=https://godigitify.com
 ```
+
