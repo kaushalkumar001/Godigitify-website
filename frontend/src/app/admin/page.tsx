@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Inbox,
@@ -38,6 +39,7 @@ import {
   Globe,
   Sliders,
   Compass,
+  LogOut,
 } from "lucide-react";
 
 import {
@@ -65,6 +67,30 @@ type AdminTab =
   | "database";
 
 export default function AdminPage() {
+  const router = useRouter();
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+  const [adminUser, setAdminUser] = useState<{ email: string; name: string } | null>(null);
+
+  // Authentication Guard: Redirect to /admin/login if no valid session
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const sessionRaw = localStorage.getItem("godigitify_admin_session");
+      if (!sessionRaw) {
+        setIsAuthenticated(false);
+        router.replace("/admin/login");
+      } else {
+        try {
+          const parsed = JSON.parse(sessionRaw);
+          setAdminUser(parsed);
+          setIsAuthenticated(true);
+        } catch {
+          setIsAuthenticated(false);
+          router.replace("/admin/login");
+        }
+      }
+    }
+  }, [router]);
+
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
   const [searchQuery, setSearchQuery] = useState("");
   const [inquiryFilter, setInquiryFilter] = useState<string>("ALL");
@@ -260,6 +286,14 @@ export default function AdminPage() {
   const showNotification = (msg: string) => {
     setNotification(msg);
     setTimeout(() => setNotification(null), 3200);
+  };
+
+  const handleLogout = () => {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("godigitify_admin_session");
+    }
+    showNotification("Signed out successfully.");
+    router.replace("/admin/login");
   };
 
   // Metrics
@@ -589,6 +623,18 @@ export default function AdminPage() {
     });
   }, [bookings, bookingFilter, searchQuery]);
 
+  if (isAuthenticated === null || isAuthenticated === false) {
+    return (
+      <div className="min-h-screen bg-[#F4F6F9] flex flex-col items-center justify-center p-4">
+        <div className="w-14 h-14 rounded-2xl bg-[#47216B]/10 border border-[#47216B]/20 flex items-center justify-center text-[#47216B] mb-4">
+          <ShieldCheck className="w-7 h-7 animate-pulse" />
+        </div>
+        <p className="text-sm font-bold text-neutral-800">Verifying Admin Session...</p>
+        <p className="text-xs text-neutral-400 mt-1">Directing to Godigitify Security Portal</p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen bg-[#F4F6F9] text-neutral-900 font-sans antialiased">
       {/* Toast Alert */}
@@ -698,11 +744,19 @@ export default function AdminPage() {
           <Link
             href="/"
             target="_blank"
-            className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-neutral-700 hover:text-neutral-900 text-xs font-semibold border border-neutral-200 transition-colors"
+            className="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg bg-neutral-50 hover:bg-neutral-100 text-neutral-700 hover:text-neutral-900 text-xs font-semibold border border-neutral-200 transition-colors"
           >
             <span>Live Marketing Site</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </Link>
+
+          <button
+            onClick={handleLogout}
+            className="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 hover:text-rose-800 text-xs font-semibold border border-rose-200/70 transition-colors cursor-pointer"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Sign Out</span>
+          </button>
         </div>
       </aside>
 
@@ -742,13 +796,33 @@ export default function AdminPage() {
 
             <div className="flex items-center gap-2.5 pl-3 border-l border-neutral-200">
               <div className="w-8 h-8 rounded-full bg-[#47216B] flex items-center justify-center text-xs font-bold text-white shadow-xs">
-                GA
+                {adminUser?.name
+                  ? adminUser.name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")
+                      .slice(0, 2)
+                      .toUpperCase()
+                  : "GA"}
               </div>
               <div className="text-left hidden sm:block">
-                <div className="text-xs font-bold text-neutral-900 leading-tight">Godigitify Admin</div>
-                <div className="text-[10px] text-neutral-400 font-mono">admin@godigitify.com</div>
+                <div className="text-xs font-bold text-neutral-900 leading-tight">
+                  {adminUser?.name || "Godigitify Admin"}
+                </div>
+                <div className="text-[10px] text-neutral-400 font-mono">
+                  {adminUser?.email || "admin@godigitify.com"}
+                </div>
               </div>
             </div>
+
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 hover:border-rose-200 hover:bg-rose-50 text-neutral-600 hover:text-rose-600 text-xs font-medium transition-colors cursor-pointer"
+              title="Sign out of Admin Console"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Logout</span>
+            </button>
           </div>
         </header>
 
