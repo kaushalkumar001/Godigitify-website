@@ -63,3 +63,4 @@ export function CRMKanbanView<T extends { id: string }>({
     </div>
   );
 }
+

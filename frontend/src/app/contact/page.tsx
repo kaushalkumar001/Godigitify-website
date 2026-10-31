@@ -338,8 +338,7 @@ function ContactForm() {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-neutral-900">Phone Number</h4>
-                  <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">Austria +43 (664) 6376611</p>
-                  <p className="text-xs sm:text-sm text-neutral-600">US + 1 (669) 4993865</p>
+                  <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">India +91 9877185763</p>
                 </div>
               </div>
 
@@ -351,7 +350,7 @@ function ContactForm() {
                 <div>
                   <h4 className="text-sm font-bold text-neutral-900">Headquater</h4>
                   <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">
-                    Wallgasse 13/PF42 1060 Vienna. Austria
+                    Office 211, Second Floor, Orbit Signature Walk, VIP Road, Zirakpur, Chandigarh
                   </p>
                 </div>
               </div>

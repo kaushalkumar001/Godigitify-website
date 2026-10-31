@@ -1149,7 +1149,7 @@ export default function Navbar() {
                           </h3>
 
                           <p className="text-[15px] text-neutral-800 mt-3 mb-6 max-w-sm font-normal leading-relaxed">
-                            Book a call with our CEO Anand to kick off your project planning.
+                            Let&apos;s Build Something Great Together.
                           </p>
 
                           <div>

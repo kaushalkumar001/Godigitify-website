@@ -8,7 +8,6 @@ import {
   FaLinkedinIn,
   FaYoutube,
   FaInstagram,
-  FaTiktok,
   FaEnvelope,
 } from "react-icons/fa6";
 
@@ -241,15 +240,6 @@ export default function Footer() {
               className="text-gray-700 hover:text-[#47216B] transition-colors"
             >
               <FaInstagram className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
-            </a>
-            <a
-              href="https://tiktok.com/@godigitify"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="TikTok"
-              className="text-gray-700 hover:text-[#47216B] transition-colors"
-            >
-              <FaTiktok className="w-5 h-5 sm:w-[21px] sm:h-[21px]" />
             </a>
           </div>
         </div>
