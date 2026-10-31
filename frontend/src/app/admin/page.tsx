@@ -40,6 +40,7 @@ import {
   Sliders,
   Compass,
   LogOut,
+  Target,
 } from "lucide-react";
 
 import {
@@ -671,6 +672,22 @@ export default function AdminPage() {
 
           {/* Navigation Items */}
           <nav className="p-3.5 space-y-1">
+            {/* Direct Switch to Enterprise CRM */}
+            <div className="mb-2.5">
+              <Link
+                href="/admin/crm"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#47216B] to-purple-800 text-white shadow-md shadow-[#47216B]/25 hover:from-[#3B1A59] hover:to-purple-900 transition-all group"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Target className="w-4 h-4 text-purple-200" />
+                  <span>Enterprise CRM</span>
+                </div>
+                <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-white/20 text-white">
+                  CRM
+                </span>
+              </Link>
+            </div>
+
             {[
               { id: "overview", label: "Dashboard", icon: LayoutDashboard },
               {
