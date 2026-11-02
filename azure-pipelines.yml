@@ -33,7 +33,7 @@ parameters:
     default: true
 
 variables:
-  azureSubscription: 'azure-techlearns-sc'   # Shared ARM service connection to GoDigitify
+  azureSubscription: 'sc-godigitify-azure'   # ARM service connection to GoDigitify
   resourceGroup: 'rg-godigitify-prod-cin'
   backendAppName: 'app-godigitify-prod-cin'
   frontendAppName: 'app-godigitify-web-prod-cin'
