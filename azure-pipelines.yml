@@ -195,6 +195,24 @@ stages:
                   archiveFile: '$(Build.ArtifactStagingDirectory)/backend.zip'
                   replaceExistingArchive: true
 
+              - task: AzureCLI@2
+                displayName: 'Configure $(backendAppName) runtime to Node 20'
+                inputs:
+                  azureSubscription: $(azureSubscription)
+                  scriptType: bash
+                  scriptLocation: inlineScript
+                  inlineScript: |
+                    set -euo pipefail
+                    az webapp config set \
+                      --resource-group "$(resourceGroup)" \
+                      --name "$(backendAppName)" \
+                      --linux-fx-version "NODE|20-lts" \
+                      --startup-file "node dist/src/main.js"
+                    az webapp config appsettings set \
+                      --resource-group "$(resourceGroup)" \
+                      --name "$(backendAppName)" \
+                      --settings PORT="8080" WEBSITES_PORT="8080" -o none
+
               - task: AzureWebApp@1
                 displayName: 'Deploy to $(backendAppName)'
                 inputs:
@@ -256,6 +274,24 @@ stages:
                   archiveFile: '$(Build.ArtifactStagingDirectory)/frontend.zip'
                   replaceExistingArchive: true
 
+              - task: AzureCLI@2
+                displayName: 'Configure $(frontendAppName) runtime to Node 20'
+                inputs:
+                  azureSubscription: $(azureSubscription)
+                  scriptType: bash
+                  scriptLocation: inlineScript
+                  inlineScript: |
+                    set -euo pipefail
+                    az webapp config set \
+                      --resource-group "$(resourceGroup)" \
+                      --name "$(frontendAppName)" \
+                      --linux-fx-version "NODE|20-lts" \
+                      --startup-file "node server.js"
+                    az webapp config appsettings set \
+                      --resource-group "$(resourceGroup)" \
+                      --name "$(frontendAppName)" \
+                      --settings PORT="8080" WEBSITES_PORT="8080" -o none
+
               - task: AzureWebApp@1
                 displayName: 'Deploy to $(frontendAppName)'
                 inputs:
@@ -263,3 +299,4 @@ stages:
                   appType: webAppLinux
                   appName: $(frontendAppName)
                   package: '$(Build.ArtifactStagingDirectory)/frontend.zip'
+                  startUpCommand: 'node server.js'
