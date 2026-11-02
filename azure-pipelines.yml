@@ -172,6 +172,12 @@ stages:
                     set -euo pipefail
                     IMAGE="$(acrName).azurecr.io/$(backendImageName):$(Build.BuildId)"
 
+                    # Verify ACR exists or auto-create it
+                    if ! az acr show --name "$(acrName)" &>/dev/null; then
+                      echo "ACR '$(acrName)' not found. Creating Basic container registry in $(resourceGroup)..."
+                      az acr create --resource-group "$(resourceGroup)" --name "$(acrName)" --sku Basic --admin-enabled true
+                    fi
+
                     az acr build \
                       --registry "$(acrName)" \
                       --image "$(backendImageName):$(Build.BuildId)" \
