@@ -262,6 +262,7 @@ stages:
                   cp -r public .next/standalone/
                   mkdir -p .next/standalone/.next
                   cp -r .next/static .next/standalone/.next/
+                  cp default.conf startup.sh .next/standalone/
 
                   # Ensure package.json scripts.start uses node server.js directly
                   sed -i 's/"next start"/"node server.js"/' .next/standalone/package.json 2>/dev/null || true
@@ -289,7 +290,7 @@ stages:
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
                       --linux-fx-version "NODE|20-lts" \
-                      --startup-file "node server.js"
+                      --startup-file "/bin/sh /home/site/wwwroot/startup.sh"
                     az webapp config appsettings set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
@@ -302,4 +303,4 @@ stages:
                   appType: webAppLinux
                   appName: $(frontendAppName)
                   package: '$(Build.ArtifactStagingDirectory)/frontend.zip'
-                  startUpCommand: 'node server.js'
+                  startUpCommand: '/bin/sh /home/site/wwwroot/startup.sh'
