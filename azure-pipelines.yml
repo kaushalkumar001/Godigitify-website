@@ -207,11 +207,11 @@ stages:
                       --resource-group "$(resourceGroup)" \
                       --name "$(backendAppName)" \
                       --linux-fx-version "NODE|20-lts" \
-                      --startup-file ""
+                      --startup-file "node dist/src/main.js"
                     az webapp config appsettings set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(backendAppName)" \
-                      --settings WEBSITES_PORT="4000" PORT="4000" -o none
+                      --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" WEBSITES_PORT="4000" PORT="4000" -o none
 
               - task: AzureWebApp@1
                 displayName: 'Deploy to $(backendAppName)'
@@ -220,6 +220,7 @@ stages:
                   appType: webAppLinux
                   appName: $(backendAppName)
                   package: '$(Build.ArtifactStagingDirectory)/backend.zip'
+                  startUpCommand: 'node dist/src/main.js'
 
   # -------------------------------------------------------------- frontend
   - ${{ if eq(parameters.deployFrontend, true) }}:
@@ -288,11 +289,11 @@ stages:
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
                       --linux-fx-version "NODE|20-lts" \
-                      --startup-file ""
+                      --startup-file "node server.js"
                     az webapp config appsettings set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
-                      --settings WEBSITES_PORT="3000" PORT="3000" HOSTNAME="0.0.0.0" -o none
+                      --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" WEBSITES_PORT="3000" PORT="3000" HOSTNAME="0.0.0.0" -o none
 
               - task: AzureWebApp@1
                 displayName: 'Deploy to $(frontendAppName)'
@@ -301,3 +302,4 @@ stages:
                   appType: webAppLinux
                   appName: $(frontendAppName)
                   package: '$(Build.ArtifactStagingDirectory)/frontend.zip'
+                  startUpCommand: 'node server.js'
