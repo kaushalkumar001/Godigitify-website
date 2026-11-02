@@ -294,7 +294,11 @@ stages:
                     az webapp config appsettings set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
-                      --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" WEBSITES_PORT="3000" PORT="3000" HOSTNAME="0.0.0.0" -o none
+                      --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" PORT="3005" HOSTNAME="0.0.0.0" -o none
+                    az webapp config appsettings delete \
+                      --resource-group "$(resourceGroup)" \
+                      --name "$(frontendAppName)" \
+                      --setting-names WEBSITES_PORT -o none 2>/dev/null || true
 
               - task: AzureWebApp@1
                 displayName: 'Deploy to $(frontendAppName)'
