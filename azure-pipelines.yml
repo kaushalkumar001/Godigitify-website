@@ -196,13 +196,14 @@ stages:
                   replaceExistingArchive: true
 
               - task: AzureCLI@2
-                displayName: 'Configure $(backendAppName) runtime to Node 20'
+                displayName: 'Configure and Deploy $(backendAppName)'
                 inputs:
                   azureSubscription: $(azureSubscription)
                   scriptType: bash
                   scriptLocation: inlineScript
                   inlineScript: |
                     set -euo pipefail
+                    echo "Configuring backend runtime..."
                     az webapp config set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(backendAppName)" \
@@ -213,22 +214,16 @@ stages:
                       --name "$(backendAppName)" \
                       --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" WEBSITES_PORT="4000" PORT="4000" -o none
 
-              - task: AzureCLI@2
-                displayName: 'Deploy ZIP to $(backendAppName)'
-                inputs:
-                  azureSubscription: $(azureSubscription)
-                  scriptType: bash
-                  scriptLocation: inlineScript
-                  inlineScript: |
-                    set -euo pipefail
+                    echo "Waiting 10s for configuration sync..."
+                    sleep 10
+
                     echo "Deploying backend package to $(backendAppName)..."
                     az webapp deploy \
                       --resource-group "$(resourceGroup)" \
                       --name "$(backendAppName)" \
                       --src-path "$(Build.ArtifactStagingDirectory)/backend.zip" \
                       --type zip \
-                      --clean true \
-                      --restart true
+                      --async false
 
   # -------------------------------------------------------------- frontend
   - ${{ if eq(parameters.deployFrontend, true) }}:
@@ -287,13 +282,14 @@ stages:
                   replaceExistingArchive: true
 
               - task: AzureCLI@2
-                displayName: 'Configure $(frontendAppName) runtime to Node 20'
+                displayName: 'Configure and Deploy $(frontendAppName)'
                 inputs:
                   azureSubscription: $(azureSubscription)
                   scriptType: bash
                   scriptLocation: inlineScript
                   inlineScript: |
                     set -euo pipefail
+                    echo "Configuring frontend runtime..."
                     az webapp config set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
@@ -308,19 +304,13 @@ stages:
                       --name "$(frontendAppName)" \
                       --setting-names WEBSITES_PORT -o none 2>/dev/null || true
 
-              - task: AzureCLI@2
-                displayName: 'Deploy ZIP to $(frontendAppName)'
-                inputs:
-                  azureSubscription: $(azureSubscription)
-                  scriptType: bash
-                  scriptLocation: inlineScript
-                  inlineScript: |
-                    set -euo pipefail
+                    echo "Waiting 10s for configuration sync..."
+                    sleep 10
+
                     echo "Deploying frontend package to $(frontendAppName)..."
                     az webapp deploy \
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
                       --src-path "$(Build.ArtifactStagingDirectory)/frontend.zip" \
                       --type zip \
-                      --clean true \
-                      --restart true
+                      --async false
