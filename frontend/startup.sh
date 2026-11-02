@@ -10,6 +10,11 @@ if [ -f "/home/site/wwwroot/default.conf" ]; then
     echo "Nginx reverse proxy applied."
 fi
 
+echo "Freeing port 3005 from any lingering background processes..."
+lsof -ti:3005 2>/dev/null | xargs kill -9 2>/dev/null || true
+pkill -9 -f "server.js" 2>/dev/null || true
+sleep 1
+
 echo "Starting Next.js standalone server on port 3005..."
 export PORT=3005
 export HOSTNAME=0.0.0.0
