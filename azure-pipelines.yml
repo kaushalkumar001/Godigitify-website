@@ -266,6 +266,9 @@ stages:
                   cp -r public .next/standalone/
                   mkdir -p .next/standalone/.next
                   cp -r .next/static .next/standalone/.next/
+
+                  # Ensure package.json scripts.start uses node server.js directly
+                  sed -i 's/"next start"/"node server.js"/' .next/standalone/package.json 2>/dev/null || true
                 displayName: 'Install, build, assemble standalone output'
                 workingDirectory: frontend
 
