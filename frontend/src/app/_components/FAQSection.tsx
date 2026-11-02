@@ -393,7 +393,7 @@ export default function FAQSection() {
             type="button"
             className="px-7 py-3 bg-white text-black font-semibold text-xs tracking-wider uppercase rounded-xs hover:bg-neutral-200 transition-all duration-150 shadow-md cursor-pointer"
           >
-           Get Started Free
+           Get Started Now
           </button>
         </div>
       </motion.div>
