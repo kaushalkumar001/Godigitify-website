@@ -213,14 +213,22 @@ stages:
                       --name "$(backendAppName)" \
                       --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" WEBSITES_PORT="4000" PORT="4000" -o none
 
-              - task: AzureWebApp@1
-                displayName: 'Deploy to $(backendAppName)'
+              - task: AzureCLI@2
+                displayName: 'Deploy ZIP to $(backendAppName)'
                 inputs:
                   azureSubscription: $(azureSubscription)
-                  appType: webAppLinux
-                  appName: $(backendAppName)
-                  package: '$(Build.ArtifactStagingDirectory)/backend.zip'
-                  startUpCommand: 'node dist/src/main.js'
+                  scriptType: bash
+                  scriptLocation: inlineScript
+                  inlineScript: |
+                    set -euo pipefail
+                    echo "Deploying backend package to $(backendAppName)..."
+                    az webapp deploy \
+                      --resource-group "$(resourceGroup)" \
+                      --name "$(backendAppName)" \
+                      --src-path "$(Build.ArtifactStagingDirectory)/backend.zip" \
+                      --type zip \
+                      --clean true \
+                      --restart true
 
   # -------------------------------------------------------------- frontend
   - ${{ if eq(parameters.deployFrontend, true) }}:
@@ -300,11 +308,19 @@ stages:
                       --name "$(frontendAppName)" \
                       --setting-names WEBSITES_PORT -o none 2>/dev/null || true
 
-              - task: AzureWebApp@1
-                displayName: 'Deploy to $(frontendAppName)'
+              - task: AzureCLI@2
+                displayName: 'Deploy ZIP to $(frontendAppName)'
                 inputs:
                   azureSubscription: $(azureSubscription)
-                  appType: webAppLinux
-                  appName: $(frontendAppName)
-                  package: '$(Build.ArtifactStagingDirectory)/frontend.zip'
-                  startUpCommand: '/bin/sh /home/site/wwwroot/startup.sh'
+                  scriptType: bash
+                  scriptLocation: inlineScript
+                  inlineScript: |
+                    set -euo pipefail
+                    echo "Deploying frontend package to $(frontendAppName)..."
+                    az webapp deploy \
+                      --resource-group "$(resourceGroup)" \
+                      --name "$(frontendAppName)" \
+                      --src-path "$(Build.ArtifactStagingDirectory)/frontend.zip" \
+                      --type zip \
+                      --clean true \
+                      --restart true
