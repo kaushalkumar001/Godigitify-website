@@ -141,7 +141,8 @@ stages:
                             v = v[1:-1]
                         settings[k] = v
                         print(f"##vso[task.setsecret]{v}") if v else None
-                    settings.setdefault("PORT", "3005")
+                    settings.setdefault("PORT", "8080")
+                    settings.setdefault("WEBSITES_PORT", "8080")
                     settings.setdefault("HOSTNAME", "0.0.0.0")
                     settings.setdefault("WEBSITES_CONTAINER_START_TIME_LIMIT", "1800")
                     settings.setdefault("SCM_DO_BUILD_DURING_DEPLOYMENT", "false")
@@ -151,9 +152,6 @@ stages:
                     az webapp config appsettings set \
                       --resource-group "$(resourceGroup)" --name "$(frontendAppName)" \
                       --settings "@$OUT" -o none
-                    az webapp config appsettings delete \
-                      --resource-group "$(resourceGroup)" --name "$(frontendAppName)" \
-                      --setting-names WEBSITES_PORT -o none 2>/dev/null || true
                     echo "Frontend app settings updated."
 
   # --------------------------------------------------------------- backend
@@ -306,11 +304,7 @@ stages:
                     az webapp config appsettings set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
-                      --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" PORT="3005" HOSTNAME="0.0.0.0" WEBSITES_CONTAINER_START_TIME_LIMIT="1800" -o none
-                    az webapp config appsettings delete \
-                      --resource-group "$(resourceGroup)" \
-                      --name "$(frontendAppName)" \
-                      --setting-names WEBSITES_PORT -o none 2>/dev/null || true
+                      --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" PORT="8080" WEBSITES_PORT="8080" HOSTNAME="0.0.0.0" WEBSITES_CONTAINER_START_TIME_LIMIT="1800" -o none
 
                     echo "Waiting 10s for configuration sync..."
                     sleep 10
