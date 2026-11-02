@@ -207,11 +207,15 @@ stages:
                       --resource-group "$(resourceGroup)" \
                       --name "$(backendAppName)" \
                       --linux-fx-version "NODE|20-lts" \
-                      --startup-file "node dist/src/main.js"
+                      --startup-file "node /home/site/wwwroot/dist/src/main.js"
                     az webapp config appsettings set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(backendAppName)" \
-                      --settings PORT="8080" WEBSITES_PORT="8080" -o none
+                      --settings PORT="3000" -o none
+                    az webapp config appsettings delete \
+                      --resource-group "$(resourceGroup)" \
+                      --name "$(backendAppName)" \
+                      --setting-names WEBSITES_PORT -o none 2>/dev/null || true
 
               - task: AzureWebApp@1
                 displayName: 'Deploy to $(backendAppName)'
@@ -220,7 +224,7 @@ stages:
                   appType: webAppLinux
                   appName: $(backendAppName)
                   package: '$(Build.ArtifactStagingDirectory)/backend.zip'
-                  startUpCommand: 'node dist/src/main.js'
+                  startUpCommand: 'node /home/site/wwwroot/dist/src/main.js'
 
   # -------------------------------------------------------------- frontend
   - ${{ if eq(parameters.deployFrontend, true) }}:
@@ -286,11 +290,15 @@ stages:
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
                       --linux-fx-version "NODE|20-lts" \
-                      --startup-file "node server.js"
+                      --startup-file "node /home/site/wwwroot/server.js"
                     az webapp config appsettings set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
-                      --settings PORT="8080" WEBSITES_PORT="8080" -o none
+                      --settings PORT="3000" -o none
+                    az webapp config appsettings delete \
+                      --resource-group "$(resourceGroup)" \
+                      --name "$(frontendAppName)" \
+                      --setting-names WEBSITES_PORT -o none 2>/dev/null || true
 
               - task: AzureWebApp@1
                 displayName: 'Deploy to $(frontendAppName)'
@@ -299,4 +307,4 @@ stages:
                   appType: webAppLinux
                   appName: $(frontendAppName)
                   package: '$(Build.ArtifactStagingDirectory)/frontend.zip'
-                  startUpCommand: 'node server.js'
+                  startUpCommand: 'node /home/site/wwwroot/server.js'
