@@ -141,8 +141,8 @@ stages:
                             v = v[1:-1]
                         settings[k] = v
                         print(f"##vso[task.setsecret]{v}") if v else None
-                    settings.setdefault("PORT", "3005")
-                    settings.setdefault("WEBSITES_PORT", "3005")
+                    settings.setdefault("PORT", "8080")
+                    settings.setdefault("WEBSITES_PORT", "8080")
                     settings.setdefault("HOSTNAME", "0.0.0.0")
                     settings.setdefault("WEBSITES_CONTAINER_START_TIME_LIMIT", "1800")
                     settings.setdefault("SCM_DO_BUILD_DURING_DEPLOYMENT", "false")
@@ -228,7 +228,7 @@ stages:
                       --name "$(backendAppName)" \
                       --src-path "$(Build.ArtifactStagingDirectory)/backend.zip" \
                       --type zip \
-                      --async true
+                      --track-status false
 
   # -------------------------------------------------------------- frontend
   - ${{ if eq(parameters.deployFrontend, true) }}:
@@ -270,8 +270,6 @@ stages:
                   cp -r public .next/standalone/
                   mkdir -p .next/standalone/.next
                   cp -r .next/static .next/standalone/.next/
-                  cp default.conf startup.sh .next/standalone/
-                  chmod +x .next/standalone/startup.sh
 
                   # Ensure package.json scripts.start uses node server.js directly
                   sed -i 's/"next start"/"node server.js"/' .next/standalone/package.json 2>/dev/null || true
@@ -300,11 +298,11 @@ stages:
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
                       --linux-fx-version "NODE|20-lts" \
-                      --startup-file "/bin/sh /home/site/wwwroot/startup.sh"
+                      --startup-file "node server.js"
                     az webapp config appsettings set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
-                      --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" PORT="3005" WEBSITES_PORT="3005" HOSTNAME="0.0.0.0" WEBSITES_CONTAINER_START_TIME_LIMIT="1800" -o none
+                      --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" PORT="8080" WEBSITES_PORT="8080" HOSTNAME="0.0.0.0" WEBSITES_CONTAINER_START_TIME_LIMIT="1800" -o none
 
                     echo "Waiting 10s for configuration sync..."
                     sleep 10
@@ -315,4 +313,4 @@ stages:
                       --name "$(frontendAppName)" \
                       --src-path "$(Build.ArtifactStagingDirectory)/frontend.zip" \
                       --type zip \
-                      --async true
+                      --track-status false
