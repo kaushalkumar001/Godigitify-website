@@ -49,4 +49,4 @@ EXPOSE 4000
 # Use dumb-init for proper PID 1 signal forwarding and graceful shutdown
 ENTRYPOINT ["/usr/bin/dumb-init", "--"]
 
-CMD ["sh", "-c", "npx prisma db push --skip-generate || true && node dist/main"]
+CMD ["sh", "-c", "npx prisma db push --skip-generate || true && (node dist/src/main.js || node dist/main.js)"]

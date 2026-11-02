@@ -162,36 +162,47 @@ stages:
             pool:
               vmImage: ubuntu-latest
             steps:
-              - task: AzureCLI@2
-                displayName: 'Build image in ACR and update Web App'
+              - task: UseNode@1
+                displayName: 'Install Node.js'
+                inputs:
+                  version: $(nodeVersion)
+
+              - script: |
+                  set -euo pipefail
+                  npm ci
+                  npx prisma generate
+                  npm run build
+
+                  # Prepare standalone deployment bundle
+                  mkdir -p $(Build.ArtifactStagingDirectory)/backend-pkg
+                  cp -r dist $(Build.ArtifactStagingDirectory)/backend-pkg/
+                  cp -r prisma $(Build.ArtifactStagingDirectory)/backend-pkg/
+                  cp package.json package-lock.json $(Build.ArtifactStagingDirectory)/backend-pkg/
+
+                  # Install production dependencies and generate runtime Prisma engine
+                  cd $(Build.ArtifactStagingDirectory)/backend-pkg
+                  npm ci --omit=dev --ignore-scripts
+                  npx prisma generate
+                displayName: 'Install, build, and package NestJS backend'
+                workingDirectory: backend
+
+              - task: ArchiveFiles@2
+                displayName: 'Archive backend package'
+                inputs:
+                  rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/backend-pkg'
+                  includeRootFolder: false
+                  archiveType: zip
+                  archiveFile: '$(Build.ArtifactStagingDirectory)/backend.zip'
+                  replaceExistingArchive: true
+
+              - task: AzureWebApp@1
+                displayName: 'Deploy to $(backendAppName)'
                 inputs:
                   azureSubscription: $(azureSubscription)
-                  scriptType: bash
-                  scriptLocation: inlineScript
-                  inlineScript: |
-                    set -euo pipefail
-                    IMAGE="$(acrName).azurecr.io/$(backendImageName):$(Build.BuildId)"
-
-                    # Verify ACR exists or auto-create it
-                    if ! az acr show --name "$(acrName)" &>/dev/null; then
-                      echo "ACR '$(acrName)' not found. Creating Basic container registry in $(resourceGroup)..."
-                      az acr create --resource-group "$(resourceGroup)" --name "$(acrName)" --sku Basic --admin-enabled true
-                    fi
-
-                    az acr build \
-                      --registry "$(acrName)" \
-                      --image "$(backendImageName):$(Build.BuildId)" \
-                      --image "$(backendImageName):latest" \
-                      --file backend/Dockerfile \
-                      backend
-
-                    az webapp config container set \
-                      --resource-group "$(resourceGroup)" --name "$(backendAppName)" \
-                      --container-image-name "$IMAGE" \
-                      --container-registry-url "https://$(acrName).azurecr.io" -o none
-
-                    az webapp restart --resource-group "$(resourceGroup)" --name "$(backendAppName)"
-                    echo "Deployed $IMAGE"
+                  appType: webAppLinux
+                  appName: $(backendAppName)
+                  package: '$(Build.ArtifactStagingDirectory)/backend.zip'
+                  startUpCommand: 'node dist/src/main.js'
 
   # -------------------------------------------------------------- frontend
   - ${{ if eq(parameters.deployFrontend, true) }}:
