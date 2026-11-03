@@ -338,7 +338,7 @@ function ContactForm() {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-neutral-900">Phone Number</h4>
-                  <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">India +91 9877185763</p>
+                  <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">India +91 9341594849</p>
                 </div>
               </div>
 
