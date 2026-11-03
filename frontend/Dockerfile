@@ -16,7 +16,11 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 
-RUN npm run build
+RUN npm run build && \
+    if [ ! -f ".next/standalone/server.js" ]; then \
+      NESTED_SERVER=$(find .next/standalone -maxdepth 5 -name server.js -not -path "*/node_modules/*" | head -n 1); \
+      if [ -n "$NESTED_SERVER" ]; then cp -r "$(dirname "$NESTED_SERVER")"/. .next/standalone/; fi; \
+    fi
 
 FROM base AS runner
 WORKDIR /app
