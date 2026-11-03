@@ -273,6 +273,10 @@ stages:
                   cp default.conf startup.sh .next/standalone/
                   chmod +x .next/standalone/startup.sh
 
+                  # Add fallback landing pages to prevent Nginx 403 directory index errors during cold start
+                  echo '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="2"><title>Godigitify</title></head><body style="font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;background:#0d0d11;color:#fff;"><h3>Initializing Godigitify...</h3></body></html>' > .next/standalone/index.html
+                  cp .next/standalone/index.html .next/standalone/hostingstart.html
+
                   # Ensure package.json scripts.start uses node server.js directly
                   sed -i 's/"next start"/"node server.js"/' .next/standalone/package.json 2>/dev/null || true
                 displayName: 'Install, build, assemble standalone output'
