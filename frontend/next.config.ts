@@ -1,10 +1,14 @@
 import type { NextConfig } from "next";
+import path from "path";
 
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   compress: true,
-  turbopack: {},
+  turbopack: {
+    root: __dirname,
+  },
+  outputFileTracingRoot: path.join(__dirname),
   images: {
     remotePatterns: [
       {
@@ -61,6 +65,10 @@ const nextConfig: NextConfig = {
       {
         source: "/why-Godigitify/:path*",
         destination: "/why-godigitify/:path*",
+      },
+      {
+        source: "/api/v1/:path*",
+        destination: `${(process.env.NEXT_PUBLIC_API_URL || "https://app-godigitify-prod-cin-ehdtg8b3gfakhfbk.centralindia-01.azurewebsites.net/api/v1").replace(/\/api\/v1\/?$/, "")}/api/v1/:path*`,
       },
     ];
   },

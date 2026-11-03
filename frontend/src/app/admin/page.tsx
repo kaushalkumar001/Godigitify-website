@@ -1117,7 +1117,7 @@ export default function AdminPage() {
                     </button>
 
                     <Link
-                      href="http://localhost:4000/api/docs"
+                      href={`${(process.env.NEXT_PUBLIC_API_URL || "https://app-godigitify-prod-cin-ehdtg8b3gfakhfbk.centralindia-01.azurewebsites.net/api/v1").replace(/\/api\/v1\/?$/, "")}/api/docs`}
                       target="_blank"
                       className="w-full flex items-center justify-between p-3.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-semibold text-[#47216B] transition-all"
                     >

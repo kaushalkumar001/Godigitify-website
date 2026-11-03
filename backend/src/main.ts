@@ -107,6 +107,17 @@ async function bootstrap() {
     customCss: '.swagger-ui .topbar { display: none }',
   });
 
+  const httpAdapter = app.getHttpAdapter();
+  httpAdapter.get('/', (_req: any, res: any) => {
+    res.status(200).json({
+      status: 'ok',
+      service: 'Godigitify Platform API',
+      version: '1.0.0',
+      docs: '/api/docs',
+      health: `/${apiPrefix}/health`,
+    });
+  });
+
   await app.listen(port, '0.0.0.0');
   logger.log(`🚀 Godigitify Backend Server running at: http://0.0.0.0:${port}/${apiPrefix}`);
   logger.log(`📖 Swagger Documentation available at: http://localhost:${port}/api/docs`);

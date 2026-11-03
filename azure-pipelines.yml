@@ -40,6 +40,7 @@ variables:
   acrName: 'acrgodigitifyprodcin'
   keyVaultName: 'kv-godigitify-prod-cin'
   backendImageName: 'godigitify-backend'
+  frontendImageName: 'godigitify-frontend'
   nodeVersion: '20.x'
 
 stages:
@@ -167,68 +168,47 @@ stages:
             pool:
               vmImage: ubuntu-latest
             steps:
-              - task: UseNode@1
-                displayName: 'Install Node.js'
-                inputs:
-                  version: $(nodeVersion)
-
-              - script: |
-                  set -euo pipefail
-                  npm ci
-                  npx prisma generate
-                  npm run build
-
-                  # Prepare standalone deployment bundle
-                  mkdir -p $(Build.ArtifactStagingDirectory)/backend-pkg
-                  cp -r dist $(Build.ArtifactStagingDirectory)/backend-pkg/
-                  cp -r prisma $(Build.ArtifactStagingDirectory)/backend-pkg/
-                  cp package.json package-lock.json $(Build.ArtifactStagingDirectory)/backend-pkg/
-
-                  # Install production dependencies and generate runtime Prisma engine
-                  cd $(Build.ArtifactStagingDirectory)/backend-pkg
-                  npm ci --omit=dev --ignore-scripts
-                  npx prisma generate
-                displayName: 'Install, build, and package NestJS backend'
-                workingDirectory: backend
-
-              - task: ArchiveFiles@2
-                displayName: 'Archive backend package'
-                inputs:
-                  rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/backend-pkg'
-                  includeRootFolder: false
-                  archiveType: zip
-                  archiveFile: '$(Build.ArtifactStagingDirectory)/backend.zip'
-                  replaceExistingArchive: true
-
               - task: AzureCLI@2
-                displayName: 'Configure and Deploy $(backendAppName)'
+                displayName: 'Build backend image in ACR and update $(backendAppName)'
                 inputs:
                   azureSubscription: $(azureSubscription)
                   scriptType: bash
                   scriptLocation: inlineScript
                   inlineScript: |
                     set -euo pipefail
-                    echo "Configuring backend runtime..."
+                    IMAGE="$(acrName).azurecr.io/$(backendImageName):$(Build.BuildId)"
+
+                    az acr update --name "$(acrName)" --admin-enabled true -o none || true
+                    ACR_USER=$(az acr credential show --name "$(acrName)" --query username -o tsv)
+                    ACR_PASS=$(az acr credential show --name "$(acrName)" --query "passwords[0].value" -o tsv)
+
+                    az acr build \
+                      --registry "$(acrName)" \
+                      --image "$(backendImageName):$(Build.BuildId)" \
+                      --image "$(backendImageName):latest" \
+                      --file backend/Dockerfile \
+                      backend
+
                     az webapp config set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(backendAppName)" \
-                      --linux-fx-version "NODE|20-lts" \
-                      --startup-file "node dist/src/main.js"
-                    az webapp config appsettings set \
+                      --startup-file "" -o none
+
+                    az webapp config appsettings delete \
                       --resource-group "$(resourceGroup)" \
                       --name "$(backendAppName)" \
-                      --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" WEBSITES_PORT="4000" PORT="4000" WEBSITES_CONTAINER_START_TIME_LIMIT="1800" -o none
+                      --setting-names WEBSITE_RUN_FROM_PACKAGE -o none || true
 
-                    echo "Waiting 10s for configuration sync..."
-                    sleep 10
-
-                    echo "Deploying backend package to $(backendAppName)..."
-                    az webapp deploy \
+                    az webapp config container set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(backendAppName)" \
-                      --src-path "$(Build.ArtifactStagingDirectory)/backend.zip" \
-                      --type zip \
-                      --track-status false
+                      --container-image-name "$IMAGE" \
+                      --container-registry-url "https://$(acrName).azurecr.io" \
+                      --container-registry-user "$ACR_USER" \
+                      --container-registry-password "$ACR_PASS" -o none
+
+                    az webapp restart --resource-group "$(resourceGroup)" --name "$(backendAppName)"
+                    echo "Deployed $IMAGE to $(backendAppName)"
 
   # -------------------------------------------------------------- frontend
   - ${{ if eq(parameters.deployFrontend, true) }}:
@@ -243,80 +223,49 @@ stages:
             pool:
               vmImage: ubuntu-latest
             steps:
-              - task: UseNode@1
-                displayName: 'Install Node.js'
-                inputs:
-                  version: $(nodeVersion)
-
               - script: |
                   set -euo pipefail
                   cp docs/secure-files/frontend.env frontend/.env.production
                 displayName: 'Place frontend.env as frontend/.env.production'
 
-              - script: |
-                  set -euo pipefail
-                  npm ci
-                  npm run build
-
-                  if [ ! -f ".next/standalone/server.js" ]; then
-                    NESTED_SERVER=$(find .next/standalone -maxdepth 5 -name server.js -not -path "*/node_modules/*" | head -n 1)
-                    if [ -z "$NESTED_SERVER" ]; then
-                      echo "##vso[task.logissue type=error]server.js not found in .next/standalone"
-                      exit 1
-                    fi
-                    cp -r "$(dirname "$NESTED_SERVER")"/. .next/standalone/
-                  fi
-
-                  cp -r public .next/standalone/
-                  mkdir -p .next/standalone/.next
-                  cp -r .next/static .next/standalone/.next/
-                  cp default.conf startup.sh .next/standalone/
-                  chmod +x .next/standalone/startup.sh
-
-                  # Add fallback landing pages to prevent Nginx 403 directory index errors during cold start
-                  echo '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="2"><title>Godigitify</title></head><body style="font-family:sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;background:#0d0d11;color:#fff;"><h3>Initializing Godigitify...</h3></body></html>' > .next/standalone/index.html
-                  cp .next/standalone/index.html .next/standalone/hostingstart.html
-
-                  # Ensure package.json scripts.start uses node server.js directly
-                  sed -i 's/"next start"/"node server.js"/' .next/standalone/package.json 2>/dev/null || true
-                displayName: 'Install, build, assemble standalone output'
-                workingDirectory: frontend
-
-              - task: ArchiveFiles@2
-                displayName: 'Archive application'
-                inputs:
-                  rootFolderOrFile: '$(Build.SourcesDirectory)/frontend/.next/standalone'
-                  includeRootFolder: false
-                  archiveType: zip
-                  archiveFile: '$(Build.ArtifactStagingDirectory)/frontend.zip'
-                  replaceExistingArchive: true
-
               - task: AzureCLI@2
-                displayName: 'Configure and Deploy $(frontendAppName)'
+                displayName: 'Build frontend image in ACR and update $(frontendAppName)'
                 inputs:
                   azureSubscription: $(azureSubscription)
                   scriptType: bash
                   scriptLocation: inlineScript
                   inlineScript: |
                     set -euo pipefail
-                    echo "Configuring frontend runtime..."
+                    IMAGE="$(acrName).azurecr.io/$(frontendImageName):$(Build.BuildId)"
+
+                    az acr update --name "$(acrName)" --admin-enabled true -o none || true
+                    ACR_USER=$(az acr credential show --name "$(acrName)" --query username -o tsv)
+                    ACR_PASS=$(az acr credential show --name "$(acrName)" --query "passwords[0].value" -o tsv)
+
+                    az acr build \
+                      --registry "$(acrName)" \
+                      --image "$(frontendImageName):$(Build.BuildId)" \
+                      --image "$(frontendImageName):latest" \
+                      --file frontend/Dockerfile \
+                      frontend
+
                     az webapp config set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
-                      --linux-fx-version "NODE|20-lts" \
-                      --startup-file "/bin/sh /home/site/wwwroot/startup.sh"
-                    az webapp config appsettings set \
+                      --startup-file "" -o none
+
+                    az webapp config appsettings delete \
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
-                      --settings SCM_DO_BUILD_DURING_DEPLOYMENT="false" PORT="8080" WEBSITES_PORT="8080" HOSTNAME="0.0.0.0" WEBSITES_CONTAINER_START_TIME_LIMIT="1800" -o none
+                      --setting-names WEBSITE_RUN_FROM_PACKAGE -o none || true
 
-                    echo "Waiting 10s for configuration sync..."
-                    sleep 10
-
-                    echo "Deploying frontend package to $(frontendAppName)..."
-                    az webapp deploy \
+                    az webapp config container set \
                       --resource-group "$(resourceGroup)" \
                       --name "$(frontendAppName)" \
-                      --src-path "$(Build.ArtifactStagingDirectory)/frontend.zip" \
-                      --type zip \
-                      --track-status false
+                      --container-image-name "$IMAGE" \
+                      --container-registry-url "https://$(acrName).azurecr.io" \
+                      --container-registry-user "$ACR_USER" \
+                      --container-registry-password "$ACR_PASS" -o none
+
+                    az webapp restart --resource-group "$(resourceGroup)" --name "$(frontendAppName)"
+                    echo "Deployed $IMAGE to $(frontendAppName)"

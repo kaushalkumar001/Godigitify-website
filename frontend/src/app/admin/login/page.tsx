@@ -65,9 +65,10 @@ export default function AdminLoginPage() {
     try {
       // 1. Attempt API authentication with NestJS Backend
       const API_BASE =
-        typeof window !== "undefined" && (window as any).NEXT_PUBLIC_API_URL
+        process.env.NEXT_PUBLIC_API_URL ||
+        (typeof window !== "undefined" && (window as any).NEXT_PUBLIC_API_URL
           ? (window as any).NEXT_PUBLIC_API_URL
-          : "http://localhost:4000/api/v1";
+          : "https://app-godigitify-prod-cin-ehdtg8b3gfakhfbk.centralindia-01.azurewebsites.net/api/v1");
 
       let authenticatedUser = null;
       let accessToken = null;
