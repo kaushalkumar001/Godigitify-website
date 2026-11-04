@@ -4,6 +4,14 @@ export const metadata: Metadata = {
   title: "Privacy Notice | Godigitify™ Global Data Policy",
   description:
     "Comprehensive privacy notice detailing how Godigitify™ collects, safeguards, and processes personal and enterprise telemetry data.",
+  keywords: [
+    "privacy notice",
+    "data protection policy",
+    "GDPR compliance",
+    "Godigitify privacy",
+    "data sovereignty",
+    "enterprise confidentiality",
+  ],
   alternates: {
     canonical: "https://godigitify.com/privacy-notice",
   },
@@ -12,7 +20,38 @@ export const metadata: Metadata = {
     description:
       "Comprehensive privacy notice detailing how Godigitify™ collects, safeguards, and processes personal and enterprise telemetry data.",
     url: "https://godigitify.com/privacy-notice",
+    type: "website",
+    images: [
+      {
+        url: "/logo/GodigitifyColoredLogo.png",
+        width: 1200,
+        height: 630,
+        alt: "Privacy Notice | Godigitify™ Global Data Policy",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Notice | Godigitify™ Global Data Policy",
+    description:
+      "Comprehensive privacy notice detailing how Godigitify™ collects, safeguards, and processes personal and enterprise telemetry data.",
+    images: ["/logo/GodigitifyColoredLogo.png"],
+  },
+};
+
+const jsonLdPrivacy = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://godigitify.com/privacy-notice#webpage",
+  "url": "https://godigitify.com/privacy-notice",
+  "name": "Privacy Notice | Godigitify™ Global Data Policy",
+  "description":
+    "Comprehensive privacy notice detailing how Godigitify™ collects, safeguards, and processes personal and enterprise telemetry data.",
+  "publisher": {
+    "@type": "Corporation",
+    "name": "Godigitify™",
+    "url": "https://godigitify.com"
+  }
 };
 
 export default function PrivacyNoticeLayout({
@@ -20,6 +59,14 @@ export default function PrivacyNoticeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPrivacy) }}
+      />
+      {children}
+    </>
+  );
 }
 

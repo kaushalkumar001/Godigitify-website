@@ -41,6 +41,39 @@ const FAQ_ITEMS: InnerFAQ[] = [
   },
 ];
 
+const jsonLdFAQ = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What distinguishes Godigitify™ from legacy IT consulting firms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text":
+          "Godigitify™ combines cutting-edge AI automation, luxury design aesthetics, and production-tested software engineering to eliminate bloat and ship mission-critical digital solutions with 3x speed.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "How does Godigitify™ secure enterprise data in AI workflows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text":
+          "We enforce SOC2-aligned architectures, isolated multi-tenant vector stores, zero-trust network policies, and end-to-end data encryption across all deployments.",
+      },
+    },
+    ...FAQ_ITEMS.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer,
+      },
+    })),
+  ],
+};
+
 // Canvas Starry Complete Particle Circle / Sphere Component
 function ParticleDome() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -178,6 +211,10 @@ export default function FAQSection() {
       id="faq"
       className="w-full bg-gradient-to-b from-[#374151] via-[#111215] via-15% to-black text-white pt-16 sm:pt-24 pb-0 relative overflow-hidden will-change-transform"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFAQ) }}
+      />
       <motion.div
         style={{ y: faqParallaxY }}
         className="w-full max-w-[1480px] mx-auto px-6 sm:px-10 lg:px-14 relative z-10 will-change-transform"

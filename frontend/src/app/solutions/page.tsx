@@ -6,6 +6,16 @@ export const metadata: Metadata = {
   title: "Enterprise Solutions & AI Architecture | Godigitify™",
   description:
     "Solve your toughest business bottlenecks with Godigitify's end-to-end solutions: Real-time data pipelines, intelligent process automation, and cloud DevOps.",
+  keywords: [
+    "enterprise digital solutions and AI automation",
+    "data pipelines",
+    "cloud modernization",
+    "intelligent process automation",
+    "cyber trust architecture",
+    "autonomous workflow agents",
+    "Kubernetes DevOps architecture consulting",
+    "real time data pipeline engineering",
+  ],
   alternates: {
     canonical: "https://godigitify.com/solutions",
   },
@@ -14,22 +24,65 @@ export const metadata: Metadata = {
     description:
       "Solve your toughest business bottlenecks with Godigitify's end-to-end solutions: Real-time data pipelines, intelligent process automation, and cloud DevOps.",
     url: "https://godigitify.com/solutions",
+    type: "website",
+    images: [
+      {
+        url: "/logo/GodigitifyColoredLogo.png",
+        width: 1200,
+        height: 630,
+        alt: "Enterprise Solutions & AI Architecture | Godigitify™",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Enterprise Solutions & AI Architecture | Godigitify™",
+    description:
+      "Solve your toughest business bottlenecks with Godigitify's end-to-end solutions: Real-time data pipelines, intelligent process automation, and cloud DevOps.",
+    images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
 
 const jsonLdSolutions = {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Autonomous AI & Intelligent Process Automation Consulting",
-  "provider": {
-    "@type": "Corporation",
-    "name": "Godigitify™",
-    "url": "https://godigitify.com"
-  },
-  "serviceType": "Artificial Intelligence Consulting & Custom Software Engineering",
-  "description":
-    "Enterprise-grade autonomous LLM agent systems, data pipeline modernizations, and cloud native architectures designed for Fortune 500 and high-growth innovators.",
-  "areaServed": "Global"
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://godigitify.com/solutions#webpage",
+      "url": "https://godigitify.com/solutions",
+      "name": "Enterprise Solutions & AI Architecture | Godigitify™",
+      "description":
+        "Solve your toughest business bottlenecks with Godigitify's end-to-end solutions: Real-time data pipelines, intelligent process automation, and cloud DevOps."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://godigitify.com/solutions#service-ai-automation",
+      "name": "Autonomous AI & Intelligent Process Automation Consulting",
+      "provider": {
+        "@type": "Corporation",
+        "name": "Godigitify™",
+        "url": "https://godigitify.com"
+      },
+      "serviceType": "Artificial Intelligence Consulting & Custom Software Engineering",
+      "description":
+        "Enterprise-grade autonomous LLM agent systems, data pipeline modernizations, and cloud native architectures designed for Fortune 500 and high-growth innovators.",
+      "areaServed": "Global"
+    },
+    {
+      "@type": "TechnicalService",
+      "@id": "https://godigitify.com/solutions#technical-service-cloud-data",
+      "name": "Real-Time Data Pipelines & Cloud Infrastructure Modernization",
+      "provider": {
+        "@type": "Corporation",
+        "name": "Godigitify™",
+        "url": "https://godigitify.com"
+      },
+      "serviceType": "Cloud Native Architecture & Data Engineering",
+      "description":
+        "End-to-end real-time data streaming pipelines, zero-downtime Kubernetes deployments, and enterprise security compliance.",
+      "areaServed": "Global"
+    }
+  ]
 };
 
 export default function SolutionsPage() {

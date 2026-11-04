@@ -49,10 +49,15 @@ export const metadata: Metadata = {
     "autonomous AI workflows",
     "digital transformation",
     "intelligent process automation",
+    "autonomous agent development company",
+    "enterprise AI consulting services",
     "custom software development",
     "data engineering pipelines",
     "Next.js web applications",
+    "AI website builder studio",
+    "cloud application modernization consulting",
     "Godigitify",
+    "Godigitify Technologies",
   ],
   authors: [{ name: "Godigitify Technologies", url: "https://godigitify.com" }],
   creator: "Godigitify Technologies",
@@ -82,6 +87,8 @@ export const metadata: Metadata = {
     title: "Godigitify™ | We Digitify Possibilities. Intelligent Growth",
     description:
       "Godigitify™ combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges.",
+    site: "@godigitify",
+    creator: "@godigitify",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
   robots: {
@@ -117,6 +124,13 @@ const jsonLdCorporation = {
     "Godigitify™ is a technology services and consulting company that combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges.",
   "url": "https://godigitify.com",
   "logo": "https://godigitify.com/logo/GodigitifyColoredLogo.png",
+  "sameAs": [
+    "https://www.linkedin.com/company/godigitifyofficial/posts/",
+    "https://x.com/godigitify",
+    "https://www.facebook.com/godigitify/",
+    "https://youtube.com/@godigitify",
+    "https://www.instagram.com/godigitify/"
+  ],
   "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+1-800-GODIGIT",

@@ -4,6 +4,14 @@ export const metadata: Metadata = {
   title: "Cookie Notice & Privacy Controls | Godigitify™",
   description:
     "Details regarding our essential, functional, and performance cookie usage with granular consent management controls.",
+  keywords: [
+    "cookie notice",
+    "cookie settings",
+    "tracking preferences",
+    "privacy controls",
+    "cookie consent management",
+    "Godigitify cookies",
+  ],
   alternates: {
     canonical: "https://godigitify.com/cookie-notice",
   },
@@ -12,7 +20,38 @@ export const metadata: Metadata = {
     description:
       "Details regarding our essential, functional, and performance cookie usage with granular consent management controls.",
     url: "https://godigitify.com/cookie-notice",
+    type: "website",
+    images: [
+      {
+        url: "/logo/GodigitifyColoredLogo.png",
+        width: 1200,
+        height: 630,
+        alt: "Cookie Notice & Privacy Controls | Godigitify™",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cookie Notice & Privacy Controls | Godigitify™",
+    description:
+      "Details regarding our essential, functional, and performance cookie usage with granular consent management controls.",
+    images: ["/logo/GodigitifyColoredLogo.png"],
+  },
+};
+
+const jsonLdCookie = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://godigitify.com/cookie-notice#webpage",
+  "url": "https://godigitify.com/cookie-notice",
+  "name": "Cookie Notice & Privacy Controls | Godigitify™",
+  "description":
+    "Details regarding our essential, functional, and performance cookie usage with granular consent management controls.",
+  "publisher": {
+    "@type": "Corporation",
+    "name": "Godigitify™",
+    "url": "https://godigitify.com"
+  }
 };
 
 export default function CookieNoticeLayout({
@@ -20,6 +59,14 @@ export default function CookieNoticeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdCookie) }}
+      />
+      {children}
+    </>
+  );
 }
 

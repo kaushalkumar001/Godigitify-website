@@ -75,19 +75,19 @@ export default function AboutFounder() {
               <span className="block font-mono text-[10px] uppercase tracking-wider text-[#47216B] font-semibold mb-1">
                 Experience
               </span>
-              <span className="text-neutral-900 font-medium">10+ Years Leadership</span>
+              <span className="text-neutral-900 font-medium">3 Decades Leadership Experience</span>
             </div>
             <div>
               <span className="block font-mono text-[10px] uppercase tracking-wider text-[#47216B] font-semibold mb-1">
                 Track Record
               </span>
-              <span className="text-neutral-900 font-medium">50+ Projects Delivered</span>
+              <span className="text-neutral-900 font-medium">500+ Projects Successfully Delivered</span>
             </div>
             <div className="col-span-2 sm:col-span-1">
               <span className="block font-mono text-[10px] uppercase tracking-wider text-[#47216B] font-semibold mb-1">
                 Focus
               </span>
-              <span className="text-neutral-900 font-medium">Inclusive Innovation</span>
+              <span className="text-neutral-900 font-medium">Inclusive Innovation Driving Positive Impact</span>
             </div>
           </div>
         </div>
