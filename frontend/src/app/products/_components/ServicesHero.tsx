@@ -95,9 +95,9 @@ export default function ServicesHero({ service = SERVICES_CONTENT_MAP[DEFAULT_SE
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-medium text-neutral-950 tracking-tight leading-[1.14]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[52px] font-medium text-neutral-950 tracking-tight leading-[1.14]">
               {service.heroHeadline}
-            </h1>
+            </h2>
 
             {/* Subtext Paragraphs */}
             <div className="space-y-4 text-base sm:text-[17px] text-neutral-700 leading-relaxed max-w-xl font-normal">

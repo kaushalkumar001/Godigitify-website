@@ -127,6 +127,10 @@ export default function CareersLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdCareers) }}
       />
+      <div className="sr-only">
+        <h1>Build What&apos;s Next. Shape the Future of Digital Intelligence.</h1>
+        <h2>Join an elite team of engineers, designers, and AI architects tackling high-impact problems.</h2>
+      </div>
       {children}
     </>
   );

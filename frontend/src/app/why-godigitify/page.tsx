@@ -59,6 +59,10 @@ const jsonLdWhyGodigitify = {
 export default function WhyGodigitifyPage() {
   return (
     <main className="bg-white text-neutral-900 min-h-screen select-text">
+      <div className="sr-only">
+        <h1>The Godigitify™ Advantage: Precision, Innovation &amp; Measurable ROI.</h1>
+        <h2>Why enterprises choose our modern engineering studio over bloated legacy IT vendors.</h2>
+      </div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWhyGodigitify) }}

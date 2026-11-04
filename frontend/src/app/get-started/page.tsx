@@ -67,9 +67,9 @@ export default function GetStartedPage() {
               <Sparkles className="w-8 h-8" />
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white">
               Your Godigitify Workspace is Ready!
-            </h1>
+            </h2>
 
             <p className="text-sm text-neutral-300 max-w-md mx-auto">
               We&apos;ve scaffolded <span className="font-semibold text-white">{siteName || "My Iconic Site"}</span> using the{" "}

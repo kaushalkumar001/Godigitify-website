@@ -98,9 +98,9 @@ function ContactForm() {
             <span className="inline-block bg-white text-neutral-900 text-[11px] sm:text-xs font-bold uppercase tracking-wider px-5 py-1.5 rounded-full shadow-xs mb-3">
               WRITE TO US
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white">
               Get In Touch
-            </h1>
+            </h2>
           </div>
         </div>
 

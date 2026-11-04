@@ -27,12 +27,12 @@ export default function WhyGodigitifyHero() {
               <span>{hero.kicker}</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-bold text-neutral-950 tracking-tight leading-[1.15]">
+            <h2 className="text-4xl sm:text-5xl lg:text-[52px] font-bold text-neutral-950 tracking-tight leading-[1.15]">
               {hero.title}{" "}
               <span className="text-[#47216B] block mt-1">
                 {hero.titleHighlight}
               </span>
-            </h1>
+            </h2>
 
             <p className="text-base sm:text-[17px] text-gray-700 leading-relaxed font-normal max-w-xl">
               {hero.description}

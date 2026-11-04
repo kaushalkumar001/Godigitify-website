@@ -78,6 +78,10 @@ export default function GetStartedLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGetStarted) }}
       />
+      <div className="sr-only">
+        <h1>Scaffold Your Digital Experience in 3 Fast Steps.</h1>
+        <h2>From vision to deployed live workspace with automated booking, checkout, and AI copy generation.</h2>
+      </div>
       {children}
     </>
   );

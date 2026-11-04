@@ -18,14 +18,14 @@ export default function CareersHero() {
         {/* Left-Aligned Headline, Description & CTA */}
         <div className="max-w-10xl text-left">
 
-          <motion.h1
+          <motion.h2
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.05 }}
             className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#141416] mb-4 sm:mb-6"
           >
             Want to join the team {" "}?
-          </motion.h1>
+          </motion.h2>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}

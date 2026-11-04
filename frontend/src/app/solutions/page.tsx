@@ -88,6 +88,10 @@ const jsonLdSolutions = {
 export default function SolutionsPage() {
   return (
     <main className="bg-[#080B11] text-white min-h-screen">
+      <div className="sr-only">
+        <h1>Smart Digital Solutions for Complex Enterprise Challenges.</h1>
+        <h2>Combining AI, innovation, and high-performance engineering to accelerate operational velocity.</h2>
+      </div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSolutions) }}

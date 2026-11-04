@@ -76,6 +76,10 @@ export default function InsightsLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdInsights) }}
       />
+      <div className="sr-only">
+        <h1>Engineering Insights, Research &amp; Digital Frontier Reports.</h1>
+        <h2>Actionable architectural blueprints published by Godigitify&apos;s principal research group.</h2>
+      </div>
       {children}
     </>
   );

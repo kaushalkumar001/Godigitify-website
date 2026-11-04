@@ -65,6 +65,10 @@ export default function SecurityTrustCentreLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSecurity) }}
       />
+      <div className="sr-only">
+        <h1>Uncompromising Security &amp; Enterprise Digital Trust.</h1>
+        <h2>Security-first engineering practices protecting your mission-critical data at every layer.</h2>
+      </div>
       {children}
     </>
   );

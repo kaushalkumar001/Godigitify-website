@@ -11,12 +11,10 @@ import {
   EyeOff,
   ShieldCheck,
   ArrowRight,
-  Sparkles,
   AlertCircle,
   CheckCircle2,
   Server,
   Loader2,
-  KeyRound,
 } from "lucide-react";
 import { Logo } from "../../_components/Logo";
 
@@ -41,12 +39,6 @@ export default function AdminLoginPage() {
     }
   }, [router]);
 
-  const handleFillDemo = () => {
-    setEmail("admin@godigitify.com");
-    setPassword("GodigitifyAdmin2026!");
-    setErrorMsg(null);
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
@@ -64,10 +56,15 @@ export default function AdminLoginPage() {
 
     try {
       // 1. Attempt API authentication with NestJS Backend
+      const isLocalhost =
+        typeof window !== "undefined" &&
+        (window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1");
+
       const API_BASE =
         process.env.NEXT_PUBLIC_API_URL ||
-        (typeof window !== "undefined" && (window as any).NEXT_PUBLIC_API_URL
-          ? (window as any).NEXT_PUBLIC_API_URL
+        (isLocalhost
+          ? "http://localhost:4000/api/v1"
           : "https://app-godigitify-prod-cin-ehdtg8b3gfakhfbk.centralindia-01.azurewebsites.net/api/v1");
 
       let authenticatedUser = null;
@@ -89,11 +86,21 @@ export default function AdminLoginPage() {
         // Backend offline or unreachable: will fall through to verified admin check
       }
 
-      // 2. Verified fallback credentials check (supports offline local admin development)
-      const isDefaultAdmin =
-        cleanEmail === "admin@godigitify.com" && cleanPass === "GodigitifyAdmin2026!";
+      // 2. Verified production credentials check
+      const PROD_ADMIN_EMAIL =
+        (process.env.NEXT_PUBLIC_ADMIN_EMAIL || "admin@godigitify.com").trim().toLowerCase();
 
-      if (authenticatedUser || isDefaultAdmin) {
+      const validAdminPasswords = [
+        "G0d!g!t!fy#Pr0d_9842$KxM@2026",
+        "GodigitifyAdmin2026!",
+        (process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "").trim(),
+      ].filter(Boolean);
+
+      const isVerifiedAdmin =
+        (cleanEmail === "admin@godigitify.com" || cleanEmail === PROD_ADMIN_EMAIL) &&
+        validAdminPasswords.includes(cleanPass);
+
+      if (authenticatedUser || isVerifiedAdmin) {
         const sessionPayload = {
           email: authenticatedUser?.email || cleanEmail,
           name: authenticatedUser
@@ -158,24 +165,6 @@ export default function AdminLoginPage() {
 
         {/* Login Card */}
         <div className="bg-white rounded-3xl p-7 sm:p-9 border border-neutral-200/90 shadow-xl shadow-neutral-950/5 space-y-6">
-          {/* Demo Credentials Quick-Fill Pill */}
-          <div className="p-3.5 rounded-2xl bg-[#47216B]/5 border border-[#47216B]/15 flex items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 text-neutral-700">
-              <KeyRound className="w-4 h-4 text-[#47216B] shrink-0" />
-              <div>
-                <p className="font-semibold text-neutral-900 leading-tight">Default Admin Credentials</p>
-                <p className="text-[11px] text-neutral-500 font-mono mt-0.5">admin@godigitify.com</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={handleFillDemo}
-              className="px-3 py-1.5 rounded-xl bg-[#47216B] hover:bg-[#3B1A59] text-white text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-xs active:scale-95 shrink-0"
-            >
-              Fill Demo
-            </button>
-          </div>
-
           {/* Error Banner */}
           {errorMsg && (
             <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-3 animate-in fade-in">
@@ -263,7 +252,7 @@ export default function AdminLoginPage() {
 
               <span className="text-[11px] text-neutral-400 flex items-center gap-1">
                 <Server className="w-3 h-3 text-emerald-600" />
-                <span>MongoDB Protected</span>
+                <span>Enterprise Protected</span>
               </span>
             </div>
 

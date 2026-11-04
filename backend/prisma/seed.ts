@@ -8,14 +8,24 @@ async function main() {
 
   // 1. Seed Users
   const salt = 10;
-  const adminPassword = await bcrypt.hash('GodigitifyAdmin2026!', salt);
-  const clientPassword = await bcrypt.hash('GodigitifyClient2026!', salt);
+  const adminPassword = await bcrypt.hash(
+    process.env.ADMIN_SEED_PASSWORD || 'G0d!g!t!fy#Pr0d_9842$KxM@2026',
+    salt,
+  );
+  const clientPassword = await bcrypt.hash(
+    process.env.CLIENT_SEED_PASSWORD || 'G0d!g!t!fy#Client_5129$NxP@2026',
+    salt,
+  );
+
+  const adminEmail = process.env.ADMIN_SEED_EMAIL || 'admin@godigitify.com';
 
   const admin = await prisma.user.upsert({
-    where: { email: 'admin@godigitify.com' },
-    update: {},
+    where: { email: adminEmail },
+    update: {
+      password: adminPassword,
+    },
     create: {
-      email: 'admin@godigitify.com',
+      email: adminEmail,
       password: adminPassword,
       firstName: 'Godigitify',
       lastName: 'Admin',

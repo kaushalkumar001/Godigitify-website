@@ -66,9 +66,9 @@ export default function TermsOfUsePage() {
                 <Scale className="w-3.5 h-3.5" />
                 Enterprise Master Services Agreement
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-neutral-950 leading-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-neutral-950 leading-tight">
                 Terms of Use &amp; Service Agreement
-              </h1>
+              </h2>
               <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-3xl leading-relaxed">
                 Governing your access to Godigitify&apos;s digital engineering platform, bespoke enterprise software
                 deliverables, cloud orchestration frameworks, and autonomous AI systems.

@@ -354,15 +354,14 @@ export default function HeroSection() {
           {/* Left */}
           <div className="relative z-20 flex flex-col justify-center pt-6 lg:pt-0">
             <h1 className="max-w-[900px] text-[35px] font-bold leading-[1.06] tracking-[-1.8px] text-gray-900 sm:text-[43px] md:text-[48px] lg:text-[50px] xl:text-[52px]">
-              We Digitify Possibilities.
+              We Digitify Possibilities.{" "}
               <br className="hidden sm:block" />
               Ideas Into Intelligent Growth.
             </h1>
 
-            <p className="mt-6 max-w-[900px] text-[15px] leading-[1.45] tracking-[-0.2px] text-gray-700 sm:text-[17px] lg:mt-6 lg:text-[18px]">
-              Godigitify™ turns ideas into intelligent, secure, and scalable digital solutions that help businesses grow smarter and move faster.
-           
-            </p>
+            <h2 className="mt-6 max-w-[900px] text-[15px] font-normal leading-[1.45] tracking-[-0.2px] text-gray-700 sm:text-[17px] lg:mt-6 lg:text-[18px]">
+              Godigitify™ is a technology services and consulting company that combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges.
+            </h2>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 lg:mt-7">
               <Link

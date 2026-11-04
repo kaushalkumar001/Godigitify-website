@@ -65,6 +65,10 @@ export default function PrivacyNoticeLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPrivacy) }}
       />
+      <div className="sr-only">
+        <h1>Privacy Notice &amp; Data Protection Safeguards.</h1>
+        <h2>Our transparent commitments to data sovereignty, confidentiality, and global privacy laws.</h2>
+      </div>
       {children}
     </>
   );

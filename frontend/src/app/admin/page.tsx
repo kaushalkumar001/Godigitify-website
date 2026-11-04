@@ -745,19 +745,6 @@ export default function AdminPage() {
 
         {/* Sidebar Footer Details */}
         <div className="p-4 border-t border-neutral-100 space-y-3">
-          <div className="p-3 rounded-xl bg-[#47216B]/5 border border-[#47216B]/15 space-y-1">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="font-semibold text-neutral-600">Database Engine</span>
-              <span className="inline-flex items-center gap-1.5 font-bold text-[#47216B]">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                MongoDB
-              </span>
-            </div>
-            <p className="text-[10px] text-neutral-500 font-mono truncate">
-              localhost:27017/godigitify
-            </p>
-          </div>
-
           <Link
             href="/"
             target="_blank"

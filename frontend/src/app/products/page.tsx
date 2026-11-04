@@ -88,6 +88,10 @@ const jsonLdProducts = {
 export default function ServicesPage() {
   return (
     <main className="bg-black text-white min-h-screen">
+      <div className="sr-only">
+        <h1>Engineered Products Built for Unstoppable Enterprise Scale.</h1>
+        <h2>Godigitify™ delivers intelligent products and digital infrastructure that simplify complex workflows.</h2>
+      </div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdProducts) }}

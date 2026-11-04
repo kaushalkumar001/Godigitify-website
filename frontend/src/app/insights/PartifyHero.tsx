@@ -13,7 +13,7 @@ export default function PartifyHero() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-center px-0 pt-6 sm:pt-10 lg:pt-12 pb-10 sm:pb-14 lg:pb-16">
         {/* Left Column: Typography & Pill Badges with expanded width */}
         <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[40px] xl:text-[45px] 2xl:text-[48px] font-normal tracking-tight text-neutral-900 leading-[1.3] sm:leading-[1.24] lg:leading-[1.2]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[40px] xl:text-[45px] 2xl:text-[48px] font-normal tracking-tight text-neutral-900 leading-[1.3] sm:leading-[1.24] lg:leading-[1.2]">
             {/* Line 1: Discover the joy of + 3D icon */}
             <span className="inline-block whitespace-nowrap">
               <span>Discover the joy of </span>
@@ -61,7 +61,7 @@ export default function PartifyHero() {
                 with Godigitify.
               </span>
             </span>
-          </h1>
+          </h2>
 
           {/* Subtext Paragraph */}
           <p className="text-sm sm:text-base lg:text-lg text-neutral-500 font-normal leading-relaxed max-w-xl xl:max-w-2xl mt-6 sm:mt-8">

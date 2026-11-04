@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://godigitify.com"),
   title: {
     default: "Godigitify™ | We Digitify Possibilities. Intelligent Growth",
-    template: "%s | Godigitify™",
+    template: "%s",
   },
   description:
     "Godigitify™ combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges. Digitify your enterprise possibilities.",

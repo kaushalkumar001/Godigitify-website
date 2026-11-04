@@ -76,6 +76,10 @@ export default function ContactLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdContact) }}
       />
+      <div className="sr-only">
+        <h1>Let&apos;s Build What&apos;s Next. Get In Touch With Our Engineering Team.</h1>
+        <h2>Request technical consultation, whitepapers, or enterprise advisory tailored to your roadmap.</h2>
+      </div>
       {children}
     </>
   );

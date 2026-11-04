@@ -99,8 +99,8 @@ When you run `npm run prisma:seed`, the following accounts are provisioned:
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| **Admin** | `admin@godigitify.com` | `GodigitifyAdmin2026!` |
-| **Client** | `client@godigitify.com` | `GodigitifyClient2026!` |
+| **Admin** | `admin@godigitify.com` | `G0d!g!t!fy#Pr0d_9842$KxM@2026` |
+| **Client** | `client@godigitify.com` | `G0d!g!t!fy#Client_5129$NxP@2026` |
 
 ---
 

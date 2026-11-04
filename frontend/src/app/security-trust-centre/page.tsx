@@ -90,9 +90,9 @@ export default function SecurityTrustCentrePage() {
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Enterprise Security Architecture &amp; Compliance Portal
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-neutral-950 leading-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-neutral-950 leading-tight">
                 Security &amp; Trust Centre
-              </h1>
+              </h2>
               <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-3xl leading-relaxed">
                 Explore Godigitify&apos;s institutional-grade security posture, independent compliance certifications,
                 zero-trust cloud topologies, and AI governance frameworks built for mission-critical enterprise workloads.

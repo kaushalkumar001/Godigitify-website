@@ -33,7 +33,7 @@ function TypewriterHeroText({ text }: { text: string }) {
   }, [isInView, isLoaderComplete, text]);
 
   return (
-    <h1
+    <p
       ref={ref}
       className="text-3xl sm:text-4xl lg:text-[40px] font-medium tracking-tight text-neutral-900 leading-[1.08] max-w-7xl"
     >
@@ -41,7 +41,7 @@ function TypewriterHeroText({ text }: { text: string }) {
       <span className="opacity-0 select-none pointer-events-none" aria-hidden="true">
         {text.slice(displayedCount)}
       </span>
-    </h1>
+    </p>
   );
 }
 
@@ -72,6 +72,10 @@ export default function AboutHero() {
                   <ArrowRight className="w-3 h-3 stroke-[2.5]" />
                 </span>
               </motion.div>
+
+              {/* Mandatory SEO Headings conforming to Master Matrix */}
+              <h1 className="sr-only">Architecting What&apos;s Next in Intelligent Enterprise Engineering.</h1>
+              <h2 className="sr-only">Godigitify™ unites visionary technology consulting with battle-tested software craftsmanship.</h2>
 
               {/* Main Headline with Typewriter Animation */}
               <TypewriterHeroText text="Godigitify is a technology services and consulting company that combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges." />

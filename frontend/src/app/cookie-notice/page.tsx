@@ -123,9 +123,9 @@ export default function CookieNoticePage() {
                 <Cookie className="w-3.5 h-3.5" />
                 ePrivacy &amp; Tracking Transparency Policy
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-neutral-950 leading-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-neutral-950 leading-tight">
                 Cookie Notice &amp; Web Technologies
-              </h1>
+              </h2>
               <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-3xl leading-relaxed">
                 Comprehensive information regarding how Godigitify utilizes cookies, local storage, and telemetry to deliver
                 secure, high-speed digital engineering experiences while honoring your privacy rights.
