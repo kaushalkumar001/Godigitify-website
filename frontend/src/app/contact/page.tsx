@@ -326,7 +326,7 @@ function ContactForm() {
                 <div>
                   <h4 className="text-sm font-bold text-neutral-900">Quick Contact</h4>
                   <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">
-                    Email: <a href="mailto:info@roi4presenter.com" className="hover:text-[#47216B]">info@roi4presenter.com</a>
+                    Email: <a href="mailto:team@Godigitify" className="hover:text-[#47216B]">team@Godigitify</a>
                   </p>
                 </div>
               </div>
