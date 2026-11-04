@@ -238,6 +238,18 @@ export default function AdminPage() {
   const [showAddSubscriberModal, setShowAddSubscriberModal] = useState(false);
   const [showAddJobModal, setShowAddJobModal] = useState(false);
 
+  // Premium Confirmation Dialog Modal
+  const [confirmModal, setConfirmModal] = useState<{
+    isOpen: boolean;
+    title: string;
+    description: string;
+    itemName?: string;
+    itemDetails?: string;
+    badge?: string;
+    confirmButtonText?: string;
+    onConfirm: () => void;
+  } | null>(null);
+
   // Form Drafts
   const [newInquiry, setNewInquiry] = useState({
     firstName: "",
@@ -317,16 +329,26 @@ export default function AdminPage() {
 
   // Reset Data to Factory Defaults
   const handleResetToDefaults = () => {
-    if (confirm("Reset admin panel data to default state?")) {
-      setInquiries(INITIAL_INQUIRIES);
-      setBookings(INITIAL_BOOKINGS);
-      setProjects(INITIAL_PROJECTS);
-      setSubscribers(INITIAL_SUBSCRIBERS);
-      setJobs(INITIAL_JOBS);
-      setApplications(INITIAL_APPLICATIONS);
-      localStorage.clear();
-      showNotification("Reset all collections to initial defaults.");
-    }
+    setConfirmModal({
+      isOpen: true,
+      title: "Reset Admin Console State",
+      description: "Are you sure you want to restore all inquiries, bookings, and projects to initial defaults? All session changes will be cleared.",
+      itemName: "Factory Reset All Records",
+      itemDetails: "Inquiries, Bookings, Projects, Subscribers & Applications",
+      badge: "Maintenance",
+      confirmButtonText: "Reset All Data",
+      onConfirm: () => {
+        setInquiries(INITIAL_INQUIRIES);
+        setBookings(INITIAL_BOOKINGS);
+        setProjects(INITIAL_PROJECTS);
+        setSubscribers(INITIAL_SUBSCRIBERS);
+        setJobs(INITIAL_JOBS);
+        setApplications(INITIAL_APPLICATIONS);
+        localStorage.clear();
+        setConfirmModal(null);
+        showNotification("Reset all collections to initial defaults.");
+      },
+    });
   };
 
   // Actions
@@ -349,11 +371,24 @@ export default function AdminPage() {
   };
 
   const handleDeleteInquiry = (id: string) => {
-    if (confirm("Delete this inquiry record from MongoDB?")) {
-      setInquiries((prev) => prev.filter((i) => i.id !== id));
-      setSelectedInquiry(null);
-      showNotification("Inquiry deleted successfully.");
-    }
+    const target = inquiries.find((i) => i.id === id);
+    setConfirmModal({
+      isOpen: true,
+      title: "Delete Commercial Inquiry",
+      description: "Are you sure you want to permanently delete this commercial inquiry record? This action cannot be undone.",
+      itemName: target ? `${target.firstName} ${target.lastName || ""}`.trim() || target.email : "Inquiry Record",
+      itemDetails: target ? `${target.company ? target.company + " • " : ""}${target.email}` : undefined,
+      badge: target?.inquiryType || "Inquiry",
+      confirmButtonText: "Delete Record",
+      onConfirm: () => {
+        setInquiries((prev) => prev.filter((i) => i.id !== id));
+        if (selectedInquiry?.id === id) {
+          setSelectedInquiry(null);
+        }
+        setConfirmModal(null);
+        showNotification("Inquiry deleted successfully.");
+      },
+    });
   };
 
   const handleCreateInquiry = (e: React.FormEvent) => {
@@ -400,10 +435,21 @@ export default function AdminPage() {
   };
 
   const handleDeleteBooking = (id: string) => {
-    if (confirm("Delete this booking reservation?")) {
-      setBookings((prev) => prev.filter((b) => b.id !== id));
-      showNotification("Booking removed.");
-    }
+    const target = bookings.find((b) => b.id === id);
+    setConfirmModal({
+      isOpen: true,
+      title: "Delete Booking Reservation",
+      description: "Are you sure you want to cancel and remove this advisory booking reservation?",
+      itemName: target?.fullName || "Advisory Booking",
+      itemDetails: target ? `${target.email} • ${target.serviceType}` : undefined,
+      badge: target ? `${target.timeSlot}` : "Booking",
+      confirmButtonText: "Delete Booking",
+      onConfirm: () => {
+        setBookings((prev) => prev.filter((b) => b.id !== id));
+        setConfirmModal(null);
+        showNotification("Booking reservation deleted successfully.");
+      },
+    });
   };
 
   const handleCreateBooking = (e: React.FormEvent) => {
@@ -481,10 +527,21 @@ export default function AdminPage() {
   };
 
   const handleDeleteProject = (id: string) => {
-    if (confirm("Delete this workspace record?")) {
-      setProjects((prev) => prev.filter((p) => p.id !== id));
-      showNotification("Workspace removed.");
-    }
+    const target = projects.find((p) => p.id === id);
+    setConfirmModal({
+      isOpen: true,
+      title: "Delete Workspace Allocation",
+      description: "Are you sure you want to remove this client project workspace allocation?",
+      itemName: target?.name || "Workspace",
+      itemDetails: target ? `${target.subdomain}.godigitify.app` : undefined,
+      badge: target?.template || "Project",
+      confirmButtonText: "Delete Workspace",
+      onConfirm: () => {
+        setProjects((prev) => prev.filter((p) => p.id !== id));
+        setConfirmModal(null);
+        showNotification("Workspace removed.");
+      },
+    });
   };
 
   const handleCreateSubscriber = (e: React.FormEvent) => {
@@ -2503,6 +2560,74 @@ export default function AdminPage() {
               </button>
             </div>
           </form>
+        </div>
+      )}
+
+      {/* PREMIUM CONFIRMATION DIALOG MODAL */}
+      {confirmModal && confirmModal.isOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
+          onClick={() => setConfirmModal(null)}
+        >
+          <div
+            className="bg-white border border-neutral-200 rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header Icon & Title */}
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 shrink-0 shadow-xs">
+                <Trash2 className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base font-bold text-neutral-900 leading-snug">
+                  {confirmModal.title}
+                </h3>
+                <p className="text-xs text-neutral-500 leading-relaxed">
+                  {confirmModal.description}
+                </p>
+              </div>
+            </div>
+
+            {/* Item Preview Card */}
+            {(confirmModal.itemName || confirmModal.itemDetails) && (
+              <div className="rounded-2xl bg-neutral-50/90 border border-neutral-100 p-3.5 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-neutral-800 truncate">
+                    {confirmModal.itemName}
+                  </span>
+                  {confirmModal.badge && (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EDE9FE] text-[#5B2D90] uppercase tracking-wider shrink-0">
+                      {confirmModal.badge}
+                    </span>
+                  )}
+                </div>
+                {confirmModal.itemDetails && (
+                  <p className="text-[11px] text-neutral-500 truncate">
+                    {confirmModal.itemDetails}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Actions */}
+            <div className="flex items-center justify-end gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => setConfirmModal(null)}
+                className="px-4 py-2.5 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-neutral-700 text-xs font-bold transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmModal.onConfirm}
+                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer flex items-center gap-2"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>{confirmModal.confirmButtonText || "Delete Record"}</span>
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
