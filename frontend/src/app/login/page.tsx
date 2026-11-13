@@ -138,8 +138,8 @@ export default function LoginPage() {
 
           <div className="text-center mt-6 pt-6 border-t border-white/10 text-xs text-neutral-400">
             Don&apos;t have an account yet?{" "}
-            <Link href="/get-started" className="text-white hover:underline font-semibold">
-              Create one free
+            <Link href="/contact" className="text-white hover:underline font-semibold">
+              Get in touch
             </Link>
           </div>
         </div>

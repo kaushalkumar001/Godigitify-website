@@ -7,9 +7,12 @@ export const metadata: Metadata = {
   description:
     "Discover why leading brands trust Godigitify™: Zero legacy bloat, autonomous agentic speed, obsessive design fidelity, and enterprise reliability.",
   keywords: [
+    "why choose Godigitify technology consulting",
+    "consulting advantages",
+    "AI agency vs traditional IT",
+    "enterprise engineering benefits",
     "Why Godigitify",
     "engineering advantage",
-    "AI agency benefits",
     "digital transformation partner",
     "technology consulting company",
     "zero legacy bloat",

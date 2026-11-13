@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   keywords: [
     "enterprise security and compliance Godigitify",
     "SOC2 compliance",
+    "zero trust cloud architecture",
+    "data encryption standards",
+    "GDPR trust",
     "data privacy",
     "zero trust cloud",
     "enterprise digital trust",

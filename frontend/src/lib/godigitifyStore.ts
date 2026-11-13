@@ -1,6 +1,6 @@
 /**
  * Godigitify Unified Data Client & Storage Engine
- * Bridges website forms (/contact, /get-started, /careers) directly to MongoDB and the Admin Panel.
+ * Bridges website forms (/contact, /careers) directly to MongoDB and the Admin Panel.
  */
 
 export interface InquiryRecord {

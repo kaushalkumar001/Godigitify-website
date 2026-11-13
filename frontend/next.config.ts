@@ -56,6 +56,20 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/get-started",
+        destination: "/contact",
+        permanent: true,
+      },
+      {
+        source: "/get-started/:path*",
+        destination: "/contact",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

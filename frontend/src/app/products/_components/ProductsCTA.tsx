@@ -24,7 +24,7 @@ export default function ProductsCTA({ product }: ProductsCTAProps) {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Link
-            href="/get-started"
+            href={product ? `/contact?product=${product.id}` : "/contact"}
             className="bg-white hover:bg-neutral-100 text-black font-semibold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-sm transition-all shadow-xl hover:scale-[1.02]"
           >
             Get Started Free

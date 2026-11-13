@@ -342,17 +342,17 @@ export default function HeroSection() {
   const activeSlide = slides[currentSlide] || slides[0];
 
   return (
-    <main className="relative min-h-[720px] w-full overflow-hidden bg-[#fbfaf8] text-gray-900 pt-24">
+    <main className="relative min-h-[680px] w-full overflow-hidden bg-[#fbfaf8] text-gray-900 pt-16 sm:pt-20">
       {/* Bottom perspective grid */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[55%] overflow-hidden">
         <div className="hero-grid absolute left-1/2 h-[180%] w-[150%] -translate-x-1/2" />
       </div>
 
       {/* Main content */}
-      <div className="relative z-10 mx-auto flex min-h-[720px] w-full max-w-[1778px] items-center px-6 pb-12 pt-10 sm:px-10 lg:px-[4%] lg:pb-14 lg:pt-12">
+      <div className="relative z-10 mx-auto flex min-h-[660px] lg:min-h-[680px] w-full max-w-[1778px] items-center px-6 pb-12 pt-4 sm:px-10 lg:px-[4%] lg:pb-14 lg:pt-6">
         <div className="grid w-full grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_345px] lg:gap-10 xl:gap-12">
           {/* Left */}
-          <div className="relative z-20 flex flex-col justify-center pt-6 lg:pt-0">
+          <div className="relative z-20 flex flex-col justify-center pt-2 lg:pt-0">
             <h1 className="max-w-[900px] text-[35px] font-bold leading-[1.06] tracking-[-1.8px] text-gray-900 sm:text-[43px] md:text-[48px] lg:text-[50px] xl:text-[52px]">
               We Digitify Possibilities.{" "}
               <br className="hidden sm:block" />

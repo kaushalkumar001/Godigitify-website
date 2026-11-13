@@ -5,7 +5,10 @@ export const metadata: Metadata = {
   description:
     "Official terms of use governing access to Godigitify™ digital products, consulting engagements, and website software services.",
   keywords: [
+    "Godigitify terms of service",
     "terms of use",
+    "client service agreements",
+    "platform licensing terms",
     "terms and conditions",
     "legal service framework",
     "Godigitify terms",

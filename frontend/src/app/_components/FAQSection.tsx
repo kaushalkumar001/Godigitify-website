@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import {
   motion,
   AnimatePresence,
@@ -426,12 +427,12 @@ export default function FAQSection() {
             No credit card required. Cancel anytime.
           </p>
 
-          <button
-            type="button"
-            className="px-7 py-3 bg-white text-black font-semibold text-xs tracking-wider uppercase rounded-xs hover:bg-neutral-200 transition-all duration-150 shadow-md cursor-pointer"
+          <Link
+            href="/contact"
+            className="inline-block px-7 py-3 bg-white text-black font-semibold text-xs tracking-wider uppercase rounded-xs hover:bg-neutral-200 transition-all duration-150 shadow-md cursor-pointer text-center"
           >
-           Get Started Now
-          </button>
+            Get Started Now
+          </Link>
         </div>
       </motion.div>
     </section>

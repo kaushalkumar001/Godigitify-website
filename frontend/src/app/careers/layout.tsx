@@ -10,6 +10,9 @@ export const metadata: Metadata = {
     "senior AI engineer jobs",
     "cloud devops openings",
     "UI UX designer jobs",
+    "senior AI engineer jobs remote",
+    "cloud devops architect careers",
+    "principal UI UX designer job openings",
     "engineering vanguard Godigitify",
   ],
   alternates: {

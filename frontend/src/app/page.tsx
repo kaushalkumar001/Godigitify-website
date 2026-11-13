@@ -12,7 +12,9 @@ export const metadata: Metadata = {
     "enterprise software development",
     "autonomous AI workflows",
     "digital transformation",
+    "godigitify",
     "we digitify possibilities",
+    "digital solutions for complex business challenges",
   ],
   alternates: {
     canonical: "https://godigitify.com",

@@ -5,10 +5,13 @@ export const metadata: Metadata = {
   description:
     "Comprehensive privacy notice detailing how Godigitify™ collects, safeguards, and processes personal and enterprise telemetry data.",
   keywords: [
+    "Godigitify privacy policy",
+    "data privacy notice",
+    "GDPR compliance statement",
+    "user data rights",
     "privacy notice",
     "data protection policy",
     "GDPR compliance",
-    "Godigitify privacy",
     "data sovereignty",
     "enterprise confidentiality",
   ],

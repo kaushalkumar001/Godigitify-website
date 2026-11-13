@@ -168,7 +168,7 @@ export default function EnvironmentSection() {
 
             <div className="pt-4 border-t border-white/10">
               <Link
-                href="/get-started"
+                href="/contact"
                 className="w-full flex items-center justify-center gap-2 bg-white text-black font-bold text-xs uppercase tracking-wider py-3 rounded-lg hover:bg-neutral-200 transition-all shadow-lg"
               >
                 <span>Export to Godigitify Studio</span>

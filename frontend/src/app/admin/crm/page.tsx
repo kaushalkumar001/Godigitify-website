@@ -678,7 +678,7 @@ export default function CRMEnterprisePage() {
                         <Users className="w-8 h-8 mx-auto text-neutral-300 mb-2" />
                         <p className="text-sm font-semibold text-neutral-700">No CRM leads recorded yet</p>
                         <p className="text-xs text-neutral-400 mt-1">
-                          Inquiries from /contact and /get-started appear here automatically.
+                          Inquiries from /contact appear here automatically.
                         </p>
                       </div>
                     ) : (

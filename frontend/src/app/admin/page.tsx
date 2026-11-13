@@ -197,7 +197,7 @@ export default function AdminPage() {
     }
   }, [inquiries, bookings, projects, subscribers, jobs, applications]);
 
-  // Real-time listener for submissions from /contact, /get-started, /careers across tabs
+  // Real-time listener for submissions from /contact, /careers across tabs
   useEffect(() => {
     const handleDataUpdate = () => {
       try {
@@ -1472,7 +1472,7 @@ export default function AdminPage() {
                 <div>
                   <h2 className="text-lg font-bold text-neutral-900">Workspaces & Client Sites</h2>
                   <p className="text-xs text-neutral-500">
-                    Multi-tenant digital studios provisioned via /get-started builder
+                    Multi-tenant digital studios provisioned via admin console
                   </p>
                 </div>
                 <button
@@ -1490,7 +1490,7 @@ export default function AdminPage() {
                     <FolderKanban className="w-10 h-10 mx-auto text-neutral-300 mb-2" />
                     <p className="font-semibold text-neutral-700">No project workspaces created yet</p>
                     <p className="text-xs text-neutral-400 mt-1">
-                      Projects launched from the /get-started onboarding flow will show up here.
+                      Projects created in the admin console will show up here.
                     </p>
                   </div>
                 ) : (

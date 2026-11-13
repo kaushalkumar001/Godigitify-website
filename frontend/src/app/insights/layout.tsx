@@ -5,12 +5,17 @@ export const metadata: Metadata = {
   description:
     "Deep dives, research whitepapers, and engineering tear-downs on autonomous multi-agent systems, data pipelines, and scalable enterprise architecture.",
   keywords: [
+    "AI and technology insights",
+    "autonomous multi-agent frameworks",
+    "enterprise LLM research",
+    "cloud modern trends",
+    "data architecture whitepaper",
+    "multi agent AI frameworks for enterprise",
+    "replace legacy RPA with AI automation",
     "engineering insights research",
     "AI whitepapers",
     "enterprise architecture blueprints",
     "tech publications",
-    "multi agent AI frameworks for enterprise",
-    "replace legacy RPA with AI automation",
   ],
   alternates: {
     canonical: "https://godigitify.com/insights",

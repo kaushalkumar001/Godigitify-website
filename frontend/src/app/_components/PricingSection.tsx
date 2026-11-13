@@ -102,7 +102,7 @@ export default function PricingSection() {
                 </div>
 
                 <Link
-                  href={plan.id === "enterprise" ? "/contact" : "/get-started"}
+                  href="/contact"
                   className={`w-full py-3 rounded-sm font-bold text-xs uppercase tracking-wider text-center transition-all ${
                     plan.popular
                       ? "bg-white text-black hover:bg-neutral-200 shadow-xl"

@@ -5,8 +5,11 @@ export const metadata: Metadata = {
   description:
     "Details regarding our essential, functional, and performance cookie usage with granular consent management controls.",
   keywords: [
+    "Godigitify cookie settings",
+    "cookie policy",
+    "cookie preferences",
+    "analytics consent",
     "cookie notice",
-    "cookie settings",
     "tracking preferences",
     "privacy controls",
     "cookie consent management",

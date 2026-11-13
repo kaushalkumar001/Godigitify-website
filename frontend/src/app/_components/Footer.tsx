@@ -61,7 +61,7 @@ export default function Footer() {
 
   // Directly mirrored from Navbar Actions & Connect
   const quickLinks = [
-    { label: "Get Started", href: "/get-started" },
+    { label: "Get Started", href: "/contact" },
     { label: "Schedule Consultation", href: "/contact" },
     { label: "hello@godigitify.com", href: "mailto:hello@godigitify.com" },
     { label: "Privacy Policy", href: "/privacy-notice" },
