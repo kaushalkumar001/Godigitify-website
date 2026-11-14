@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Insights & Technical Publications | Godigitify™ Intelligence",
+  title: "AI and Technology Insights & Whitepapers | Godigitify™",
   description:
-    "Deep dives, research whitepapers, and engineering tear-downs on autonomous multi-agent systems, data pipelines, and scalable enterprise architecture.",
+    "Access AI and technology insights, research whitepapers, and engineering teardowns published by Godigitify's principal research and digital architecture group.",
   keywords: [
     "AI and technology insights",
     "autonomous multi-agent frameworks",
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/insights",
   },
   openGraph: {
-    title: "Insights & Technical Publications | Godigitify™ Intelligence",
+    title: "AI and Technology Insights & Whitepapers | Godigitify™",
     description:
-      "Deep dives, research whitepapers, and engineering tear-downs on autonomous multi-agent systems, data pipelines, and scalable enterprise architecture.",
+      "Access AI and technology insights, research whitepapers, and engineering teardowns published by Godigitify's principal research and digital architecture group.",
     url: "https://godigitify.com/insights",
     type: "website",
     images: [
@@ -31,15 +31,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Insights & Technical Publications | Godigitify™ Intelligence",
+        alt: "Godigitify™ — AI and Technology Insights & Whitepapers.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Insights & Technical Publications | Godigitify™ Intelligence",
+    title: "AI and Technology Insights & Whitepapers | Godigitify™",
     description:
-      "Deep dives, research whitepapers, and engineering tear-downs on autonomous multi-agent systems, data pipelines, and scalable enterprise architecture.",
+      "Access AI and technology insights, research whitepapers, and engineering teardowns published by Godigitify's principal research and digital architecture group.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -51,9 +51,9 @@ const jsonLdInsights = {
       "@type": "CollectionPage",
       "@id": "https://godigitify.com/insights#collectionpage",
       "url": "https://godigitify.com/insights",
-      "name": "Insights & Technical Publications | Godigitify™ Intelligence",
+      "name": "AI and Technology Insights & Whitepapers | Godigitify™",
       "description":
-        "Deep dives, research whitepapers, and engineering tear-downs on autonomous multi-agent systems, data pipelines, and scalable enterprise architecture."
+        "Access AI and technology insights, research whitepapers, and engineering teardowns published by Godigitify's principal research and digital architecture group."
     },
     {
       "@type": "Blog",

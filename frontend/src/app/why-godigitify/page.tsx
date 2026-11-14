@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import { WhyGodigitifyClientContainer } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Why Godigitify™ | The Engineering & Innovation Advantage",
+  title: "Why Choose Godigitify™ | Technology Consulting Advantage",
   description:
-    "Discover why leading brands trust Godigitify™: Zero legacy bloat, autonomous agentic speed, obsessive design fidelity, and enterprise reliability.",
+    "Why choose Godigitify for technology consulting: Zero legacy bloat, autonomous agentic speed, high-precision engineering craftsmanship, and measurable ROI.",
   keywords: [
     "why choose Godigitify technology consulting",
-    "consulting advantages",
+    "technology consulting advantages",
     "AI agency vs traditional IT",
     "enterprise engineering benefits",
     "Why Godigitify",
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/why-godigitify",
   },
   openGraph: {
-    title: "Why Godigitify™ | The Engineering & Innovation Advantage",
+    title: "Why Choose Godigitify™ | Technology Consulting Advantage",
     description:
-      "Discover why leading brands trust Godigitify™: Zero legacy bloat, autonomous agentic speed, obsessive design fidelity, and enterprise reliability.",
+      "Why choose Godigitify for technology consulting: Zero legacy bloat, autonomous agentic speed, high-precision engineering craftsmanship, and measurable ROI.",
     url: "https://godigitify.com/why-godigitify",
     type: "website",
     images: [
@@ -31,15 +31,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Why Godigitify™ | The Engineering & Innovation Advantage",
+        alt: "Why Choose Godigitify™ — Technology Consulting Advantage.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Why Godigitify™ | The Engineering & Innovation Advantage",
+    title: "Why Choose Godigitify™ | Technology Consulting Advantage",
     description:
-      "Discover why leading brands trust Godigitify™: Zero legacy bloat, autonomous agentic speed, obsessive design fidelity, and enterprise reliability.",
+      "Why choose Godigitify for technology consulting: Zero legacy bloat, autonomous agentic speed, high-precision engineering craftsmanship, and measurable ROI.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -49,11 +49,12 @@ const jsonLdWhyGodigitify = {
   "@type": "WebPage",
   "@id": "https://godigitify.com/why-godigitify#webpage",
   "url": "https://godigitify.com/why-godigitify",
-  "name": "Why Godigitify™ | The Engineering & Innovation Advantage",
+  "name": "Why Choose Godigitify™ | Technology Consulting Advantage",
   "description":
-    "Discover why leading brands trust Godigitify™: Zero legacy bloat, autonomous agentic speed, obsessive design fidelity, and enterprise reliability.",
+    "Why choose Godigitify for technology consulting: Zero legacy bloat, autonomous agentic speed, high-precision engineering craftsmanship, and measurable ROI.",
   "publisher": {
     "@type": "Corporation",
+    "@id": "https://godigitify.com/#corporation",
     "name": "Godigitify™",
     "url": "https://godigitify.com"
   }

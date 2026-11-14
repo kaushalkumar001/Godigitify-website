@@ -8,24 +8,25 @@ import ReviewSection from "../_components/ReviewSection";
 import ProductsCTA from "../products/_components/ProductsCTA";
 
 export const metadata: Metadata = {
-  title: "About Godigitify™ | Transforming Ideas Into Intelligent Growth",
+  title: "Enterprise Technology Consulting Firm | About Godigitify™",
   description:
-    "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our founders and explore our philosophy of precision, craftsmanship, and AI excellence.",
+    "About Godigitify™: A leading enterprise technology consulting firm engineering custom software, autonomous AI systems, and scalable digital architectures.",
   keywords: [
     "enterprise technology consulting firm",
-    "about Godigitify",
-    "founder journey",
     "software engineering leadership",
     "tech innovation partners",
-    "godigitify software solutions",
+    "AI consulting architects",
+    "about Godigitify",
+    "custom enterprise software studio",
+    "digital strategy leaders",
   ],
   alternates: {
     canonical: "https://godigitify.com/about",
   },
   openGraph: {
-    title: "About Godigitify™ | Transforming Ideas Into Intelligent Growth",
+    title: "Enterprise Technology Consulting Firm | About Godigitify™",
     description:
-      "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our founders and explore our philosophy of precision, craftsmanship, and AI excellence.",
+      "About Godigitify™: A leading enterprise technology consulting firm engineering custom software, autonomous AI systems, and scalable digital architectures.",
     url: "https://godigitify.com/about",
     type: "website",
     images: [
@@ -33,15 +34,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "About Godigitify™ — Architecting What's Next in Intelligent Enterprise Engineering.",
+        alt: "About Godigitify™ — Enterprise Technology Consulting Firm.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Godigitify™ | Transforming Ideas Into Intelligent Growth",
+    title: "Enterprise Technology Consulting Firm | About Godigitify™",
     description:
-      "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our founders and explore our philosophy of precision, craftsmanship, and AI excellence.",
+      "About Godigitify™: A leading enterprise technology consulting firm engineering custom software, autonomous AI systems, and scalable digital architectures.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -53,11 +54,12 @@ const jsonLdAbout = {
       "@type": "AboutPage",
       "@id": "https://godigitify.com/about#aboutpage",
       "url": "https://godigitify.com/about",
-      "name": "About Godigitify™ | Transforming Ideas Into Intelligent Growth",
+      "name": "Enterprise Technology Consulting Firm | About Godigitify™",
       "description":
-        "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our founders and explore our philosophy of precision, craftsmanship, and AI excellence.",
+        "About Godigitify™: A leading enterprise technology consulting firm engineering custom software, autonomous AI systems, and scalable digital architectures.",
       "isPartOf": {
         "@type": "WebSite",
+        "@id": "https://godigitify.com/#website",
         "name": "Godigitify™",
         "url": "https://godigitify.com"
       }
@@ -68,7 +70,8 @@ const jsonLdAbout = {
       "name": "Er. Ankur Gill",
       "jobTitle": "Chief Executive Officer & Founder",
       "worksFor": {
-        "@type": "Organization",
+        "@type": "Corporation",
+        "@id": "https://godigitify.com/#corporation",
         "name": "Godigitify™",
         "url": "https://godigitify.com"
       },
@@ -77,8 +80,8 @@ const jsonLdAbout = {
         "CEO & Founder of Godigitify with extensive leadership across education, research, and business strategy, driving innovation, equity, and enterprise transformation."
     },
     {
-      "@type": "Organization",
-      "@id": "https://godigitify.com/#organization",
+      "@type": "Corporation",
+      "@id": "https://godigitify.com/#corporation",
       "name": "Godigitify™",
       "url": "https://godigitify.com",
       "logo": "https://godigitify.com/logo/GodigitifyColoredLogo.png",

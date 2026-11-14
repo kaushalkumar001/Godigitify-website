@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Cookie Notice & Privacy Controls | Godigitify™",
+  title: "Godigitify Cookie Settings & Privacy Policy | Legal",
   description:
-    "Details regarding our essential, functional, and performance cookie usage with granular consent management controls.",
+    "Details regarding Godigitify cookie settings, functional cookies, and performance tracking controls with comprehensive user consent management options.",
   keywords: [
     "Godigitify cookie settings",
     "cookie policy",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/cookie-notice",
   },
   openGraph: {
-    title: "Cookie Notice & Privacy Controls | Godigitify™",
+    title: "Godigitify Cookie Settings & Privacy Policy | Legal",
     description:
-      "Details regarding our essential, functional, and performance cookie usage with granular consent management controls.",
+      "Details regarding Godigitify cookie settings, functional cookies, and performance tracking controls with comprehensive user consent management options.",
     url: "https://godigitify.com/cookie-notice",
     type: "website",
     images: [
@@ -29,15 +29,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Cookie Notice & Privacy Controls | Godigitify™",
+        alt: "Godigitify™ — Cookie Settings and Privacy Policy.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cookie Notice & Privacy Controls | Godigitify™",
+    title: "Godigitify Cookie Settings & Privacy Policy | Legal",
     description:
-      "Details regarding our essential, functional, and performance cookie usage with granular consent management controls.",
+      "Details regarding Godigitify cookie settings, functional cookies, and performance tracking controls with comprehensive user consent management options.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -47,11 +47,12 @@ const jsonLdCookie = {
   "@type": "WebPage",
   "@id": "https://godigitify.com/cookie-notice#webpage",
   "url": "https://godigitify.com/cookie-notice",
-  "name": "Cookie Notice & Privacy Controls | Godigitify™",
+  "name": "Godigitify Cookie Settings & Privacy Policy | Legal",
   "description":
-    "Details regarding our essential, functional, and performance cookie usage with granular consent management controls.",
+    "Details regarding Godigitify cookie settings, functional cookies, and performance tracking controls with comprehensive user consent management options.",
   "publisher": {
     "@type": "Corporation",
+    "@id": "https://godigitify.com/#corporation",
     "name": "Godigitify™",
     "url": "https://godigitify.com"
   }

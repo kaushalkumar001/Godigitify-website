@@ -37,11 +37,11 @@ const clarkson = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://godigitify.com"),
   title: {
-    default: "Godigitify™ | We Digitify Possibilities. Intelligent Growth",
+    default: "Technology Services and Consulting Company | Godigitify™",
     template: "%s",
   },
   description:
-    "Godigitify™ combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges. Digitify your enterprise possibilities.",
+    "Godigitify™ is a premier technology services and consulting company delivering AI digital solutions, enterprise software development, and autonomous workflows.",
   keywords: [
     "technology services and consulting company",
     "enterprise technology consulting firm",
@@ -50,11 +50,11 @@ export const metadata: Metadata = {
     "AI digital solutions",
     "enterprise software development",
     "autonomous AI workflows",
-    "digital transformation",
+    "digital transformation consulting",
+    "custom software development company",
     "intelligent process automation",
     "autonomous agent development company",
     "enterprise AI consulting services",
-    "custom software development",
     "data engineering pipelines",
     "Next.js web applications",
     "AI website builder studio",
@@ -74,9 +74,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com",
   },
   openGraph: {
-    title: "Godigitify™ | We Digitify Possibilities. Intelligent Growth",
+    title: "Technology Services and Consulting Company | Godigitify™",
     description:
-      "Godigitify™ combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges. Digitify your enterprise possibilities.",
+      "Godigitify™ is a premier technology services and consulting company delivering AI digital solutions, enterprise software development, and autonomous workflows.",
     url: "https://godigitify.com",
     siteName: "Godigitify™",
     locale: "en_US",
@@ -86,15 +86,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — We Digitify Possibilities. Ideas Into Intelligent Growth.",
+        alt: "Godigitify™ — Technology Services and Consulting Company.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Godigitify™ | We Digitify Possibilities. Intelligent Growth",
+    title: "Technology Services and Consulting Company | Godigitify™",
     description:
-      "Godigitify™ combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges.",
+      "Godigitify™ is a premier technology services and consulting company delivering AI digital solutions, enterprise software development, and autonomous workflows.",
     site: "@godigitify",
     creator: "@godigitify",
     images: ["/logo/GodigitifyColoredLogo.png"],

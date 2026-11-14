@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Notice | Godigitify™ Global Data Policy",
+  title: "Godigitify Privacy Policy & Data Safeguards | Legal",
   description:
-    "Comprehensive privacy notice detailing how Godigitify™ collects, safeguards, and processes personal and enterprise telemetry data.",
+    "Official Godigitify privacy policy detailing how we collect, safeguard, and process personal and enterprise telemetry data in compliance with GDPR and CCPA.",
   keywords: [
     "Godigitify privacy policy",
     "data privacy notice",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/privacy-notice",
   },
   openGraph: {
-    title: "Privacy Notice | Godigitify™ Global Data Policy",
+    title: "Godigitify Privacy Policy & Data Safeguards | Legal",
     description:
-      "Comprehensive privacy notice detailing how Godigitify™ collects, safeguards, and processes personal and enterprise telemetry data.",
+      "Official Godigitify privacy policy detailing how we collect, safeguard, and process personal and enterprise telemetry data in compliance with GDPR and CCPA.",
     url: "https://godigitify.com/privacy-notice",
     type: "website",
     images: [
@@ -29,15 +29,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Privacy Notice | Godigitify™ Global Data Policy",
+        alt: "Godigitify™ — Privacy Policy and Data Safeguards.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Privacy Notice | Godigitify™ Global Data Policy",
+    title: "Godigitify Privacy Policy & Data Safeguards | Legal",
     description:
-      "Comprehensive privacy notice detailing how Godigitify™ collects, safeguards, and processes personal and enterprise telemetry data.",
+      "Official Godigitify privacy policy detailing how we collect, safeguard, and process personal and enterprise telemetry data in compliance with GDPR and CCPA.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -47,11 +47,12 @@ const jsonLdPrivacy = {
   "@type": "WebPage",
   "@id": "https://godigitify.com/privacy-notice#webpage",
   "url": "https://godigitify.com/privacy-notice",
-  "name": "Privacy Notice | Godigitify™ Global Data Policy",
+  "name": "Godigitify Privacy Policy & Data Safeguards | Legal",
   "description":
-    "Comprehensive privacy notice detailing how Godigitify™ collects, safeguards, and processes personal and enterprise telemetry data.",
+    "Official Godigitify privacy policy detailing how we collect, safeguard, and process personal and enterprise telemetry data in compliance with GDPR and CCPA.",
   "publisher": {
     "@type": "Corporation",
+    "@id": "https://godigitify.com/#corporation",
     "name": "Godigitify™",
     "url": "https://godigitify.com"
   }

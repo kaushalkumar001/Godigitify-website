@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { SolutionsClientContainer } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Enterprise Solutions & AI Architecture | Godigitify™",
+  title: "Enterprise Digital Solutions & AI Automation | Godigitify™",
   description:
-    "Solve your toughest business bottlenecks with Godigitify's end-to-end solutions: Real-time data pipelines, intelligent process automation, and cloud DevOps.",
+    "Transform operations with enterprise digital solutions and AI automation from Godigitify: Real-time data pipelines, cloud modernization, and agentic DevOps.",
   keywords: [
     "enterprise digital solutions and AI automation",
     "data pipelines",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/solutions",
   },
   openGraph: {
-    title: "Enterprise Solutions & AI Architecture | Godigitify™",
+    title: "Enterprise Digital Solutions & AI Automation | Godigitify™",
     description:
-      "Solve your toughest business bottlenecks with Godigitify's end-to-end solutions: Real-time data pipelines, intelligent process automation, and cloud DevOps.",
+      "Transform operations with enterprise digital solutions and AI automation from Godigitify: Real-time data pipelines, cloud modernization, and agentic DevOps.",
     url: "https://godigitify.com/solutions",
     type: "website",
     images: [
@@ -36,15 +36,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Enterprise Solutions & AI Architecture | Godigitify™",
+        alt: "Enterprise Digital Solutions & AI Automation | Godigitify™",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Enterprise Solutions & AI Architecture | Godigitify™",
+    title: "Enterprise Digital Solutions & AI Automation | Godigitify™",
     description:
-      "Solve your toughest business bottlenecks with Godigitify's end-to-end solutions: Real-time data pipelines, intelligent process automation, and cloud DevOps.",
+      "Transform operations with enterprise digital solutions and AI automation from Godigitify: Real-time data pipelines, cloud modernization, and agentic DevOps.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -56,9 +56,9 @@ const jsonLdSolutions = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/solutions#webpage",
       "url": "https://godigitify.com/solutions",
-      "name": "Enterprise Solutions & AI Architecture | Godigitify™",
+      "name": "Enterprise Digital Solutions & AI Automation | Godigitify™",
       "description":
-        "Solve your toughest business bottlenecks with Godigitify's end-to-end solutions: Real-time data pipelines, intelligent process automation, and cloud DevOps."
+        "Transform operations with enterprise digital solutions and AI automation from Godigitify: Real-time data pipelines, cloud modernization, and agentic DevOps."
     },
     {
       "@type": "Service",

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Careers at Godigitify™ | Join the Engineering Vanguard",
+  title: "Software Engineering Careers & AI Jobs | Godigitify™",
   description:
-    "Build next-generation AI platforms, high-throughput microservices, and luxury digital design systems. Explore open positions at Godigitify™.",
+    "Explore software engineering careers and AI jobs at Godigitify™. Join our elite engineering vanguard building autonomous agentic platforms and modern systems.",
   keywords: [
     "software engineering careers AI",
     "tech jobs remote",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/careers",
   },
   openGraph: {
-    title: "Careers at Godigitify™ | Join the Engineering Vanguard",
+    title: "Software Engineering Careers & AI Jobs | Godigitify™",
     description:
-      "Build next-generation AI platforms, high-throughput microservices, and luxury digital design systems. Explore open positions at Godigitify™.",
+      "Explore software engineering careers and AI jobs at Godigitify™. Join our elite engineering vanguard building autonomous agentic platforms and modern systems.",
     url: "https://godigitify.com/careers",
     type: "website",
     images: [
@@ -29,15 +29,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Careers at Godigitify™ | Join the Engineering Vanguard",
+        alt: "Godigitify™ — Software Engineering Careers & AI Jobs.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Careers at Godigitify™ | Join the Engineering Vanguard",
+    title: "Software Engineering Careers & AI Jobs | Godigitify™",
     description:
-      "Build next-generation AI platforms, high-throughput microservices, and luxury digital design systems. Explore open positions at Godigitify™.",
+      "Explore software engineering careers and AI jobs at Godigitify™. Join our elite engineering vanguard building autonomous agentic platforms and modern systems.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -49,9 +49,9 @@ const jsonLdCareers = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/careers#webpage",
       "url": "https://godigitify.com/careers",
-      "name": "Careers at Godigitify™ | Join the Engineering Vanguard",
+      "name": "Software Engineering Careers & AI Jobs | Godigitify™",
       "description":
-        "Build next-generation AI platforms, high-throughput microservices, and luxury digital design systems. Explore open positions at Godigitify™."
+        "Explore software engineering careers and AI jobs at Godigitify™. Join our elite engineering vanguard building autonomous agentic platforms and modern systems."
     },
     {
       "@type": "JobPosting",

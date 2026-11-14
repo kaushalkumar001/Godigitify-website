@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Use | Godigitify™ Legal Terms & Conditions",
+  title: "Godigitify Terms of Service & Legal Framework | Legal",
   description:
-    "Official terms of use governing access to Godigitify™ digital products, consulting engagements, and website software services.",
+    "Official Godigitify terms of service governing access to digital products, engineering consulting engagements, website services, and client contracts.",
   keywords: [
     "Godigitify terms of service",
     "terms of use",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/terms-of-use",
   },
   openGraph: {
-    title: "Terms of Use | Godigitify™ Legal Terms & Conditions",
+    title: "Godigitify Terms of Service & Legal Framework | Legal",
     description:
-      "Official terms of use governing access to Godigitify™ digital products, consulting engagements, and website software services.",
+      "Official Godigitify terms of service governing access to digital products, engineering consulting engagements, website services, and client contracts.",
     url: "https://godigitify.com/terms-of-use",
     type: "website",
     images: [
@@ -29,15 +29,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Terms of Use | Godigitify™ Legal Terms & Conditions",
+        alt: "Godigitify™ — Terms of Service and Legal Framework.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Terms of Use | Godigitify™ Legal Terms & Conditions",
+    title: "Godigitify Terms of Service & Legal Framework | Legal",
     description:
-      "Official terms of use governing access to Godigitify™ digital products, consulting engagements, and website software services.",
+      "Official Godigitify terms of service governing access to digital products, engineering consulting engagements, website services, and client contracts.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -47,11 +47,12 @@ const jsonLdTerms = {
   "@type": "WebPage",
   "@id": "https://godigitify.com/terms-of-use#webpage",
   "url": "https://godigitify.com/terms-of-use",
-  "name": "Terms of Use | Godigitify™ Legal Terms & Conditions",
+  "name": "Godigitify Terms of Service & Legal Framework | Legal",
   "description":
-    "Official terms of use governing access to Godigitify™ digital products, consulting engagements, and website software services.",
+    "Official Godigitify terms of service governing access to digital products, engineering consulting engagements, website services, and client contracts.",
   "publisher": {
     "@type": "Corporation",
+    "@id": "https://godigitify.com/#corporation",
     "name": "Godigitify™",
     "url": "https://godigitify.com"
   }

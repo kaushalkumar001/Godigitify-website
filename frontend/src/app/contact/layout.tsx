@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Get In Touch | Schedule Architecture Advisory | Godigitify™",
+  title: "Technology Consulting Contact & Advisory | Godigitify™",
   description:
-    "Connect with Godigitify's principal architects to discuss technical implementations, custom software roadmaps, and autonomous AI system integration.",
+    "Contact Godigitify's technology consulting team to schedule an architecture advisory, request a proposal, or build custom enterprise software and AI systems.",
   keywords: [
     "technology consulting contact",
     "schedule AI consultation",
     "request technical proposal",
     "Godigitify contact number",
     "enterprise inquiry",
-    "enterprise workflow automation consulting",
+    "technology advisory booking",
+    "software architecture consultation",
   ],
   alternates: {
     canonical: "https://godigitify.com/contact",
   },
   openGraph: {
-    title: "Get In Touch | Schedule Architecture Advisory | Godigitify™",
+    title: "Technology Consulting Contact & Advisory | Godigitify™",
     description:
-      "Connect with Godigitify's principal architects to discuss technical implementations, custom software roadmaps, and autonomous AI system integration.",
+      "Contact Godigitify's technology consulting team to schedule an architecture advisory, request a proposal, or build custom enterprise software and AI systems.",
     url: "https://godigitify.com/contact",
     type: "website",
     images: [
@@ -26,15 +27,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Get In Touch | Schedule Architecture Advisory | Godigitify™",
+        alt: "Godigitify™ — Technology Consulting Contact & Advisory.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Get In Touch | Schedule Architecture Advisory | Godigitify™",
+    title: "Technology Consulting Contact & Advisory | Godigitify™",
     description:
-      "Connect with Godigitify's principal architects to discuss technical implementations, custom software roadmaps, and autonomous AI system integration.",
+      "Contact Godigitify's technology consulting team to schedule an architecture advisory, request a proposal, or build custom enterprise software and AI systems.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -46,9 +47,9 @@ const jsonLdContact = {
       "@type": "ContactPage",
       "@id": "https://godigitify.com/contact#contactpage",
       "url": "https://godigitify.com/contact",
-      "name": "Godigitify™ Contact & Architecture Advisory",
+      "name": "Technology Consulting Contact & Advisory | Godigitify™",
       "description":
-        "Connect with Godigitify's principal architects to discuss technical implementations, custom software roadmaps, and autonomous AI system integration.",
+        "Contact Godigitify's technology consulting team to schedule an architecture advisory, request a proposal, or build custom enterprise software and AI systems.",
       "mainEntity": {
         "@type": "LocalBusiness",
         "@id": "https://godigitify.com/#localbusiness",
