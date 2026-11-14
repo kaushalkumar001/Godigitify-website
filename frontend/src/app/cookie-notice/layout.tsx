@@ -69,10 +69,6 @@ export default function CookieNoticeLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdCookie) }}
       />
-      <div className="sr-only">
-        <h1>Cookie Notice &amp; User Preferences.</h1>
-        <h2>Manage how cookies and tracking identifiers enhance your digital experience.</h2>
-      </div>
       {children}
     </>
   );

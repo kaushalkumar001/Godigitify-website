@@ -69,10 +69,6 @@ export default function TermsOfUseLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdTerms) }}
       />
-      <div className="sr-only">
-        <h1>Terms of Use &amp; Service Framework.</h1>
-        <h2>Legal agreements and terms of engagement for clients, partners, and visitors.</h2>
-      </div>
       {children}
     </>
   );

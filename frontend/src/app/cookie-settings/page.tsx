@@ -197,9 +197,9 @@ export default function CookieSettingsPage() {
                 <Sliders className="w-3.5 h-3.5" />
                 Consent Management Dashboard
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-neutral-950 leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-neutral-950 leading-tight">
                 Cookie Preference Centre
-              </h2>
+              </h1>
               <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-3xl leading-relaxed">
                 Take granular control of the cookies and tracking technologies active on your device. Manage category-specific
                 consents or reject non-essential data collection in compliance with GDPR and global privacy standards.

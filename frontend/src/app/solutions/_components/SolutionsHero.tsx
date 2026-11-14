@@ -32,12 +32,12 @@ export default function SolutionsHero({
           <div className="lg:col-span-5 flex flex-col justify-center">
 
             {/* Main Headline */}
-            <h2 className="text-4xl sm:text-5xl lg:text-[52px] xl:text-[58px] font-medium text-white tracking-tight leading-[1.1] mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-[52px] xl:text-[58px] font-medium text-white tracking-tight leading-[1.1] mb-6">
               {solution.heroHeadline} <br />
               <span className="italic font-serif font-normal text-[#A855F7] text-3xl">
                 {solution.heroHighlight}
               </span>
-            </h2>
+            </h1>
 
             {/* Subtitle Description */}
             <p className="text-sm sm:text-base text-neutral-300 font-light leading-relaxed mb-8 max-w-2xl">

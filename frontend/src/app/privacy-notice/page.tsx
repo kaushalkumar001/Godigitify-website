@@ -88,9 +88,9 @@ export default function PrivacyNoticePage() {
                 <Shield className="w-3.5 h-3.5" />
                 Global Regulatory Data Protection Framework
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-neutral-950 leading-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-neutral-950 leading-tight">
                 Global Privacy Notice &amp; Data Policy
-              </h2>
+              </h1>
               <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-3xl leading-relaxed">
                 Detailing how Godigitify LLP processes, safeguards, and isolates enterprise data across custom software
                 deployments, cloud workloads, and AI systems in compliance with EU GDPR, UK GDPR, CCPA/CPRA, and India DPDP

@@ -11,37 +11,42 @@ function TypewriterHeroText({ text }: { text: string }) {
   const { isLoaderComplete } = useLoader();
   const ref = useRef<HTMLHeadingElement>(null);
   const isInView = useInView(ref, { once: false, amount: 0.3 });
-  const [displayedCount, setDisplayedCount] = useState(0);
+  const [displayedCount, setDisplayedCount] = useState(text.length);
+  const [hasStartedClientAnimation, setHasStartedClientAnimation] = useState(false);
 
   useEffect(() => {
     if (!isInView || !isLoaderComplete) {
-      setDisplayedCount(0);
       return;
     }
 
-    setDisplayedCount(0);
-    let index = 0;
-    const timer = setInterval(() => {
-      index += 1;
-      setDisplayedCount(index);
-      if (index >= text.length) {
-        clearInterval(timer);
-      }
-    }, 28);
+    if (!hasStartedClientAnimation) {
+      setHasStartedClientAnimation(true);
+      setDisplayedCount(0);
+      let index = 0;
+      const timer = setInterval(() => {
+        index += 1;
+        setDisplayedCount(index);
+        if (index >= text.length) {
+          clearInterval(timer);
+        }
+      }, 28);
 
-    return () => clearInterval(timer);
-  }, [isInView, isLoaderComplete, text]);
+      return () => clearInterval(timer);
+    }
+  }, [isInView, isLoaderComplete, text, hasStartedClientAnimation]);
 
   return (
-    <p
+    <h1
       ref={ref}
       className="text-3xl sm:text-4xl lg:text-[40px] font-medium tracking-tight text-neutral-900 leading-[1.08] max-w-7xl"
     >
       <span>{text.slice(0, displayedCount)}</span>
-      <span className="opacity-0 select-none pointer-events-none" aria-hidden="true">
-        {text.slice(displayedCount)}
-      </span>
-    </p>
+      {displayedCount < text.length && (
+        <span className="opacity-0 select-none pointer-events-none" aria-hidden="true">
+          {text.slice(displayedCount)}
+        </span>
+      )}
+    </h1>
   );
 }
 
@@ -72,10 +77,6 @@ export default function AboutHero() {
                   <ArrowRight className="w-3 h-3 stroke-[2.5]" />
                 </span>
               </motion.div>
-
-              {/* Mandatory SEO Headings conforming to Master Matrix */}
-              <h1 className="sr-only">Architecting What&apos;s Next in Intelligent Enterprise Engineering.</h1>
-              <h2 className="sr-only">Godigitify™ unites visionary technology consulting with battle-tested software craftsmanship.</h2>
 
               {/* Main Headline with Typewriter Animation */}
               <TypewriterHeroText text="Godigitify is a technology services and consulting company that combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges." />

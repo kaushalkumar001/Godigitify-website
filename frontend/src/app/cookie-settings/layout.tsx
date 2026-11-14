@@ -68,10 +68,6 @@ export default function CookieSettingsLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdCookieSettings) }}
       />
-      <div className="sr-only">
-        <h1>Cookie Settings &amp; Consent Preferences.</h1>
-        <h2>Granular privacy controls to customize essential, functional, and performance cookie preferences.</h2>
-      </div>
       {children}
     </>
   );
