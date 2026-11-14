@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AI and Technology Insights & Whitepapers | Godigitify™",
+  title: "Technology Insights, Enterprise AI Research & Publications | Godigitify™",
   description:
-    "Access AI and technology insights, research whitepapers, and engineering teardowns published by Godigitify's principal research and digital architecture group.",
+    "Access architectural blueprints, peer-reviewed AI whitepapers, and engineering teardowns published by Godigitify's principal enterprise research group.",
   keywords: [
+    "technology insights and enterprise AI research",
     "AI and technology insights",
     "autonomous multi-agent frameworks",
     "enterprise LLM research",
@@ -21,9 +22,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/insights",
   },
   openGraph: {
-    title: "AI and Technology Insights & Whitepapers | Godigitify™",
+    title: "Technology Insights, Enterprise AI Research & Publications | Godigitify™",
     description:
-      "Access AI and technology insights, research whitepapers, and engineering teardowns published by Godigitify's principal research and digital architecture group.",
+      "Access architectural blueprints, peer-reviewed AI whitepapers, and engineering teardowns published by Godigitify's principal enterprise research group.",
     url: "https://godigitify.com/insights",
     type: "website",
     images: [
@@ -31,15 +32,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — AI and Technology Insights & Whitepapers.",
+        alt: "Godigitify™ — Technology Insights, Enterprise AI Research & Publications.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI and Technology Insights & Whitepapers | Godigitify™",
+    title: "Technology Insights, Enterprise AI Research & Publications | Godigitify™",
     description:
-      "Access AI and technology insights, research whitepapers, and engineering teardowns published by Godigitify's principal research and digital architecture group.",
+      "Access architectural blueprints, peer-reviewed AI whitepapers, and engineering teardowns published by Godigitify's principal enterprise research group.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -51,9 +52,9 @@ const jsonLdInsights = {
       "@type": "CollectionPage",
       "@id": "https://godigitify.com/insights#collectionpage",
       "url": "https://godigitify.com/insights",
-      "name": "AI and Technology Insights & Whitepapers | Godigitify™",
+      "name": "Technology Insights, Enterprise AI Research & Publications | Godigitify™",
       "description":
-        "Access AI and technology insights, research whitepapers, and engineering teardowns published by Godigitify's principal research and digital architecture group."
+        "Access architectural blueprints, peer-reviewed AI whitepapers, and engineering teardowns published by Godigitify's principal enterprise research group."
     },
     {
       "@type": "Blog",

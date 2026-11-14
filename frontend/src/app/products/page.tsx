@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import ServicesClientContainer from "./_components/ServicesClientContainer";
 
 export const metadata: Metadata = {
-  title: "AI Website Builder & Digital Products | Godigitify™ Studio",
+  title: "Digital Products Studio & AI Web Platforms | Godigitify™",
   description:
-    "Explore Godigitify's AI website builder, digital products, e-commerce engines, and SaaS studio platform engineered for enterprise scalability and high growth.",
+    "Accelerate scale with Godigitify's digital products studio, AI website generators, e-commerce engines, and high-performance cloud software platforms.",
   keywords: [
+    "digital products studio and AI web platforms",
     "AI website builder and digital products",
     "digital product engineering",
     "SaaS studio platform",
@@ -18,7 +19,6 @@ export const metadata: Metadata = {
     "cloud application modernization consulting",
     "AI website builder studio",
     "digital brand engineering agency",
-    "luxury web design and engineering",
     "Next.js 16 high performance web developers",
     "custom LLM integration agency",
     "intelligent process automation services",
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/products",
   },
   openGraph: {
-    title: "AI Website Builder & Digital Products | Godigitify™ Studio",
+    title: "Digital Products Studio & AI Web Platforms | Godigitify™",
     description:
-      "Explore Godigitify's AI website builder, digital products, e-commerce engines, and SaaS studio platform engineered for enterprise scalability and high growth.",
+      "Accelerate scale with Godigitify's digital products studio, AI website generators, e-commerce engines, and high-performance cloud software platforms.",
     url: "https://godigitify.com/products",
     type: "website",
     images: [
@@ -37,15 +37,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — AI Website Builder and Digital Products Studio.",
+        alt: "Godigitify™ — Digital Products Studio & AI Web Platforms.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Website Builder & Digital Products | Godigitify™ Studio",
+    title: "Digital Products Studio & AI Web Platforms | Godigitify™",
     description:
-      "Explore Godigitify's AI website builder, digital products, e-commerce engines, and SaaS studio platform engineered for enterprise scalability and high growth.",
+      "Accelerate scale with Godigitify's digital products studio, AI website generators, e-commerce engines, and high-performance cloud software platforms.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -57,9 +57,9 @@ const jsonLdProducts = {
       "@type": "CollectionPage",
       "@id": "https://godigitify.com/products#collectionpage",
       "url": "https://godigitify.com/products",
-      "name": "AI Website Builder & Digital Products | Godigitify™ Studio",
+      "name": "Digital Products Studio & AI Web Platforms | Godigitify™",
       "description":
-        "Explore Godigitify's AI website builder, digital products, e-commerce engines, and SaaS studio platform engineered for enterprise scalability and high growth."
+        "Accelerate scale with Godigitify's digital products studio, AI website generators, e-commerce engines, and high-performance cloud software platforms."
     },
     {
       "@type": "SoftwareApplication",

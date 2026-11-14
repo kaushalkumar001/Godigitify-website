@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Enterprise Security and Compliance | Godigitify™ Trust",
+  title: "Security, Trust & Compliance Centre | Godigitify™ Enterprise",
   description:
-    "Learn how Godigitify enforces enterprise security and compliance: SOC2 readiness, end-to-end data encryption, zero-trust cloud topologies, and GDPR safeguards.",
+    "Explore Godigitify's enterprise security posture: SOC2 compliance readiness, zero-trust cloud architecture, end-to-end data encryption, and GDPR data governance.",
   keywords: [
+    "enterprise security, trust and compliance centre",
     "enterprise security and compliance Godigitify",
     "SOC2 compliance",
     "zero trust cloud architecture",
@@ -19,9 +20,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/security-trust-centre",
   },
   openGraph: {
-    title: "Enterprise Security and Compliance | Godigitify™ Trust",
+    title: "Security, Trust & Compliance Centre | Godigitify™ Enterprise",
     description:
-      "Learn how Godigitify enforces enterprise security and compliance: SOC2 readiness, end-to-end data encryption, zero-trust cloud topologies, and GDPR safeguards.",
+      "Explore Godigitify's enterprise security posture: SOC2 compliance readiness, zero-trust cloud architecture, end-to-end data encryption, and GDPR data governance.",
     url: "https://godigitify.com/security-trust-centre",
     type: "website",
     images: [
@@ -29,15 +30,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Enterprise Security and Compliance.",
+        alt: "Godigitify™ — Security, Trust & Compliance Centre.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Enterprise Security and Compliance | Godigitify™ Trust",
+    title: "Security, Trust & Compliance Centre | Godigitify™ Enterprise",
     description:
-      "Learn how Godigitify enforces enterprise security and compliance: SOC2 readiness, end-to-end data encryption, zero-trust cloud topologies, and GDPR safeguards.",
+      "Explore Godigitify's enterprise security posture: SOC2 compliance readiness, zero-trust cloud architecture, end-to-end data encryption, and GDPR data governance.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -47,12 +48,12 @@ const jsonLdSecurity = {
   "@type": "WebPage",
   "@id": "https://godigitify.com/security-trust-centre#webpage",
   "url": "https://godigitify.com/security-trust-centre",
-  "name": "Enterprise Security and Compliance | Godigitify™ Trust",
+  "name": "Security, Trust & Compliance Centre | Godigitify™ Enterprise",
   "description":
-    "Learn how Godigitify enforces enterprise security and compliance: SOC2 readiness, end-to-end data encryption, zero-trust cloud topologies, and GDPR safeguards.",
+    "Explore Godigitify's enterprise security posture: SOC2 compliance readiness, zero-trust cloud architecture, end-to-end data encryption, and GDPR data governance.",
   "publisher": {
     "@type": "Corporation",
-    "@id": "https://godigitify.com/#corporation",
+    "@id": "https://godigitify.com/#organization",
     "name": "Godigitify™",
     "url": "https://godigitify.com"
   }

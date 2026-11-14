@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import { SolutionsClientContainer } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Enterprise Digital Solutions & AI Automation | Godigitify™",
+  title: "Enterprise Digital Solutions, Cloud & AI Automation | Godigitify™",
   description:
-    "Transform operations with enterprise digital solutions and AI automation from Godigitify: Real-time data pipelines, cloud modernization, and agentic DevOps.",
+    "Transform operations with enterprise digital solutions, cloud modernization, and autonomous AI automation engineered by Godigitify's principal architects.",
   keywords: [
+    "enterprise digital solutions, cloud and AI automation",
     "enterprise digital solutions and AI automation",
     "data pipelines",
     "cloud modernization",
@@ -26,9 +27,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/solutions",
   },
   openGraph: {
-    title: "Enterprise Digital Solutions & AI Automation | Godigitify™",
+    title: "Enterprise Digital Solutions, Cloud & AI Automation | Godigitify™",
     description:
-      "Transform operations with enterprise digital solutions and AI automation from Godigitify: Real-time data pipelines, cloud modernization, and agentic DevOps.",
+      "Transform operations with enterprise digital solutions, cloud modernization, and autonomous AI automation engineered by Godigitify's principal architects.",
     url: "https://godigitify.com/solutions",
     type: "website",
     images: [
@@ -36,15 +37,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Enterprise Digital Solutions & AI Automation | Godigitify™",
+        alt: "Godigitify™ — Enterprise Digital Solutions, Cloud & AI Automation.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Enterprise Digital Solutions & AI Automation | Godigitify™",
+    title: "Enterprise Digital Solutions, Cloud & AI Automation | Godigitify™",
     description:
-      "Transform operations with enterprise digital solutions and AI automation from Godigitify: Real-time data pipelines, cloud modernization, and agentic DevOps.",
+      "Transform operations with enterprise digital solutions, cloud modernization, and autonomous AI automation engineered by Godigitify's principal architects.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -56,9 +57,9 @@ const jsonLdSolutions = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/solutions#webpage",
       "url": "https://godigitify.com/solutions",
-      "name": "Enterprise Digital Solutions & AI Automation | Godigitify™",
+      "name": "Enterprise Digital Solutions, Cloud & AI Automation | Godigitify™",
       "description":
-        "Transform operations with enterprise digital solutions and AI automation from Godigitify: Real-time data pipelines, cloud modernization, and agentic DevOps."
+        "Transform operations with enterprise digital solutions, cloud modernization, and autonomous AI automation engineered by Godigitify's principal architects."
     },
     {
       "@type": "Service",

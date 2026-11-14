@@ -8,10 +8,11 @@ import ReviewSection from "../_components/ReviewSection";
 import ProductsCTA from "../products/_components/ProductsCTA";
 
 export const metadata: Metadata = {
-  title: "Enterprise Technology Consulting Firm | About Godigitify™",
+  title: "About Godigitify™ | Technology Consulting & Engineering Leadership",
   description:
-    "About Godigitify™: A leading enterprise technology consulting firm engineering custom software, autonomous AI systems, and scalable digital architectures.",
+    "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our leadership and explore our philosophy of precision, craftsmanship, and AI excellence.",
   keywords: [
+    "technology consulting and engineering leadership",
     "enterprise technology consulting firm",
     "software engineering leadership",
     "tech innovation partners",
@@ -24,9 +25,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/about",
   },
   openGraph: {
-    title: "Enterprise Technology Consulting Firm | About Godigitify™",
+    title: "About Godigitify™ | Technology Consulting & Engineering Leadership",
     description:
-      "About Godigitify™: A leading enterprise technology consulting firm engineering custom software, autonomous AI systems, and scalable digital architectures.",
+      "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our leadership and explore our philosophy of precision, craftsmanship, and AI excellence.",
     url: "https://godigitify.com/about",
     type: "website",
     images: [
@@ -34,15 +35,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "About Godigitify™ — Enterprise Technology Consulting Firm.",
+        alt: "About Godigitify™ — Technology Consulting & Engineering Leadership.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Enterprise Technology Consulting Firm | About Godigitify™",
+    title: "About Godigitify™ | Technology Consulting & Engineering Leadership",
     description:
-      "About Godigitify™: A leading enterprise technology consulting firm engineering custom software, autonomous AI systems, and scalable digital architectures.",
+      "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our leadership and explore our philosophy of precision, craftsmanship, and AI excellence.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -54,9 +55,9 @@ const jsonLdAbout = {
       "@type": "AboutPage",
       "@id": "https://godigitify.com/about#aboutpage",
       "url": "https://godigitify.com/about",
-      "name": "Enterprise Technology Consulting Firm | About Godigitify™",
+      "name": "About Godigitify™ | Technology Consulting & Engineering Leadership",
       "description":
-        "About Godigitify™: A leading enterprise technology consulting firm engineering custom software, autonomous AI systems, and scalable digital architectures.",
+        "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our leadership and explore our philosophy of precision, craftsmanship, and AI excellence.",
       "isPartOf": {
         "@type": "WebSite",
         "@id": "https://godigitify.com/#website",
@@ -71,7 +72,7 @@ const jsonLdAbout = {
       "jobTitle": "Chief Executive Officer & Founder",
       "worksFor": {
         "@type": "Corporation",
-        "@id": "https://godigitify.com/#corporation",
+        "@id": "https://godigitify.com/#organization",
         "name": "Godigitify™",
         "url": "https://godigitify.com"
       },
@@ -81,7 +82,7 @@ const jsonLdAbout = {
     },
     {
       "@type": "Corporation",
-      "@id": "https://godigitify.com/#corporation",
+      "@id": "https://godigitify.com/#organization",
       "name": "Godigitify™",
       "url": "https://godigitify.com",
       "logo": "https://godigitify.com/logo/GodigitifyColoredLogo.png",

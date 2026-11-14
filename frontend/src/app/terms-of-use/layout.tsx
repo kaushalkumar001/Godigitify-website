@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Godigitify Terms of Service & Legal Framework | Legal",
+  title: "Terms of Use & Master Services Agreement | Godigitify™ Legal",
   description:
-    "Official Godigitify terms of service governing access to digital products, engineering consulting engagements, website services, and client contracts.",
+    "Official Godigitify terms of use and master services agreement governing enterprise consulting engagements, digital platforms, and software licensing.",
   keywords: [
     "Godigitify terms of service",
     "terms of use",
+    "master services agreement",
     "client service agreements",
     "platform licensing terms",
     "terms and conditions",
@@ -19,9 +20,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/terms-of-use",
   },
   openGraph: {
-    title: "Godigitify Terms of Service & Legal Framework | Legal",
+    title: "Terms of Use & Master Services Agreement | Godigitify™ Legal",
     description:
-      "Official Godigitify terms of service governing access to digital products, engineering consulting engagements, website services, and client contracts.",
+      "Official Godigitify terms of use and master services agreement governing enterprise consulting engagements, digital platforms, and software licensing.",
     url: "https://godigitify.com/terms-of-use",
     type: "website",
     images: [
@@ -29,15 +30,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Terms of Service and Legal Framework.",
+        alt: "Godigitify™ — Terms of Use & Master Services Agreement.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Godigitify Terms of Service & Legal Framework | Legal",
+    title: "Terms of Use & Master Services Agreement | Godigitify™ Legal",
     description:
-      "Official Godigitify terms of service governing access to digital products, engineering consulting engagements, website services, and client contracts.",
+      "Official Godigitify terms of use and master services agreement governing enterprise consulting engagements, digital platforms, and software licensing.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -47,12 +48,12 @@ const jsonLdTerms = {
   "@type": "WebPage",
   "@id": "https://godigitify.com/terms-of-use#webpage",
   "url": "https://godigitify.com/terms-of-use",
-  "name": "Godigitify Terms of Service & Legal Framework | Legal",
+  "name": "Terms of Use & Master Services Agreement | Godigitify™ Legal",
   "description":
-    "Official Godigitify terms of service governing access to digital products, engineering consulting engagements, website services, and client contracts.",
+    "Official Godigitify terms of use and master services agreement governing enterprise consulting engagements, digital platforms, and software licensing.",
   "publisher": {
     "@type": "Corporation",
-    "@id": "https://godigitify.com/#corporation",
+    "@id": "https://godigitify.com/#organization",
     "name": "Godigitify™",
     "url": "https://godigitify.com"
   }

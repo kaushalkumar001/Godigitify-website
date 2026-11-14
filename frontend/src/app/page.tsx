@@ -3,27 +3,31 @@ import type { Metadata } from "next";
 import HomePageSections from "./_components/page";
 
 export const metadata: Metadata = {
-  title: "Technology Services and Consulting Company | Godigitify™",
+  title: "Technology Consulting, AI & Digital Engineering Services | Godigitify™",
   description:
-    "Godigitify™ is a premier technology services and consulting company delivering AI digital solutions, enterprise software development, and autonomous workflows.",
+    "Partner with Godigitify™ for enterprise technology consulting, autonomous AI workflows, digital transformation, and custom software engineering built for scale.",
   keywords: [
+    "technology consulting",
+    "digital engineering services",
+    "enterprise AI solutions",
     "technology services and consulting company",
-    "AI digital solutions",
-    "enterprise software development",
-    "autonomous AI workflows",
-    "digital transformation consulting",
+    "enterprise technology consulting firm",
+    "enterprise digital solutions and AI automation",
+    "digital transformation services",
     "custom software development company",
+    "autonomous AI workflows",
+    "cloud application modernization",
+    "intelligent process automation",
     "godigitify",
     "we digitify possibilities",
-    "digital solutions for complex business challenges",
   ],
   alternates: {
     canonical: "https://godigitify.com",
   },
   openGraph: {
-    title: "Technology Services and Consulting Company | Godigitify™",
+    title: "Technology Consulting, AI & Digital Engineering Services | Godigitify™",
     description:
-      "Godigitify™ is a premier technology services and consulting company delivering AI digital solutions, enterprise software development, and autonomous workflows.",
+      "Partner with Godigitify™ for enterprise technology consulting, autonomous AI workflows, digital transformation, and custom software engineering built for scale.",
     url: "https://godigitify.com",
     type: "website",
     images: [
@@ -31,15 +35,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Technology Services and Consulting Company.",
+        alt: "Godigitify™ — Technology Consulting, AI & Digital Engineering Services.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Technology Services and Consulting Company | Godigitify™",
+    title: "Technology Consulting, AI & Digital Engineering Services | Godigitify™",
     description:
-      "Godigitify™ is a premier technology services and consulting company delivering AI digital solutions, enterprise software development, and autonomous workflows.",
+      "Partner with Godigitify™ for enterprise technology consulting, autonomous AI workflows, digital transformation, and custom software engineering built for scale.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -51,9 +55,9 @@ const jsonLdHome = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/#webpage",
       "url": "https://godigitify.com",
-      "name": "Technology Services and Consulting Company | Godigitify™",
+      "name": "Technology Consulting, AI & Digital Engineering Services | Godigitify™",
       "description":
-        "Godigitify™ is a premier technology services and consulting company delivering AI digital solutions, enterprise software development, and autonomous workflows.",
+        "Partner with Godigitify™ for enterprise technology consulting, autonomous AI workflows, digital transformation, and custom software engineering built for scale.",
       "isPartOf": {
         "@type": "WebSite",
         "@id": "https://godigitify.com/#website",
@@ -62,27 +66,27 @@ const jsonLdHome = {
       },
       "about": {
         "@type": "Corporation",
-        "@id": "https://godigitify.com/#corporation"
+        "@id": "https://godigitify.com/#organization"
       },
       "inLanguage": "en-US"
     },
     {
       "@type": "ProfessionalService",
       "@id": "https://godigitify.com/#service",
-      "name": "Godigitify™ Technology Services & Consulting",
+      "name": "Godigitify™ Technology Consulting & Digital Engineering",
       "url": "https://godigitify.com",
       "logo": "https://godigitify.com/logo/GodigitifyColoredLogo.png",
       "parentOrganization": {
         "@type": "Corporation",
-        "@id": "https://godigitify.com/#corporation"
+        "@id": "https://godigitify.com/#organization"
       },
       "serviceType": [
         "Technology Consulting",
-        "AI Digital Solutions",
+        "Digital Engineering Services",
+        "Autonomous AI Solutions",
         "Enterprise Software Development",
-        "Autonomous AI Workflows",
-        "Cloud Modernization",
-        "Data Engineering Pipelines"
+        "Cloud Native Architecture",
+        "Real-Time Data Pipelines"
       ],
       "areaServed": "Global"
     }

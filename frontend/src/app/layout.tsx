@@ -37,31 +37,30 @@ const clarkson = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://godigitify.com"),
   title: {
-    default: "Technology Services and Consulting Company | Godigitify™",
+    default: "Technology Consulting, AI & Digital Engineering Services | Godigitify™",
     template: "%s",
   },
   description:
-    "Godigitify™ is a premier technology services and consulting company delivering AI digital solutions, enterprise software development, and autonomous workflows.",
+    "Partner with Godigitify™ for enterprise technology consulting, autonomous AI workflows, digital transformation, and custom software engineering built for scale.",
   keywords: [
+    "technology consulting",
+    "digital engineering services",
+    "enterprise AI solutions",
     "technology services and consulting company",
     "enterprise technology consulting firm",
     "enterprise digital solutions and AI automation",
-    "AI website builder and digital products",
-    "AI digital solutions",
-    "enterprise software development",
-    "autonomous AI workflows",
-    "digital transformation consulting",
+    "digital transformation services",
     "custom software development company",
+    "autonomous AI workflows",
+    "cloud application modernization",
     "intelligent process automation",
     "autonomous agent development company",
-    "enterprise AI consulting services",
     "data engineering pipelines",
     "Next.js web applications",
     "AI website builder studio",
-    "cloud application modernization consulting",
     "software engineering careers AI",
-    "AI and technology insights",
-    "why choose Godigitify technology consulting",
+    "technology insights and enterprise AI research",
+    "why choose Godigitify",
     "technology consulting contact",
     "Godigitify",
     "Godigitify Technologies",
@@ -74,9 +73,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com",
   },
   openGraph: {
-    title: "Technology Services and Consulting Company | Godigitify™",
+    title: "Technology Consulting, AI & Digital Engineering Services | Godigitify™",
     description:
-      "Godigitify™ is a premier technology services and consulting company delivering AI digital solutions, enterprise software development, and autonomous workflows.",
+      "Partner with Godigitify™ for enterprise technology consulting, autonomous AI workflows, digital transformation, and custom software engineering built for scale.",
     url: "https://godigitify.com",
     siteName: "Godigitify™",
     locale: "en_US",
@@ -86,15 +85,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Technology Services and Consulting Company.",
+        alt: "Godigitify™ — Technology Consulting, AI & Digital Engineering Services.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Technology Services and Consulting Company | Godigitify™",
+    title: "Technology Consulting, AI & Digital Engineering Services | Godigitify™",
     description:
-      "Godigitify™ is a premier technology services and consulting company delivering AI digital solutions, enterprise software development, and autonomous workflows.",
+      "Partner with Godigitify™ for enterprise technology consulting, autonomous AI workflows, digital transformation, and custom software engineering built for scale.",
     site: "@godigitify",
     creator: "@godigitify",
     images: ["/logo/GodigitifyColoredLogo.png"],
@@ -124,14 +123,17 @@ export const metadata: Metadata = {
 
 const jsonLdCorporation = {
   "@context": "https://schema.org",
-  "@type": "Corporation",
+  "@type": ["Organization", "Corporation"],
+  "@id": "https://godigitify.com/#organization",
   "name": "Godigitify™",
   "legalName": "Godigitify Technologies",
+  "alternateName": ["Godigitify", "Godigitify LLP", "Godigitify Consulting"],
   "slogan": "We Digitify Possibilities. Ideas Into Intelligent Growth.",
   "description":
-    "Godigitify™ is a technology services and consulting company that combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges.",
+    "Godigitify™ is a global technology consulting and digital engineering firm that combines artificial intelligence, software craftsmanship, and cloud architecture to build scalable systems for modern enterprises.",
   "url": "https://godigitify.com",
   "logo": "https://godigitify.com/logo/GodigitifyColoredLogo.png",
+  "image": "https://godigitify.com/logo/GodigitifyColoredLogo.png",
   "sameAs": [
     "https://www.linkedin.com/company/godigitifyofficial/posts/",
     "https://x.com/godigitify",
@@ -139,11 +141,53 @@ const jsonLdCorporation = {
     "https://youtube.com/@godigitify",
     "https://www.instagram.com/godigitify/"
   ],
+  "knowsAbout": [
+    "Artificial Intelligence",
+    "Autonomous AI Agents",
+    "Enterprise Software Engineering",
+    "Cloud Architecture & Modernization",
+    "Digital Transformation Consulting",
+    "Next.js & TypeScript Web Applications",
+    "Real-Time Data Pipelines & Analytics",
+    "Intelligent Process Automation",
+    "DevSecOps & Kubernetes Engineering"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Godigitify Enterprise Capabilities",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Enterprise Digital Solutions & AI Automation",
+          "url": "https://godigitify.com/solutions"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Digital Products Studio & Autonomous Platforms",
+          "url": "https://godigitify.com/products"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Enterprise Architecture & Technology Advisory",
+          "url": "https://godigitify.com/contact"
+        }
+      }
+    ]
+  },
   "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+1-800-GODIGIT",
     "contactType": "sales",
     "email": "hello@godigitify.com",
+    "areaServed": "Global",
     "availableLanguage": ["English"]
   }
 };

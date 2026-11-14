@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import { WhyGodigitifyClientContainer } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Why Choose Godigitify™ | Technology Consulting Advantage",
+  title: "Why Godigitify™ | Engineering Advantage & Enterprise ROI",
   description:
-    "Why choose Godigitify for technology consulting: Zero legacy bloat, autonomous agentic speed, high-precision engineering craftsmanship, and measurable ROI.",
+    "Why global enterprises choose Godigitify: Zero legacy overhead, autonomous AI velocity, obsessive software craftsmanship, and measurable business ROI.",
   keywords: [
+    "why choose Godigitify engineering advantage",
     "why choose Godigitify technology consulting",
     "technology consulting advantages",
     "AI agency vs traditional IT",
@@ -21,9 +22,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/why-godigitify",
   },
   openGraph: {
-    title: "Why Choose Godigitify™ | Technology Consulting Advantage",
+    title: "Why Godigitify™ | Engineering Advantage & Enterprise ROI",
     description:
-      "Why choose Godigitify for technology consulting: Zero legacy bloat, autonomous agentic speed, high-precision engineering craftsmanship, and measurable ROI.",
+      "Why global enterprises choose Godigitify: Zero legacy overhead, autonomous AI velocity, obsessive software craftsmanship, and measurable business ROI.",
     url: "https://godigitify.com/why-godigitify",
     type: "website",
     images: [
@@ -31,15 +32,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Why Choose Godigitify™ — Technology Consulting Advantage.",
+        alt: "Why Godigitify™ — Engineering Advantage & Enterprise ROI.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Why Choose Godigitify™ | Technology Consulting Advantage",
+    title: "Why Godigitify™ | Engineering Advantage & Enterprise ROI",
     description:
-      "Why choose Godigitify for technology consulting: Zero legacy bloat, autonomous agentic speed, high-precision engineering craftsmanship, and measurable ROI.",
+      "Why global enterprises choose Godigitify: Zero legacy overhead, autonomous AI velocity, obsessive software craftsmanship, and measurable business ROI.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -49,12 +50,12 @@ const jsonLdWhyGodigitify = {
   "@type": "WebPage",
   "@id": "https://godigitify.com/why-godigitify#webpage",
   "url": "https://godigitify.com/why-godigitify",
-  "name": "Why Choose Godigitify™ | Technology Consulting Advantage",
+  "name": "Why Godigitify™ | Engineering Advantage & Enterprise ROI",
   "description":
-    "Why choose Godigitify for technology consulting: Zero legacy bloat, autonomous agentic speed, high-precision engineering craftsmanship, and measurable ROI.",
+    "Why global enterprises choose Godigitify: Zero legacy overhead, autonomous AI velocity, obsessive software craftsmanship, and measurable business ROI.",
   "publisher": {
     "@type": "Corporation",
-    "@id": "https://godigitify.com/#corporation",
+    "@id": "https://godigitify.com/#organization",
     "name": "Godigitify™",
     "url": "https://godigitify.com"
   }

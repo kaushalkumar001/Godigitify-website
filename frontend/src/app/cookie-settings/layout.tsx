@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Godigitify Cookie Settings & Preferences | Godigitify™",
+  title: "Cookie Settings & Consent Preferences | Godigitify™",
   description:
-    "Manage your Godigitify cookie settings and consent preferences. Granular controls to customize performance, analytics, and functional tracking in real time.",
+    "Customize your cookie settings and tracking preferences on Godigitify™. Manage performance, analytics, and functional cookie consents in real time.",
   keywords: [
+    "cookie settings and consent preferences",
     "Godigitify cookie settings",
     "cookie policy",
     "cookie preferences",
@@ -18,9 +19,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/cookie-settings",
   },
   openGraph: {
-    title: "Godigitify Cookie Settings & Preferences | Godigitify™",
+    title: "Cookie Settings & Consent Preferences | Godigitify™",
     description:
-      "Manage your Godigitify cookie settings and consent preferences. Granular controls to customize performance, analytics, and functional tracking in real time.",
+      "Customize your cookie settings and tracking preferences on Godigitify™. Manage performance, analytics, and functional cookie consents in real time.",
     url: "https://godigitify.com/cookie-settings",
     type: "website",
     images: [
@@ -28,15 +29,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Cookie Settings and Preferences.",
+        alt: "Godigitify™ — Cookie Settings & Consent Preferences.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Godigitify Cookie Settings & Preferences | Godigitify™",
+    title: "Cookie Settings & Consent Preferences | Godigitify™",
     description:
-      "Manage your Godigitify cookie settings and consent preferences. Granular controls to customize performance, analytics, and functional tracking in real time.",
+      "Customize your cookie settings and tracking preferences on Godigitify™. Manage performance, analytics, and functional cookie consents in real time.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -46,12 +47,12 @@ const jsonLdCookieSettings = {
   "@type": "WebPage",
   "@id": "https://godigitify.com/cookie-settings#webpage",
   "url": "https://godigitify.com/cookie-settings",
-  "name": "Godigitify Cookie Settings & Preferences | Godigitify™",
+  "name": "Cookie Settings & Consent Preferences | Godigitify™",
   "description":
-    "Manage your Godigitify cookie settings and consent preferences. Granular controls to customize performance, analytics, and functional tracking in real time.",
+    "Customize your cookie settings and tracking preferences on Godigitify™. Manage performance, analytics, and functional cookie consents in real time.",
   "publisher": {
     "@type": "Corporation",
-    "@id": "https://godigitify.com/#corporation",
+    "@id": "https://godigitify.com/#organization",
     "name": "Godigitify™",
     "url": "https://godigitify.com"
   }
