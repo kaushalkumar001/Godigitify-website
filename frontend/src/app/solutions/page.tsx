@@ -3,33 +3,33 @@ import type { Metadata } from "next";
 import { SolutionsClientContainer } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Enterprise Digital Solutions, Cloud & AI Automation | Godigitify™",
+  title: "Enterprise Digital Solutions, Cloud & AI in Chandigarh, Mohali | Godigitify™",
   description:
-    "Transform operations with enterprise digital solutions, cloud modernization, and autonomous AI automation engineered by Godigitify's principal architects.",
+    "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify.",
   keywords: [
-    "enterprise digital solutions, cloud and AI automation",
-    "enterprise digital solutions and AI automation",
-    "data pipelines",
-    "cloud modernization",
+    "enterprise digital solutions in chandigarh",
+    "enterprise digital solutions in mohali",
+    "cloud and AI automation in chandigarh",
+    "cloud and AI automation in mohali",
+    "enterprise digital solutions, cloud and AI automation in chandigarh",
+    "enterprise digital solutions, cloud and AI automation in mohali",
+    "cloud modernization services in chandigarh",
+    "cloud modernization services in mohali",
+    "data pipeline engineering chandigarh",
+    "intelligent process automation mohali",
+    "autonomous agent development chandigarh mohali",
+    "Kubernetes DevOps consulting chandigarh",
+    "enterprise AI consulting mohali",
+    "custom software development company",
     "intelligent process automation",
-    "cyber trust architecture",
-    "autonomous agent development company",
-    "enterprise AI consulting services",
-    "autonomous workflow agents business",
-    "cognitive automation enterprise solutions",
-    "Kubernetes DevOps architecture consulting",
-    "real time data pipeline engineering",
-    "Snowflake data warehouse consulting",
-    "executive MIS dashboard development",
-    "AI ready data architecture company",
   ],
   alternates: {
     canonical: "https://godigitify.com/solutions",
   },
   openGraph: {
-    title: "Enterprise Digital Solutions, Cloud & AI Automation | Godigitify™",
+    title: "Enterprise Digital Solutions, Cloud & AI in Chandigarh, Mohali | Godigitify™",
     description:
-      "Transform operations with enterprise digital solutions, cloud modernization, and autonomous AI automation engineered by Godigitify's principal architects.",
+      "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify.",
     url: "https://godigitify.com/solutions",
     type: "website",
     images: [
@@ -37,15 +37,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Enterprise Digital Solutions, Cloud & AI Automation.",
+        alt: "Godigitify™ — Enterprise Digital Solutions, Cloud & AI Automation in Chandigarh & Mohali.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Enterprise Digital Solutions, Cloud & AI Automation | Godigitify™",
+    title: "Enterprise Digital Solutions, Cloud & AI in Chandigarh, Mohali | Godigitify™",
     description:
-      "Transform operations with enterprise digital solutions, cloud modernization, and autonomous AI automation engineered by Godigitify's principal architects.",
+      "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -57,23 +57,23 @@ const jsonLdSolutions = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/solutions#webpage",
       "url": "https://godigitify.com/solutions",
-      "name": "Enterprise Digital Solutions, Cloud & AI Automation | Godigitify™",
+      "name": "Enterprise Digital Solutions, Cloud & AI in Chandigarh, Mohali | Godigitify™",
       "description":
-        "Transform operations with enterprise digital solutions, cloud modernization, and autonomous AI automation engineered by Godigitify's principal architects."
+        "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify."
     },
     {
       "@type": "Service",
       "@id": "https://godigitify.com/solutions#service-ai-automation",
-      "name": "Autonomous AI & Intelligent Process Automation Consulting",
+      "name": "Enterprise Digital Solutions & AI Automation",
       "provider": {
         "@type": "Corporation",
         "name": "Godigitify™",
         "url": "https://godigitify.com"
       },
-      "serviceType": "Artificial Intelligence Consulting & Custom Software Engineering",
+      "serviceType": "Cloud Modernization, Data Engineering & Autonomous AI Systems",
       "description":
-        "Enterprise-grade autonomous LLM agent systems, data pipeline modernizations, and cloud native architectures designed for Fortune 500 and high-growth innovators.",
-      "areaServed": "Global"
+        "Enterprise-grade digital solutions, cloud modernization, data pipelines, and AI automation for businesses in Chandigarh, Mohali, and global enterprises.",
+      "areaServed": ["Chandigarh", "Mohali", "Panchkula", "Zirakpur", "India", "Global"]
     },
     {
       "@type": "TechnicalService",
@@ -87,7 +87,7 @@ const jsonLdSolutions = {
       "serviceType": "Cloud Native Architecture & Data Engineering",
       "description":
         "End-to-end real-time data streaming pipelines, zero-downtime Kubernetes deployments, and enterprise security compliance.",
-      "areaServed": "Global"
+      "areaServed": ["Chandigarh", "Mohali", "Panchkula", "Zirakpur", "India", "Global"]
     }
   ]
 };

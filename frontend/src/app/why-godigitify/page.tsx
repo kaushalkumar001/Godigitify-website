@@ -3,28 +3,29 @@ import type { Metadata } from "next";
 import { WhyGodigitifyClientContainer } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Why Godigitify™ | Engineering Advantage & Enterprise ROI",
+  title: "Why Godigitify™ | Top IT & AI Consulting in Chandigarh, Mohali",
   description:
-    "Why global enterprises choose Godigitify: Zero legacy overhead, autonomous AI velocity, obsessive software craftsmanship, and measurable business ROI.",
+    "Why enterprises choose Godigitify in Chandigarh & Mohali: AI-native velocity, modern software craftsmanship, zero legacy drag, and measurable business ROI.",
   keywords: [
+    "best IT company in chandigarh",
+    "best IT company in mohali",
+    "top software consulting firm chandigarh",
+    "why choose Godigitify chandigarh mohali",
+    "AI agency vs traditional IT chandigarh",
+    "enterprise software craftsmanship mohali",
     "why choose Godigitify engineering advantage",
     "why choose Godigitify technology consulting",
     "technology consulting advantages",
-    "AI agency vs traditional IT",
-    "enterprise engineering benefits",
-    "Why Godigitify",
-    "engineering advantage",
     "digital transformation partner",
-    "technology consulting company",
     "zero legacy bloat",
   ],
   alternates: {
     canonical: "https://godigitify.com/why-godigitify",
   },
   openGraph: {
-    title: "Why Godigitify™ | Engineering Advantage & Enterprise ROI",
+    title: "Why Godigitify™ | Top IT & AI Consulting in Chandigarh, Mohali",
     description:
-      "Why global enterprises choose Godigitify: Zero legacy overhead, autonomous AI velocity, obsessive software craftsmanship, and measurable business ROI.",
+      "Why enterprises choose Godigitify in Chandigarh & Mohali: AI-native velocity, modern software craftsmanship, zero legacy drag, and measurable business ROI.",
     url: "https://godigitify.com/why-godigitify",
     type: "website",
     images: [
@@ -32,15 +33,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Why Godigitify™ — Engineering Advantage & Enterprise ROI.",
+        alt: "Why Godigitify™ — Top IT & AI Consulting in Chandigarh & Mohali.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Why Godigitify™ | Engineering Advantage & Enterprise ROI",
+    title: "Why Godigitify™ | Top IT & AI Consulting in Chandigarh, Mohali",
     description:
-      "Why global enterprises choose Godigitify: Zero legacy overhead, autonomous AI velocity, obsessive software craftsmanship, and measurable business ROI.",
+      "Why enterprises choose Godigitify in Chandigarh & Mohali: AI-native velocity, modern software craftsmanship, zero legacy drag, and measurable business ROI.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -50,9 +51,9 @@ const jsonLdWhyGodigitify = {
   "@type": "WebPage",
   "@id": "https://godigitify.com/why-godigitify#webpage",
   "url": "https://godigitify.com/why-godigitify",
-  "name": "Why Godigitify™ | Engineering Advantage & Enterprise ROI",
+  "name": "Why Godigitify™ | Top IT & AI Consulting in Chandigarh, Mohali",
   "description":
-    "Why global enterprises choose Godigitify: Zero legacy overhead, autonomous AI velocity, obsessive software craftsmanship, and measurable business ROI.",
+    "Why enterprises choose Godigitify in Chandigarh & Mohali: AI-native velocity, modern software craftsmanship, zero legacy drag, and measurable business ROI.",
   "publisher": {
     "@type": "Corporation",
     "@id": "https://godigitify.com/#organization",

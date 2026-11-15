@@ -8,16 +8,19 @@ import ReviewSection from "../_components/ReviewSection";
 import ProductsCTA from "../products/_components/ProductsCTA";
 
 export const metadata: Metadata = {
-  title: "About Godigitify™ | Technology Consulting & Engineering Leadership",
+  title: "About Godigitify™ | Tech Consulting & AI Leadership in Chandigarh, Mohali",
   description:
-    "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our leadership and explore our philosophy of precision, craftsmanship, and AI excellence.",
+    "Discover Godigitify™: premier technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
   keywords: [
-    "technology consulting and engineering leadership",
-    "enterprise technology consulting firm",
-    "software engineering leadership",
+    "technology consulting in chandigarh",
+    "technology consulting in mohali",
+    "IT consulting company in chandigarh",
+    "top IT companies in mohali",
+    "software engineering leadership chandigarh",
+    "AI consulting architects mohali",
+    "about Godigitify chandigarh",
+    "enterprise technology consulting firm chandigarh mohali",
     "tech innovation partners",
-    "AI consulting architects",
-    "about Godigitify",
     "custom enterprise software studio",
     "digital strategy leaders",
   ],
@@ -25,9 +28,9 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/about",
   },
   openGraph: {
-    title: "About Godigitify™ | Technology Consulting & Engineering Leadership",
+    title: "About Godigitify™ | Tech Consulting & AI Leadership in Chandigarh, Mohali",
     description:
-      "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our leadership and explore our philosophy of precision, craftsmanship, and AI excellence.",
+      "Discover Godigitify™: premier technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
     url: "https://godigitify.com/about",
     type: "website",
     images: [
@@ -35,15 +38,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "About Godigitify™ — Technology Consulting & Engineering Leadership.",
+        alt: "About Godigitify™ — Tech Consulting & AI Leadership in Chandigarh & Mohali.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Godigitify™ | Technology Consulting & Engineering Leadership",
+    title: "About Godigitify™ | Tech Consulting & AI Leadership in Chandigarh, Mohali",
     description:
-      "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our leadership and explore our philosophy of precision, craftsmanship, and AI excellence.",
+      "Discover Godigitify™: premier technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -55,9 +58,9 @@ const jsonLdAbout = {
       "@type": "AboutPage",
       "@id": "https://godigitify.com/about#aboutpage",
       "url": "https://godigitify.com/about",
-      "name": "About Godigitify™ | Technology Consulting & Engineering Leadership",
+      "name": "About Godigitify™ | Tech Consulting & AI Leadership in Chandigarh, Mohali",
       "description":
-        "Discover how Godigitify™ engineers tomorrow's digital capabilities. Meet our leadership and explore our philosophy of precision, craftsmanship, and AI excellence.",
+        "Discover Godigitify™: premier technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
       "isPartOf": {
         "@type": "WebSite",
         "@id": "https://godigitify.com/#website",

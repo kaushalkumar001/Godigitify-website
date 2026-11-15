@@ -1,30 +1,28 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Technology Insights, Enterprise AI Research & Publications | Godigitify™",
+  title: "Technology Insights & AI Research | Godigitify™ Chandigarh, India",
   description:
-    "Access architectural blueprints, peer-reviewed AI whitepapers, and engineering teardowns published by Godigitify's principal enterprise research group.",
+    "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh, India.",
   keywords: [
+    "enterprise AI research chandigarh",
+    "technology insights blog india",
+    "software engineering whitepapers chandigarh",
+    "AI tech trends mohali",
+    "cloud architecture blueprints chandigarh",
     "technology insights and enterprise AI research",
     "AI and technology insights",
     "autonomous multi-agent frameworks",
     "enterprise LLM research",
-    "cloud modern trends",
-    "data architecture whitepaper",
     "multi agent AI frameworks for enterprise",
-    "replace legacy RPA with AI automation",
-    "engineering insights research",
-    "AI whitepapers",
-    "enterprise architecture blueprints",
-    "tech publications",
   ],
   alternates: {
     canonical: "https://godigitify.com/insights",
   },
   openGraph: {
-    title: "Technology Insights, Enterprise AI Research & Publications | Godigitify™",
+    title: "Technology Insights & AI Research | Godigitify™ Chandigarh, India",
     description:
-      "Access architectural blueprints, peer-reviewed AI whitepapers, and engineering teardowns published by Godigitify's principal enterprise research group.",
+      "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh, India.",
     url: "https://godigitify.com/insights",
     type: "website",
     images: [
@@ -32,15 +30,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Technology Insights, Enterprise AI Research & Publications.",
+        alt: "Godigitify™ — Technology Insights & AI Research in Chandigarh, India.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Technology Insights, Enterprise AI Research & Publications | Godigitify™",
+    title: "Technology Insights & AI Research | Godigitify™ Chandigarh, India",
     description:
-      "Access architectural blueprints, peer-reviewed AI whitepapers, and engineering teardowns published by Godigitify's principal enterprise research group.",
+      "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh, India.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -52,9 +50,9 @@ const jsonLdInsights = {
       "@type": "CollectionPage",
       "@id": "https://godigitify.com/insights#collectionpage",
       "url": "https://godigitify.com/insights",
-      "name": "Technology Insights, Enterprise AI Research & Publications | Godigitify™",
+      "name": "Technology Insights & AI Research | Godigitify™ Chandigarh, India",
       "description":
-        "Access architectural blueprints, peer-reviewed AI whitepapers, and engineering teardowns published by Godigitify's principal enterprise research group."
+        "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh, India."
     },
     {
       "@type": "Blog",

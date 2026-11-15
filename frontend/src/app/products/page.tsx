@@ -3,33 +3,36 @@ import type { Metadata } from "next";
 import ServicesClientContainer from "./_components/ServicesClientContainer";
 
 export const metadata: Metadata = {
-  title: "Digital Products Studio & AI Web Platforms | Godigitify™",
+  title: "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali | Godigitify™",
   description:
-    "Accelerate scale with Godigitify's digital products studio, AI website generators, e-commerce engines, and high-performance cloud software platforms.",
+    "Accelerate scale with Godigitify: top digital products studio and AI web platforms in Chandigarh & Mohali. Modern Next.js apps, SaaS & custom cloud software.",
   keywords: [
-    "digital products studio and AI web platforms",
-    "AI website builder and digital products",
-    "digital product engineering",
-    "SaaS studio platform",
-    "website generator AI",
-    "custom software tools",
+    "digital products studio and AI web platforms in chandigarh",
+    "digital products studio and AI web platforms in mohali",
+    "digital products studio in chandigarh",
+    "digital products studio in mohali",
+    "AI web platforms in chandigarh",
+    "AI web platforms in mohali",
+    "AI website builder in chandigarh",
+    "AI website builder in mohali",
+    "web development company in chandigarh",
+    "web development company in mohali",
+    "custom software development company in chandigarh",
+    "custom software development company in mohali",
+    "Next.js web development agency chandigarh",
+    "SaaS product studio mohali",
+    "digital product engineering chandigarh mohali",
     "custom software development company",
-    "full stack typescript engineering agency",
-    "enterprise Next.js application development",
     "cloud application modernization consulting",
     "AI website builder studio",
-    "digital brand engineering agency",
-    "Next.js 16 high performance web developers",
-    "custom LLM integration agency",
-    "intelligent process automation services",
   ],
   alternates: {
     canonical: "https://godigitify.com/products",
   },
   openGraph: {
-    title: "Digital Products Studio & AI Web Platforms | Godigitify™",
+    title: "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali | Godigitify™",
     description:
-      "Accelerate scale with Godigitify's digital products studio, AI website generators, e-commerce engines, and high-performance cloud software platforms.",
+      "Accelerate scale with Godigitify: top digital products studio and AI web platforms in Chandigarh & Mohali. Modern Next.js apps, SaaS & custom cloud software.",
     url: "https://godigitify.com/products",
     type: "website",
     images: [
@@ -37,15 +40,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Digital Products Studio & AI Web Platforms.",
+        alt: "Godigitify™ — Digital Products Studio & AI Web Platforms in Chandigarh & Mohali.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Products Studio & AI Web Platforms | Godigitify™",
+    title: "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali | Godigitify™",
     description:
-      "Accelerate scale with Godigitify's digital products studio, AI website generators, e-commerce engines, and high-performance cloud software platforms.",
+      "Accelerate scale with Godigitify: top digital products studio and AI web platforms in Chandigarh & Mohali. Modern Next.js apps, SaaS & custom cloud software.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -57,9 +60,9 @@ const jsonLdProducts = {
       "@type": "CollectionPage",
       "@id": "https://godigitify.com/products#collectionpage",
       "url": "https://godigitify.com/products",
-      "name": "Digital Products Studio & AI Web Platforms | Godigitify™",
+      "name": "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali | Godigitify™",
       "description":
-        "Accelerate scale with Godigitify's digital products studio, AI website generators, e-commerce engines, and high-performance cloud software platforms."
+        "Accelerate scale with Godigitify: top digital products studio and AI web platforms in Chandigarh & Mohali. Modern Next.js apps, SaaS & custom cloud software."
     },
     {
       "@type": "SoftwareApplication",
@@ -78,7 +81,7 @@ const jsonLdProducts = {
     {
       "@type": "Service",
       "@id": "https://godigitify.com/products#service-ai",
-      "name": "Autonomous AI & Intelligent Process Automation Consulting",
+      "name": "Digital Products Studio & AI Web Platforms Consulting",
       "provider": {
         "@type": "Corporation",
         "name": "Godigitify™",
@@ -86,8 +89,8 @@ const jsonLdProducts = {
       },
       "serviceType": "Artificial Intelligence Consulting & Custom Software Engineering",
       "description":
-        "Enterprise-grade autonomous LLM agent systems, data pipeline modernizations, and cloud native architectures designed for Fortune 500 and high-growth innovators.",
-      "areaServed": "Global"
+        "Enterprise-grade digital products studio and AI web platforms in Chandigarh, Mohali & global markets. Next.js applications, SaaS architectures, and autonomous AI systems.",
+      "areaServed": ["Chandigarh", "Mohali", "Panchkula", "Zirakpur", "India", "Global"]
     }
   ]
 };
