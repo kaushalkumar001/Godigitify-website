@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Technology Insights & AI Research | Godigitify™ Chandigarh, India",
+  title: "Technology Insights & AI Research | Godigitify™ Chandigarh",
   description:
     "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh, India.",
   keywords: [
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/insights",
   },
   openGraph: {
-    title: "Technology Insights & AI Research | Godigitify™ Chandigarh, India",
+    title: "Technology Insights & AI Research | Godigitify™ Chandigarh",
     description:
       "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh, India.",
     url: "https://godigitify.com/insights",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Technology Insights & AI Research | Godigitify™ Chandigarh, India",
+    title: "Technology Insights & AI Research | Godigitify™ Chandigarh",
     description:
       "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh, India.",
     images: ["/logo/GodigitifyColoredLogo.png"],
@@ -50,9 +50,27 @@ const jsonLdInsights = {
       "@type": "CollectionPage",
       "@id": "https://godigitify.com/insights#collectionpage",
       "url": "https://godigitify.com/insights",
-      "name": "Technology Insights & AI Research | Godigitify™ Chandigarh, India",
+      "name": "Technology Insights & AI Research | Godigitify™ Chandigarh",
       "description":
         "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh, India."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://godigitify.com/insights#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://godigitify.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://godigitify.com/insights"
+        }
+      ]
     },
     {
       "@type": "Blog",

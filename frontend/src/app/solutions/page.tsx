@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SolutionsClientContainer } from "./_components";
 
 export const metadata: Metadata = {
-  title: "Enterprise Digital Solutions, Cloud & AI in Chandigarh, Mohali | Godigitify™",
+  title: "Enterprise Digital Solutions, Cloud & AI | Chandigarh, Mohali",
   description:
     "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify.",
   keywords: [
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/solutions",
   },
   openGraph: {
-    title: "Enterprise Digital Solutions, Cloud & AI in Chandigarh, Mohali | Godigitify™",
+    title: "Enterprise Digital Solutions, Cloud & AI | Chandigarh, Mohali",
     description:
       "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify.",
     url: "https://godigitify.com/solutions",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Enterprise Digital Solutions, Cloud & AI in Chandigarh, Mohali | Godigitify™",
+    title: "Enterprise Digital Solutions, Cloud & AI | Chandigarh, Mohali",
     description:
       "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify.",
     images: ["/logo/GodigitifyColoredLogo.png"],
@@ -57,9 +57,27 @@ const jsonLdSolutions = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/solutions#webpage",
       "url": "https://godigitify.com/solutions",
-      "name": "Enterprise Digital Solutions, Cloud & AI in Chandigarh, Mohali | Godigitify™",
+      "name": "Enterprise Digital Solutions, Cloud & AI | Chandigarh, Mohali",
       "description":
         "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://godigitify.com/solutions#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://godigitify.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Solutions",
+          "item": "https://godigitify.com/solutions"
+        }
+      ]
     },
     {
       "@type": "Service",

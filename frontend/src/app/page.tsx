@@ -83,6 +83,9 @@ const jsonLdHome = {
       "name": "Godigitify™ Technology Consulting & Digital Engineering",
       "url": "https://godigitify.com",
       "logo": "https://godigitify.com/logo/GodigitifyColoredLogo.png",
+      "image": "https://godigitify.com/logo/GodigitifyColoredLogo.png",
+      "priceRange": "$$$$",
+      "openingHours": "Mo-Fr 09:00-18:00",
       "parentOrganization": {
         "@type": "Corporation",
         "@id": "https://godigitify.com/#organization"

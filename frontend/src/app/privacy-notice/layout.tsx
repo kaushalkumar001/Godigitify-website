@@ -44,18 +44,40 @@ export const metadata: Metadata = {
 
 const jsonLdPrivacy = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://godigitify.com/privacy-notice#webpage",
-  "url": "https://godigitify.com/privacy-notice",
-  "name": "Privacy Notice & India DPDP Data Policy | Godigitify™ Legal",
-  "description":
-    "Official Godigitify privacy notice and global data policy. Learn how we safeguard data in compliance with India DPDP, GDPR, CCPA and international standards.",
-  "publisher": {
-    "@type": "Corporation",
-    "@id": "https://godigitify.com/#organization",
-    "name": "Godigitify™",
-    "url": "https://godigitify.com"
-  }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://godigitify.com/privacy-notice#webpage",
+      "url": "https://godigitify.com/privacy-notice",
+      "name": "Privacy Notice & India DPDP Data Policy | Godigitify™ Legal",
+      "description":
+        "Official Godigitify privacy notice and global data policy. Learn how we safeguard data in compliance with India DPDP, GDPR, CCPA and international standards.",
+      "publisher": {
+        "@type": "Corporation",
+        "@id": "https://godigitify.com/#organization",
+        "name": "Godigitify™",
+        "url": "https://godigitify.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://godigitify.com/privacy-notice#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://godigitify.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy Notice",
+          "item": "https://godigitify.com/privacy-notice"
+        }
+      ]
+    }
+  ]
 };
 
 export default function PrivacyNoticeLayout({

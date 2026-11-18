@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Careers at Godigitify™ | Software & AI Jobs in Chandigarh, Mohali",
+  title: "Careers at Godigitify™ | AI & Tech Jobs in Chandigarh, Mohali",
   description:
     "Explore software engineering, full stack, and AI careers at Godigitify™ in Chandigarh, Mohali & remote. Build autonomous AI platforms and modern web apps.",
   keywords: [
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/careers",
   },
   openGraph: {
-    title: "Careers at Godigitify™ | Software & AI Jobs in Chandigarh, Mohali",
+    title: "Careers at Godigitify™ | AI & Tech Jobs in Chandigarh, Mohali",
     description:
       "Explore software engineering, full stack, and AI careers at Godigitify™ in Chandigarh, Mohali & remote. Build autonomous AI platforms and modern web apps.",
     url: "https://godigitify.com/careers",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Careers at Godigitify™ | Software & AI Jobs in Chandigarh, Mohali",
+    title: "Careers at Godigitify™ | AI & Tech Jobs in Chandigarh, Mohali",
     description:
       "Explore software engineering, full stack, and AI careers at Godigitify™ in Chandigarh, Mohali & remote. Build autonomous AI platforms and modern web apps.",
     images: ["/logo/GodigitifyColoredLogo.png"],
@@ -53,9 +53,27 @@ const jsonLdCareers = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/careers#webpage",
       "url": "https://godigitify.com/careers",
-      "name": "Careers at Godigitify™ | Software & AI Jobs in Chandigarh, Mohali",
+      "name": "Careers at Godigitify™ | AI & Tech Jobs in Chandigarh, Mohali",
       "description":
         "Explore software engineering, full stack, and AI careers at Godigitify™ in Chandigarh, Mohali & remote. Build autonomous AI platforms and modern web apps."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://godigitify.com/careers#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://godigitify.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://godigitify.com/careers"
+        }
+      ]
     },
     {
       "@type": "JobPosting",
@@ -64,6 +82,7 @@ const jsonLdCareers = {
       "description":
         "Architect and deploy LLM agents, vector retrieval pipelines, and high-scale Next.js applications serving global enterprise clients.",
       "datePosted": "2026-10-15",
+      "validThrough": "2027-12-31T23:59:59Z",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
         "@type": "Organization",
@@ -79,7 +98,21 @@ const jsonLdCareers = {
           "addressCountry": "IN"
         }
       },
-      "jobLocationType": "TELECOMMUTE"
+      "jobLocationType": "TELECOMMUTE",
+      "applicantLocationRequirements": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "INR",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 1500000,
+          "maxValue": 3500000,
+          "unitText": "YEAR"
+        }
+      }
     },
     {
       "@type": "JobPosting",
@@ -88,6 +121,7 @@ const jsonLdCareers = {
       "description":
         "Lead multi-cloud infrastructure strategy across AWS/GCP, Kubernetes clusters, and automated Terraform workflows.",
       "datePosted": "2026-10-15",
+      "validThrough": "2027-12-31T23:59:59Z",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
         "@type": "Organization",
@@ -103,7 +137,21 @@ const jsonLdCareers = {
           "addressCountry": "IN"
         }
       },
-      "jobLocationType": "TELECOMMUTE"
+      "jobLocationType": "TELECOMMUTE",
+      "applicantLocationRequirements": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "INR",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 1400000,
+          "maxValue": 3000000,
+          "unitText": "YEAR"
+        }
+      }
     },
     {
       "@type": "JobPosting",
@@ -112,6 +160,7 @@ const jsonLdCareers = {
       "description":
         "Craft world-class digital aesthetics, interaction frameworks, and component design tokens for enterprise applications.",
       "datePosted": "2026-10-15",
+      "validThrough": "2027-12-31T23:59:59Z",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
         "@type": "Organization",
@@ -127,7 +176,21 @@ const jsonLdCareers = {
           "addressCountry": "IN"
         }
       },
-      "jobLocationType": "TELECOMMUTE"
+      "jobLocationType": "TELECOMMUTE",
+      "applicantLocationRequirements": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "INR",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 1200000,
+          "maxValue": 2600000,
+          "unitText": "YEAR"
+        }
+      }
     }
   ]
 };

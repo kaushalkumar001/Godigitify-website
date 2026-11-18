@@ -45,18 +45,40 @@ export const metadata: Metadata = {
 
 const jsonLdCookie = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://godigitify.com/cookie-notice#webpage",
-  "url": "https://godigitify.com/cookie-notice",
-  "name": "Cookie Notice & Tracking Policy | Godigitify™ Legal",
-  "description":
-    "Learn how Godigitify utilizes cookies and tracking technologies to optimize performance and security, complete with comprehensive user consent controls.",
-  "publisher": {
-    "@type": "Corporation",
-    "@id": "https://godigitify.com/#organization",
-    "name": "Godigitify™",
-    "url": "https://godigitify.com"
-  }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://godigitify.com/cookie-notice#webpage",
+      "url": "https://godigitify.com/cookie-notice",
+      "name": "Cookie Notice & Tracking Policy | Godigitify™ Legal",
+      "description":
+        "Learn how Godigitify utilizes cookies and tracking technologies to optimize performance and security, complete with comprehensive user consent controls.",
+      "publisher": {
+        "@type": "Corporation",
+        "@id": "https://godigitify.com/#organization",
+        "name": "Godigitify™",
+        "url": "https://godigitify.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://godigitify.com/cookie-notice#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://godigitify.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cookie Notice",
+          "item": "https://godigitify.com/cookie-notice"
+        }
+      ]
+    }
+  ]
 };
 
 export default function CookieNoticeLayout({

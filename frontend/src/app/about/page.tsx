@@ -8,7 +8,7 @@ import ReviewSection from "../_components/ReviewSection";
 import ProductsCTA from "../products/_components/ProductsCTA";
 
 export const metadata: Metadata = {
-  title: "About Godigitify™ | Tech Consulting & AI Leadership in Chandigarh, Mohali",
+  title: "About Godigitify™ | Tech Consulting & AI in Chandigarh, Mohali",
   description:
     "Discover Godigitify™: premier technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
   keywords: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/about",
   },
   openGraph: {
-    title: "About Godigitify™ | Tech Consulting & AI Leadership in Chandigarh, Mohali",
+    title: "About Godigitify™ | Tech Consulting & AI in Chandigarh, Mohali",
     description:
       "Discover Godigitify™: premier technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
     url: "https://godigitify.com/about",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Godigitify™ | Tech Consulting & AI Leadership in Chandigarh, Mohali",
+    title: "About Godigitify™ | Tech Consulting & AI in Chandigarh, Mohali",
     description:
       "Discover Godigitify™: premier technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
     images: ["/logo/GodigitifyColoredLogo.png"],
@@ -58,7 +58,7 @@ const jsonLdAbout = {
       "@type": "AboutPage",
       "@id": "https://godigitify.com/about#aboutpage",
       "url": "https://godigitify.com/about",
-      "name": "About Godigitify™ | Tech Consulting & AI Leadership in Chandigarh, Mohali",
+      "name": "About Godigitify™ | Tech Consulting & AI in Chandigarh, Mohali",
       "description":
         "Discover Godigitify™: premier technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
       "isPartOf": {
@@ -67,6 +67,24 @@ const jsonLdAbout = {
         "name": "Godigitify™",
         "url": "https://godigitify.com"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://godigitify.com/about#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://godigitify.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About Us",
+          "item": "https://godigitify.com/about"
+        }
+      ]
     },
     {
       "@type": "Person",

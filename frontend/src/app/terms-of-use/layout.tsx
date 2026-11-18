@@ -45,18 +45,40 @@ export const metadata: Metadata = {
 
 const jsonLdTerms = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://godigitify.com/terms-of-use#webpage",
-  "url": "https://godigitify.com/terms-of-use",
-  "name": "Terms of Use & Master Services Agreement | Godigitify™ Legal",
-  "description":
-    "Official Godigitify terms of use and master services agreement governing enterprise consulting engagements, digital platforms, and software licensing.",
-  "publisher": {
-    "@type": "Corporation",
-    "@id": "https://godigitify.com/#organization",
-    "name": "Godigitify™",
-    "url": "https://godigitify.com"
-  }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://godigitify.com/terms-of-use#webpage",
+      "url": "https://godigitify.com/terms-of-use",
+      "name": "Terms of Use & Master Services Agreement | Godigitify™ Legal",
+      "description":
+        "Official Godigitify terms of use and master services agreement governing enterprise consulting engagements, digital platforms, and software licensing.",
+      "publisher": {
+        "@type": "Corporation",
+        "@id": "https://godigitify.com/#organization",
+        "name": "Godigitify™",
+        "url": "https://godigitify.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://godigitify.com/terms-of-use#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://godigitify.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Terms of Use",
+          "item": "https://godigitify.com/terms-of-use"
+        }
+      ]
+    }
+  ]
 };
 
 export default function TermsOfUseLayout({

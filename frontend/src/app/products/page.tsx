@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import ServicesClientContainer from "./_components/ServicesClientContainer";
 
 export const metadata: Metadata = {
-  title: "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali | Godigitify™",
+  title: "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali",
   description:
     "Accelerate scale with Godigitify: top digital products studio and AI web platforms in Chandigarh & Mohali. Modern Next.js apps, SaaS & custom cloud software.",
   keywords: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     canonical: "https://godigitify.com/products",
   },
   openGraph: {
-    title: "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali | Godigitify™",
+    title: "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali",
     description:
       "Accelerate scale with Godigitify: top digital products studio and AI web platforms in Chandigarh & Mohali. Modern Next.js apps, SaaS & custom cloud software.",
     url: "https://godigitify.com/products",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali | Godigitify™",
+    title: "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali",
     description:
       "Accelerate scale with Godigitify: top digital products studio and AI web platforms in Chandigarh & Mohali. Modern Next.js apps, SaaS & custom cloud software.",
     images: ["/logo/GodigitifyColoredLogo.png"],
@@ -60,9 +60,27 @@ const jsonLdProducts = {
       "@type": "CollectionPage",
       "@id": "https://godigitify.com/products#collectionpage",
       "url": "https://godigitify.com/products",
-      "name": "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali | Godigitify™",
+      "name": "Digital Products Studio & AI Web Platforms in Chandigarh, Mohali",
       "description":
         "Accelerate scale with Godigitify: top digital products studio and AI web platforms in Chandigarh & Mohali. Modern Next.js apps, SaaS & custom cloud software."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://godigitify.com/products#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://godigitify.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Products",
+          "item": "https://godigitify.com/products"
+        }
+      ]
     },
     {
       "@type": "SoftwareApplication",

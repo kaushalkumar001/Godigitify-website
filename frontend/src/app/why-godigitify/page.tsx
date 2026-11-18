@@ -48,18 +48,40 @@ export const metadata: Metadata = {
 
 const jsonLdWhyGodigitify = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://godigitify.com/why-godigitify#webpage",
-  "url": "https://godigitify.com/why-godigitify",
-  "name": "Why Godigitify™ | Top IT & AI Consulting in Chandigarh, Mohali",
-  "description":
-    "Why enterprises choose Godigitify in Chandigarh & Mohali: AI-native velocity, modern software craftsmanship, zero legacy drag, and measurable business ROI.",
-  "publisher": {
-    "@type": "Corporation",
-    "@id": "https://godigitify.com/#organization",
-    "name": "Godigitify™",
-    "url": "https://godigitify.com"
-  }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://godigitify.com/why-godigitify#webpage",
+      "url": "https://godigitify.com/why-godigitify",
+      "name": "Why Godigitify™ | Top IT & AI Consulting in Chandigarh, Mohali",
+      "description":
+        "Why enterprises choose Godigitify in Chandigarh & Mohali: AI-native velocity, modern software craftsmanship, zero legacy drag, and measurable business ROI.",
+      "publisher": {
+        "@type": "Corporation",
+        "@id": "https://godigitify.com/#organization",
+        "name": "Godigitify™",
+        "url": "https://godigitify.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://godigitify.com/why-godigitify#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://godigitify.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Why Godigitify",
+          "item": "https://godigitify.com/why-godigitify"
+        }
+      ]
+    }
+  ]
 };
 
 export default function WhyGodigitifyPage() {
