@@ -11,29 +11,26 @@ function TypewriterHeroText({ text }: { text: string }) {
   const { isLoaderComplete } = useLoader();
   const ref = useRef<HTMLHeadingElement>(null);
   const isInView = useInView(ref, { once: false, amount: 0.3 });
-  const [displayedCount, setDisplayedCount] = useState(text.length);
-  const [hasStartedClientAnimation, setHasStartedClientAnimation] = useState(false);
+  const [displayedCount, setDisplayedCount] = useState(0);
 
   useEffect(() => {
     if (!isInView || !isLoaderComplete) {
+      setDisplayedCount(0);
       return;
     }
 
-    if (!hasStartedClientAnimation) {
-      setHasStartedClientAnimation(true);
-      setDisplayedCount(0);
-      let index = 0;
-      const timer = setInterval(() => {
-        index += 1;
-        setDisplayedCount(index);
-        if (index >= text.length) {
-          clearInterval(timer);
-        }
-      }, 28);
+    setDisplayedCount(0);
+    let index = 0;
+    const timer = setInterval(() => {
+      index += 1;
+      setDisplayedCount(index);
+      if (index >= text.length) {
+        clearInterval(timer);
+      }
+    }, 28);
 
-      return () => clearInterval(timer);
-    }
-  }, [isInView, isLoaderComplete, text, hasStartedClientAnimation]);
+    return () => clearInterval(timer);
+  }, [isInView, isLoaderComplete, text]);
 
   return (
     <h1
@@ -41,11 +38,9 @@ function TypewriterHeroText({ text }: { text: string }) {
       className="text-3xl sm:text-4xl lg:text-[40px] font-medium tracking-tight text-neutral-900 leading-[1.08] max-w-7xl"
     >
       <span>{text.slice(0, displayedCount)}</span>
-      {displayedCount < text.length && (
-        <span className="opacity-0 select-none pointer-events-none" aria-hidden="true">
-          {text.slice(displayedCount)}
-        </span>
-      )}
+      <span className="opacity-0 select-none pointer-events-none" aria-hidden="true">
+        {text.slice(displayedCount)}
+      </span>
     </h1>
   );
 }

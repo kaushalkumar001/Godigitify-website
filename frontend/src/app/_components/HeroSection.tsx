@@ -359,9 +359,9 @@ export default function HeroSection() {
               Ideas Into Intelligent Growth.
             </h1>
 
-            <h2 className="mt-6 max-w-[900px] text-[15px] font-normal leading-[1.45] tracking-[-0.2px] text-gray-700 sm:text-[17px] lg:mt-6 lg:text-[18px]">
-              Godigitify™ is a technology services and consulting company that combines AI, innovation, and engineering to deliver smart digital solutions for complex business challenges.
-            </h2>
+            <p className="mt-6 max-w-[900px] text-[15px] leading-[1.45] tracking-[-0.2px] text-gray-700 sm:text-[17px] lg:mt-6 lg:text-[18px]">
+              Godigitify™ turns ideas into intelligent, secure, and scalable digital solutions that help businesses grow smarter and move faster.
+            </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 lg:mt-7">
               <Link
