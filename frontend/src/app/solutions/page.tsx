@@ -1,51 +1,56 @@
 import React from "react";
 import type { Metadata } from "next";
 import { SolutionsClientContainer } from "./_components";
+import {
+  AREA_SERVED_ENTITIES,
+  GEO_META_TAGS,
+  ORG_ID,
+  SITE_URL,
+  TRICITY_SERVICE_AREA,
+  WEBSITE_ID,
+  buildLanguageAlternates,
+} from "../../lib/seo-geo";
+import { SOLUTIONS_GEO_KEYWORDS } from "../../lib/seo-keywords-chandigarh";
 
 export const metadata: Metadata = {
-  title: "Enterprise Digital Solutions, Cloud & AI | Chandigarh, Mohali",
+  title: "Enterprise Digital Solutions, Cloud & AI | Godigitify™",
   description:
-    "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify.",
+    "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation engineered by Godigitify™ in Chandigarh & Mohali.",
   keywords: [
-    "enterprise digital solutions in chandigarh",
-    "enterprise digital solutions in mohali",
-    "cloud and AI automation in chandigarh",
-    "cloud and AI automation in mohali",
-    "enterprise digital solutions, cloud and AI automation in chandigarh",
-    "enterprise digital solutions, cloud and AI automation in mohali",
-    "cloud modernization services in chandigarh",
-    "cloud modernization services in mohali",
-    "data pipeline engineering chandigarh",
-    "intelligent process automation mohali",
-    "autonomous agent development chandigarh mohali",
-    "Kubernetes DevOps consulting chandigarh",
-    "enterprise AI consulting mohali",
-    "custom software development company",
+    "enterprise digital solutions and AI automation",
+    ...SOLUTIONS_GEO_KEYWORDS,
+    "cloud modernization services",
+    "real-time data pipeline engineering",
     "intelligent process automation",
+    "autonomous agent development",
+    "Kubernetes DevOps consulting",
+    "enterprise AI consulting",
+    "custom software development company",
   ],
-  alternates: {
-    canonical: "https://godigitify.com/solutions",
-  },
+  alternates: buildLanguageAlternates("/solutions"),
+  other: GEO_META_TAGS,
   openGraph: {
-    title: "Enterprise Digital Solutions, Cloud & AI | Chandigarh, Mohali",
+    title: "Enterprise Digital Solutions, Cloud & AI | Godigitify™",
     description:
-      "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify.",
-    url: "https://godigitify.com/solutions",
+      "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation engineered by Godigitify™ in Chandigarh & Mohali.",
+    url: `${SITE_URL}/solutions`,
+    locale: "en_IN",
+    alternateLocale: ["en_US"],
     type: "website",
     images: [
       {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Enterprise Digital Solutions, Cloud & AI Automation in Chandigarh & Mohali.",
+        alt: "Enterprise Digital Solutions, Cloud & AI | Godigitify™",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Enterprise Digital Solutions, Cloud & AI | Chandigarh, Mohali",
+    title: "Enterprise Digital Solutions, Cloud & AI | Godigitify™",
     description:
-      "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify.",
+      "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation engineered by Godigitify™ in Chandigarh & Mohali.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -57,9 +62,13 @@ const jsonLdSolutions = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/solutions#webpage",
       "url": "https://godigitify.com/solutions",
-      "name": "Enterprise Digital Solutions, Cloud & AI | Chandigarh, Mohali",
+      "name": "Enterprise Digital Solutions, Cloud & AI | Godigitify™",
       "description":
-        "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation in Chandigarh & Mohali engineered by Godigitify."
+        "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation engineered by Godigitify™ in Chandigarh & Mohali.",
+      "keywords": "enterprise digital solutions and AI automation, cloud modernization services, intelligent process automation",
+      "isPartOf": { "@id": WEBSITE_ID },
+      "about": { "@id": ORG_ID },
+      "inLanguage": "en-IN"
     },
     {
       "@type": "BreadcrumbList",
@@ -83,29 +92,23 @@ const jsonLdSolutions = {
       "@type": "Service",
       "@id": "https://godigitify.com/solutions#service-ai-automation",
       "name": "Enterprise Digital Solutions & AI Automation",
-      "provider": {
-        "@type": "Corporation",
-        "name": "Godigitify™",
-        "url": "https://godigitify.com"
-      },
+      "provider": { "@id": ORG_ID },
       "serviceType": "Cloud Modernization, Data Engineering & Autonomous AI Systems",
       "description":
         "Enterprise-grade digital solutions, cloud modernization, data pipelines, and AI automation for businesses in Chandigarh, Mohali, and global enterprises.",
-      "areaServed": ["Chandigarh", "Mohali", "Panchkula", "Zirakpur", "India", "Global"]
+      "serviceArea": TRICITY_SERVICE_AREA,
+      "areaServed": AREA_SERVED_ENTITIES
     },
     {
-      "@type": "TechnicalService",
+      "@type": "Service",
       "@id": "https://godigitify.com/solutions#technical-service-cloud-data",
       "name": "Real-Time Data Pipelines & Cloud Infrastructure Modernization",
-      "provider": {
-        "@type": "Corporation",
-        "name": "Godigitify™",
-        "url": "https://godigitify.com"
-      },
+      "provider": { "@id": ORG_ID },
       "serviceType": "Cloud Native Architecture & Data Engineering",
       "description":
         "End-to-end real-time data streaming pipelines, zero-downtime Kubernetes deployments, and enterprise security compliance.",
-      "areaServed": ["Chandigarh", "Mohali", "Panchkula", "Zirakpur", "India", "Global"]
+      "serviceArea": TRICITY_SERVICE_AREA,
+      "areaServed": AREA_SERVED_ENTITIES
     }
   ]
 };

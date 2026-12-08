@@ -2,6 +2,21 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import GlobalLayout from "./_components/GlobalLayout";
+import {
+  AREA_SERVED_ENTITIES,
+  GEO_META_TAGS,
+  GOOGLE_MAPS_URL,
+  LOCAL_BUSINESS_ID,
+  LOGO_URL,
+  OPENING_HOURS_SPEC,
+  ORG_ID,
+  PRIMARY_ADDRESS,
+  PRIMARY_GEO,
+  SITE_URL,
+  TRICITY_SERVICE_AREA,
+  WEBSITE_ID,
+  buildLanguageAlternates,
+} from "../lib/seo-geo";
 
 import { Anton } from "next/font/google";
 
@@ -37,31 +52,31 @@ const clarkson = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://godigitify.com"),
   title: {
-    default: "Technology Consulting & AI Services in Chandigarh, Mohali | Godigitify™",
+    default: "Godigitify™ - We Digitify Possibilities",
     template: "%s",
   },
   description:
-    "Partner with Godigitify™ for enterprise technology consulting, autonomous AI workflows, digital transformation & software engineering in Chandigarh & Mohali.",
+    "Godigitify™ — recognized among the best IT companies in Chandigarh & Mohali for enterprise technology consulting, autonomous AI, and digital engineering.",
   keywords: [
+    "technology consulting and AI services",
+    "best IT company in chandigarh",
+    "best IT company in mohali",
+    "top IT company in chandigarh",
+    "top IT company in mohali",
     "technology consulting in chandigarh",
     "technology consulting in mohali",
-    "digital products studio and AI web platforms in chandigarh",
-    "digital products studio and AI web platforms in mohali",
-    "enterprise digital solutions, cloud and AI automation in chandigarh",
-    "enterprise digital solutions, cloud and AI automation in mohali",
+    "enterprise digital solutions",
     "AI company in chandigarh",
     "AI company in mohali",
     "software development company in chandigarh",
     "software development company in mohali",
     "IT consulting company in chandigarh",
     "IT company in mohali",
-    "digital engineering services in chandigarh mohali",
-    "autonomous AI workflows chandigarh",
-    "custom software development chandigarh",
-    "Next.js web development chandigarh mohali",
-    "enterprise AI solutions in chandigarh mohali",
-    "technology services and consulting company in chandigarh",
-    "technology services and consulting company in mohali",
+    "digital products studio and AI web platforms",
+    "autonomous AI workflows",
+    "custom software development",
+    "Next.js web development",
+    "enterprise AI solutions",
     "Godigitify",
     "Godigitify Technologies",
     "we digitify possibilities",
@@ -69,31 +84,31 @@ export const metadata: Metadata = {
   authors: [{ name: "Godigitify Technologies", url: "https://godigitify.com" }],
   creator: "Godigitify Technologies",
   publisher: "Godigitify Technologies",
-  alternates: {
-    canonical: "https://godigitify.com",
-  },
+  alternates: buildLanguageAlternates(),
+  other: GEO_META_TAGS,
   openGraph: {
-    title: "Technology Consulting & AI Services in Chandigarh, Mohali | Godigitify™",
+    title: "Godigitify™ - We Digitify Possibilities",
     description:
-      "Partner with Godigitify™ for enterprise technology consulting, autonomous AI workflows, digital transformation & software engineering in Chandigarh & Mohali.",
-    url: "https://godigitify.com",
+      "Godigitify™ is an enterprise technology consulting, autonomous AI, and digital engineering firm delivering smart digital solutions in Chandigarh, Mohali & globally.",
+    url: SITE_URL,
     siteName: "Godigitify™",
-    locale: "en_US",
+    locale: "en_IN",
+    alternateLocale: ["en_US"],
     type: "website",
     images: [
       {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Technology Consulting, AI & Digital Engineering Services in Chandigarh & Mohali.",
+        alt: "Godigitify™ - We Digitify Possibilities",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Technology Consulting & AI Services in Chandigarh, Mohali | Godigitify™",
+    title: "Godigitify™ - We Digitify Possibilities",
     description:
-      "Partner with Godigitify™ for enterprise technology consulting, autonomous AI workflows, digital transformation & software engineering in Chandigarh & Mohali.",
+      "Godigitify™ is an enterprise technology consulting, autonomous AI, and digital engineering firm delivering smart digital solutions in Chandigarh, Mohali & globally.",
     site: "@godigitify",
     creator: "@godigitify",
     images: ["/logo/GodigitifyColoredLogo.png"],
@@ -124,37 +139,21 @@ export const metadata: Metadata = {
 const jsonLdCorporation = {
   "@context": "https://schema.org",
   "@type": ["Organization", "Corporation"],
-  "@id": "https://godigitify.com/#organization",
+  "@id": ORG_ID,
   "name": "Godigitify™",
   "legalName": "Godigitify Technologies",
   "alternateName": ["Godigitify", "Godigitify LLP", "Godigitify Consulting"],
   "slogan": "We Digitify Possibilities. Ideas Into Intelligent Growth.",
   "description":
     "Godigitify™ is a technology consulting and digital engineering firm based in Chandigarh & Mohali, combining artificial intelligence, software craftsmanship, and cloud architecture to build scalable systems for modern enterprises.",
-  "url": "https://godigitify.com",
-  "logo": "https://godigitify.com/logo/GodigitifyColoredLogo.png",
-  "image": "https://godigitify.com/logo/GodigitifyColoredLogo.png",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Office 211, Second Floor, Orbit Signature Walk, VIP Road",
-    "addressLocality": "Zirakpur, Chandigarh",
-    "addressRegion": "Punjab",
-    "postalCode": "140603",
-    "addressCountry": "IN"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "30.6425",
-    "longitude": "76.8173"
-  },
-  "areaServed": [
-    { "@type": "City", "name": "Chandigarh" },
-    { "@type": "City", "name": "Mohali" },
-    { "@type": "City", "name": "Panchkula" },
-    { "@type": "City", "name": "Zirakpur" },
-    { "@type": "Country", "name": "India" },
-    { "@type": "AdministrativeArea", "name": "Global" }
-  ],
+  "url": SITE_URL,
+  "logo": LOGO_URL,
+  "image": LOGO_URL,
+  "hasMap": GOOGLE_MAPS_URL,
+  "address": PRIMARY_ADDRESS,
+  "geo": PRIMARY_GEO,
+  "serviceArea": TRICITY_SERVICE_AREA,
+  "areaServed": AREA_SERVED_ENTITIES,
   "sameAs": [
     "https://www.linkedin.com/company/godigitifyofficial/posts/",
     "https://x.com/godigitify",
@@ -208,16 +207,48 @@ const jsonLdCorporation = {
     "telephone": "+91-9341594849",
     "contactType": "sales",
     "email": "hello@godigitify.com",
-    "areaServed": ["IN", "US", "Global"],
+    "areaServed": ["IN", "US", "GB", "CA", "AU", "SG", "AE"],
     "availableLanguage": ["English", "Hindi", "Punjabi"]
   }
+};
+
+const jsonLdLocalBusiness = {
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "ProfessionalService"],
+  "@id": LOCAL_BUSINESS_ID,
+  "name": "Godigitify™ — Technology Consulting & AI Studio (Chandigarh & Mohali)",
+  "description":
+    "Godigitify™ is a top-rated IT company in Chandigarh and Mohali specializing in enterprise technology consulting, autonomous AI workflows, Next.js web platforms, and cloud engineering.",
+  "url": SITE_URL,
+  "logo": LOGO_URL,
+  "image": LOGO_URL,
+  "telephone": "+91-9341594849",
+  "email": "hello@godigitify.com",
+  "priceRange": "$$$$",
+  "hasMap": GOOGLE_MAPS_URL,
+  "parentOrganization": { "@id": ORG_ID },
+  "address": PRIMARY_ADDRESS,
+  "geo": PRIMARY_GEO,
+  "serviceArea": TRICITY_SERVICE_AREA,
+  "areaServed": AREA_SERVED_ENTITIES,
+  "openingHoursSpecification": OPENING_HOURS_SPEC,
+  "sameAs": [
+    "https://www.linkedin.com/company/godigitifyofficial/posts/",
+    "https://x.com/godigitify",
+    "https://www.facebook.com/godigitify/",
+    "https://youtube.com/@godigitify",
+    "https://www.instagram.com/godigitify/"
+  ]
 };
 
 const jsonLdWebSite = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": WEBSITE_ID,
   "name": "Godigitify™",
-  "url": "https://godigitify.com",
+  "url": SITE_URL,
+  "inLanguage": "en-IN",
+  "publisher": { "@id": ORG_ID },
   "potentialAction": {
     "@type": "SearchAction",
     "target": "https://godigitify.com/search?q={search_term_string}",
@@ -236,6 +267,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdCorporation) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdLocalBusiness) }}
         />
         <script
           type="application/ld+json"

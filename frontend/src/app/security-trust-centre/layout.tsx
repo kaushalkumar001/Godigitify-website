@@ -1,41 +1,46 @@
 import type { Metadata } from "next";
+import {
+  GEO_META_TAGS,
+  ORG_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  buildLanguageAlternates,
+} from "../../lib/seo-geo";
+import { SECURITY_GEO_KEYWORDS } from "../../lib/seo-keywords-chandigarh";
 
 export const metadata: Metadata = {
-  title: "Security & Trust Centre | Godigitify™ Enterprise Security",
+  title: "Security & Trust Centre | Godigitify™ Enterprise",
   description:
     "Review Godigitify's enterprise security posture: SOC2 readiness, zero-trust cloud architecture, GDPR & India DPDP data protection governance and compliance.",
   keywords: [
-    "enterprise cloud security chandigarh",
-    "data protection DPDP compliance india",
-    "secure software development mohali",
-    "SOC2 compliance readiness india",
-    "zero trust cloud architecture chandigarh",
+    "enterprise cloud security and DPDP compliance",
+    ...SECURITY_GEO_KEYWORDS,
     "enterprise security, trust and compliance centre",
     "enterprise security and compliance Godigitify",
     "data encryption standards",
-    "zero trust cloud",
   ],
-  alternates: {
-    canonical: "https://godigitify.com/security-trust-centre",
-  },
+  alternates: buildLanguageAlternates("/security-trust-centre"),
+  other: GEO_META_TAGS,
   openGraph: {
-    title: "Security & Trust Centre | Godigitify™ Enterprise Security",
+    title: "Security & Trust Centre | Godigitify™ Enterprise",
     description:
       "Review Godigitify's enterprise security posture: SOC2 readiness, zero-trust cloud architecture, GDPR & India DPDP data protection governance and compliance.",
-    url: "https://godigitify.com/security-trust-centre",
+    url: `${SITE_URL}/security-trust-centre`,
+    locale: "en_IN",
+    alternateLocale: ["en_US"],
     type: "website",
     images: [
       {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Security & Trust Centre in Chandigarh, India.",
+        alt: "Security & Trust Centre | Godigitify™ Enterprise",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Security & Trust Centre | Godigitify™ Enterprise Security",
+    title: "Security & Trust Centre | Godigitify™ Enterprise",
     description:
       "Review Godigitify's enterprise security posture: SOC2 readiness, zero-trust cloud architecture, GDPR & India DPDP data protection governance and compliance.",
     images: ["/logo/GodigitifyColoredLogo.png"],
@@ -49,15 +54,13 @@ const jsonLdSecurity = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/security-trust-centre#webpage",
       "url": "https://godigitify.com/security-trust-centre",
-      "name": "Security & Trust Centre | Godigitify™ Enterprise Security",
+      "name": "Security & Trust Centre | Godigitify™ Enterprise",
       "description":
         "Review Godigitify's enterprise security posture: SOC2 readiness, zero-trust cloud architecture, GDPR & India DPDP data protection governance and compliance.",
-      "publisher": {
-        "@type": "Corporation",
-        "@id": "https://godigitify.com/#organization",
-        "name": "Godigitify™",
-        "url": "https://godigitify.com"
-      }
+      "keywords": "enterprise cloud security and DPDP compliance, SOC2 compliance readiness, zero trust cloud architecture",
+      "isPartOf": { "@id": WEBSITE_ID },
+      "inLanguage": "en-IN",
+      "publisher": { "@id": ORG_ID }
     },
     {
       "@type": "BreadcrumbList",

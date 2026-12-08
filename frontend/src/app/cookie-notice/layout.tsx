@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
+import {
+  GEO_META_TAGS,
+  ORG_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  buildLanguageAlternates,
+} from "../../lib/seo-geo";
 
 export const metadata: Metadata = {
-  title: "Cookie Notice & Tracking Policy | Godigitify™ Legal",
+  title: "Cookie Notice & Tracking Policy | Godigitify™",
   description:
     "Learn how Godigitify utilizes cookies and tracking technologies to optimize performance and security, complete with comprehensive user consent controls.",
   keywords: [
+    "cookie tracking and session privacy policy",
     "Godigitify cookie settings",
     "cookie policy",
     "cookie tracking policy",
@@ -16,27 +24,28 @@ export const metadata: Metadata = {
     "cookie consent management",
     "Godigitify cookies",
   ],
-  alternates: {
-    canonical: "https://godigitify.com/cookie-notice",
-  },
+  alternates: buildLanguageAlternates("/cookie-notice"),
+  other: GEO_META_TAGS,
   openGraph: {
-    title: "Cookie Notice & Tracking Policy | Godigitify™ Legal",
+    title: "Cookie Notice & Tracking Policy | Godigitify™",
     description:
       "Learn how Godigitify utilizes cookies and tracking technologies to optimize performance and security, complete with comprehensive user consent controls.",
-    url: "https://godigitify.com/cookie-notice",
+    url: `${SITE_URL}/cookie-notice`,
+    locale: "en_IN",
+    alternateLocale: ["en_US"],
     type: "website",
     images: [
       {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Cookie Notice & Tracking Policy.",
+        alt: "Cookie Notice & Tracking Policy | Godigitify™",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cookie Notice & Tracking Policy | Godigitify™ Legal",
+    title: "Cookie Notice & Tracking Policy | Godigitify™",
     description:
       "Learn how Godigitify utilizes cookies and tracking technologies to optimize performance and security, complete with comprehensive user consent controls.",
     images: ["/logo/GodigitifyColoredLogo.png"],
@@ -50,15 +59,13 @@ const jsonLdCookie = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/cookie-notice#webpage",
       "url": "https://godigitify.com/cookie-notice",
-      "name": "Cookie Notice & Tracking Policy | Godigitify™ Legal",
+      "name": "Cookie Notice & Tracking Policy | Godigitify™",
       "description":
         "Learn how Godigitify utilizes cookies and tracking technologies to optimize performance and security, complete with comprehensive user consent controls.",
-      "publisher": {
-        "@type": "Corporation",
-        "@id": "https://godigitify.com/#organization",
-        "name": "Godigitify™",
-        "url": "https://godigitify.com"
-      }
+      "keywords": "cookie tracking and session privacy policy, cookie notice, cookie policy",
+      "isPartOf": { "@id": WEBSITE_ID },
+      "inLanguage": "en-IN",
+      "publisher": { "@id": ORG_ID }
     },
     {
       "@type": "BreadcrumbList",

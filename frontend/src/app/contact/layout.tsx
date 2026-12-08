@@ -1,46 +1,62 @@
 import type { Metadata } from "next";
+import {
+  AREA_SERVED_ENTITIES,
+  GEO_META_TAGS,
+  GOOGLE_MAPS_URL,
+  LOCAL_BUSINESS_ID,
+  LOGO_URL,
+  OPENING_HOURS_SPEC,
+  ORG_ID,
+  PRIMARY_ADDRESS,
+  PRIMARY_GEO,
+  SITE_URL,
+  TRICITY_SERVICE_AREA,
+  WEBSITE_ID,
+  buildLanguageAlternates,
+} from "../../lib/seo-geo";
+import { CONTACT_GEO_KEYWORDS } from "../../lib/seo-keywords-chandigarh";
 
 export const metadata: Metadata = {
-  title: "Contact Godigitify™ | Tech Consulting in Chandigarh & Mohali",
+  title: "Contact Godigitify™ | Tech & AI Advisory Office",
   description:
-    "Contact Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals.",
+    "Connect with Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals.",
   keywords: [
+    "technology consulting and AI advisory",
+    "best IT company in chandigarh",
+    "best IT company in mohali",
+    ...CONTACT_GEO_KEYWORDS,
     "IT company in chandigarh contact number",
     "software company in mohali contact",
-    "technology consulting in chandigarh contact",
-    "hire AI developers in chandigarh",
-    "hire software developers in mohali",
     "Godigitify office chandigarh mohali zirakpur",
-    "technology advisory booking chandigarh",
-    "software architecture consultation mohali",
-    "technology advisory and architecture consulting",
-    "technology consulting contact",
+    "technology advisory booking",
+    "software architecture consultation",
     "schedule AI consultation",
     "request technical proposal",
   ],
-  alternates: {
-    canonical: "https://godigitify.com/contact",
-  },
+  alternates: buildLanguageAlternates("/contact"),
+  other: GEO_META_TAGS,
   openGraph: {
-    title: "Contact Godigitify™ | Tech Consulting in Chandigarh & Mohali",
+    title: "Contact Godigitify™ | Tech & AI Advisory Office",
     description:
-      "Contact Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals.",
-    url: "https://godigitify.com/contact",
+      "Connect with Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals.",
+    url: `${SITE_URL}/contact`,
+    locale: "en_IN",
+    alternateLocale: ["en_US"],
     type: "website",
     images: [
       {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Tech Consulting Office in Chandigarh & Mohali.",
+        alt: "Contact Godigitify™ | Tech & AI Advisory Office",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Godigitify™ | Tech Consulting in Chandigarh & Mohali",
+    title: "Contact Godigitify™ | Tech & AI Advisory Office",
     description:
-      "Contact Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals.",
+      "Connect with Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -52,9 +68,13 @@ const jsonLdContact = {
       "@type": "ContactPage",
       "@id": "https://godigitify.com/contact#contactpage",
       "url": "https://godigitify.com/contact",
-      "name": "Contact Godigitify™ | Tech Consulting in Chandigarh & Mohali",
+      "name": "Contact Godigitify™ | Tech & AI Advisory Office",
       "description":
-        "Contact Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals."
+        "Connect with Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals.",
+      "keywords": "technology consulting and AI advisory, IT company in chandigarh contact number, software company in mohali contact",
+      "isPartOf": { "@id": WEBSITE_ID },
+      "mainEntity": { "@id": LOCAL_BUSINESS_ID },
+      "inLanguage": "en-IN"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,29 +95,22 @@ const jsonLdContact = {
       ]
     },
     {
-      "@type": "LocalBusiness",
-      "@id": "https://godigitify.com/#localbusiness",
+      "@type": ["LocalBusiness", "ProfessionalService"],
+      "@id": LOCAL_BUSINESS_ID,
       "name": "Godigitify™ — Technology Consulting & Digital Engineering",
-      "image": "https://godigitify.com/logo/GodigitifyColoredLogo.png",
+      "image": LOGO_URL,
+      "logo": LOGO_URL,
       "telephone": "+91-9341594849",
       "email": "hello@godigitify.com",
-      "url": "https://godigitify.com",
+      "url": SITE_URL,
       "priceRange": "$$$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Office 211, Second Floor, Orbit Signature Walk, VIP Road",
-        "addressLocality": "Zirakpur, Chandigarh",
-        "addressRegion": "Punjab",
-        "postalCode": "140603",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "30.6425",
-        "longitude": "76.8173"
-      },
-      "openingHours": "Mo-Fr 09:00-18:00",
-      "areaServed": ["Chandigarh", "Mohali", "Panchkula", "Zirakpur", "India", "Global"]
+      "hasMap": GOOGLE_MAPS_URL,
+      "parentOrganization": { "@id": ORG_ID },
+      "address": PRIMARY_ADDRESS,
+      "geo": PRIMARY_GEO,
+      "serviceArea": TRICITY_SERVICE_AREA,
+      "openingHoursSpecification": OPENING_HOURS_SPEC,
+      "areaServed": AREA_SERVED_ENTITIES
     }
   ]
 };

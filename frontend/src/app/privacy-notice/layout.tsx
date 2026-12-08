@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
+import {
+  GEO_META_TAGS,
+  ORG_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  buildLanguageAlternates,
+} from "../../lib/seo-geo";
 
 export const metadata: Metadata = {
-  title: "Privacy Notice & India DPDP Data Policy | Godigitify™ Legal",
+  title: "Privacy Notice & India DPDP Policy | Godigitify™",
   description:
     "Official Godigitify privacy notice and global data policy. Learn how we safeguard data in compliance with India DPDP, GDPR, CCPA and international standards.",
   keywords: [
+    "India DPDP and global data privacy policy",
     "Godigitify privacy policy",
     "India DPDP compliance",
     "global data privacy policy",
@@ -15,27 +23,28 @@ export const metadata: Metadata = {
     "data protection policy",
     "enterprise confidentiality",
   ],
-  alternates: {
-    canonical: "https://godigitify.com/privacy-notice",
-  },
+  alternates: buildLanguageAlternates("/privacy-notice"),
+  other: GEO_META_TAGS,
   openGraph: {
-    title: "Privacy Notice & India DPDP Data Policy | Godigitify™ Legal",
+    title: "Privacy Notice & India DPDP Policy | Godigitify™",
     description:
       "Official Godigitify privacy notice and global data policy. Learn how we safeguard data in compliance with India DPDP, GDPR, CCPA and international standards.",
-    url: "https://godigitify.com/privacy-notice",
+    url: `${SITE_URL}/privacy-notice`,
+    locale: "en_IN",
+    alternateLocale: ["en_US"],
     type: "website",
     images: [
       {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ — Privacy Notice & India DPDP Data Policy.",
+        alt: "Privacy Notice & India DPDP Policy | Godigitify™",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Privacy Notice & India DPDP Data Policy | Godigitify™ Legal",
+    title: "Privacy Notice & India DPDP Policy | Godigitify™",
     description:
       "Official Godigitify privacy notice and global data policy. Learn how we safeguard data in compliance with India DPDP, GDPR, CCPA and international standards.",
     images: ["/logo/GodigitifyColoredLogo.png"],
@@ -49,15 +58,13 @@ const jsonLdPrivacy = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/privacy-notice#webpage",
       "url": "https://godigitify.com/privacy-notice",
-      "name": "Privacy Notice & India DPDP Data Policy | Godigitify™ Legal",
+      "name": "Privacy Notice & India DPDP Policy | Godigitify™",
       "description":
         "Official Godigitify privacy notice and global data policy. Learn how we safeguard data in compliance with India DPDP, GDPR, CCPA and international standards.",
-      "publisher": {
-        "@type": "Corporation",
-        "@id": "https://godigitify.com/#organization",
-        "name": "Godigitify™",
-        "url": "https://godigitify.com"
-      }
+      "keywords": "India DPDP and global data privacy policy, India DPDP compliance, GDPR compliance statement",
+      "isPartOf": { "@id": WEBSITE_ID },
+      "inLanguage": "en-IN",
+      "publisher": { "@id": ORG_ID }
     },
     {
       "@type": "BreadcrumbList",

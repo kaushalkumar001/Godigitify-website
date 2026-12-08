@@ -1,45 +1,81 @@
 import type { Metadata } from "next";
+import {
+  GEO_META_TAGS,
+  LOGO_URL,
+  ORG_ID,
+  PRIMARY_ADDRESS,
+  SITE_URL,
+  WEBSITE_ID,
+  buildLanguageAlternates,
+} from "../../lib/seo-geo";
+import { CAREERS_GEO_KEYWORDS } from "../../lib/seo-keywords-chandigarh";
+
+const TRICITY_JOB_LOCATIONS = [
+  {
+    "@type": "Place",
+    "address": PRIMARY_ADDRESS,
+  },
+  {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Chandigarh",
+      "addressRegion": "Chandigarh",
+      "addressCountry": "IN",
+    },
+  },
+  {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mohali",
+      "addressRegion": "Punjab",
+      "addressCountry": "IN",
+    },
+  },
+];
+
+const HIRING_ORG = {
+  "@type": "Organization",
+  "@id": ORG_ID,
+  "name": "Godigitify™",
+  "sameAs": SITE_URL,
+  "logo": LOGO_URL,
+};
 
 export const metadata: Metadata = {
-  title: "Careers at Godigitify™ | AI & Tech Jobs in Chandigarh, Mohali",
+  title: "Careers at Godigitify™ | Software & AI Engineering",
   description:
     "Explore software engineering, full stack, and AI careers at Godigitify™ in Chandigarh, Mohali & remote. Build autonomous AI platforms and modern web apps.",
   keywords: [
-    "software engineering jobs in chandigarh",
-    "software engineering jobs in mohali",
-    "AI developer jobs in chandigarh",
-    "AI developer jobs in mohali",
-    "IT jobs in chandigarh",
-    "IT jobs in mohali",
-    "Next.js developer jobs chandigarh",
-    "full stack developer jobs mohali",
-    "software engineering and AI innovation careers",
-    "software engineering careers AI",
+    "software engineering and AI careers",
+    ...CAREERS_GEO_KEYWORDS,
     "tech jobs remote",
     "senior AI engineer jobs",
     "cloud devops openings",
   ],
-  alternates: {
-    canonical: "https://godigitify.com/careers",
-  },
+  alternates: buildLanguageAlternates("/careers"),
+  other: GEO_META_TAGS,
   openGraph: {
-    title: "Careers at Godigitify™ | AI & Tech Jobs in Chandigarh, Mohali",
+    title: "Careers at Godigitify™ | Software & AI Engineering",
     description:
       "Explore software engineering, full stack, and AI careers at Godigitify™ in Chandigarh, Mohali & remote. Build autonomous AI platforms and modern web apps.",
-    url: "https://godigitify.com/careers",
+    url: `${SITE_URL}/careers`,
+    locale: "en_IN",
+    alternateLocale: ["en_US"],
     type: "website",
     images: [
       {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Careers at Godigitify™ — Software & AI Jobs in Chandigarh & Mohali.",
+        alt: "Careers at Godigitify™ | Software & AI Engineering",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Careers at Godigitify™ | AI & Tech Jobs in Chandigarh, Mohali",
+    title: "Careers at Godigitify™ | Software & AI Engineering",
     description:
       "Explore software engineering, full stack, and AI careers at Godigitify™ in Chandigarh, Mohali & remote. Build autonomous AI platforms and modern web apps.",
     images: ["/logo/GodigitifyColoredLogo.png"],
@@ -53,9 +89,12 @@ const jsonLdCareers = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/careers#webpage",
       "url": "https://godigitify.com/careers",
-      "name": "Careers at Godigitify™ | AI & Tech Jobs in Chandigarh, Mohali",
+      "name": "Careers at Godigitify™ | Software & AI Engineering",
       "description":
-        "Explore software engineering, full stack, and AI careers at Godigitify™ in Chandigarh, Mohali & remote. Build autonomous AI platforms and modern web apps."
+        "Explore software engineering, full stack, and AI careers at Godigitify™ in Chandigarh, Mohali & remote. Build autonomous AI platforms and modern web apps.",
+      "keywords": "software engineering and AI careers, software engineering jobs in chandigarh, AI developer jobs in mohali",
+      "isPartOf": { "@id": WEBSITE_ID },
+      "inLanguage": "en-IN"
     },
     {
       "@type": "BreadcrumbList",
@@ -84,20 +123,8 @@ const jsonLdCareers = {
       "datePosted": "2026-10-15",
       "validThrough": "2027-12-31T23:59:59Z",
       "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-        "@type": "Organization",
-        "name": "Godigitify™",
-        "sameAs": "https://godigitify.com"
-      },
-      "jobLocation": {
-        "@type": "Place",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Chandigarh / Mohali",
-          "addressRegion": "Punjab",
-          "addressCountry": "IN"
-        }
-      },
+      "hiringOrganization": HIRING_ORG,
+      "jobLocation": TRICITY_JOB_LOCATIONS,
       "jobLocationType": "TELECOMMUTE",
       "applicantLocationRequirements": {
         "@type": "Country",
@@ -123,20 +150,8 @@ const jsonLdCareers = {
       "datePosted": "2026-10-15",
       "validThrough": "2027-12-31T23:59:59Z",
       "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-        "@type": "Organization",
-        "name": "Godigitify™",
-        "sameAs": "https://godigitify.com"
-      },
-      "jobLocation": {
-        "@type": "Place",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Chandigarh / Mohali",
-          "addressRegion": "Punjab",
-          "addressCountry": "IN"
-        }
-      },
+      "hiringOrganization": HIRING_ORG,
+      "jobLocation": TRICITY_JOB_LOCATIONS,
       "jobLocationType": "TELECOMMUTE",
       "applicantLocationRequirements": {
         "@type": "Country",
@@ -162,20 +177,8 @@ const jsonLdCareers = {
       "datePosted": "2026-10-15",
       "validThrough": "2027-12-31T23:59:59Z",
       "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-        "@type": "Organization",
-        "name": "Godigitify™",
-        "sameAs": "https://godigitify.com"
-      },
-      "jobLocation": {
-        "@type": "Place",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Chandigarh / Mohali",
-          "addressRegion": "Punjab",
-          "addressCountry": "IN"
-        }
-      },
+      "hiringOrganization": HIRING_ORG,
+      "jobLocation": TRICITY_JOB_LOCATIONS,
       "jobLocationType": "TELECOMMUTE",
       "applicantLocationRequirements": {
         "@type": "Country",
