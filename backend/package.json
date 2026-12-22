@@ -6,7 +6,7 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "build": "nest build",
+    "build": "prisma generate && nest build",
     "clean:port": "lsof -ti:4000 | xargs kill -9 2>/dev/null || true",
     "prestart:dev": "npm run clean:port",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",

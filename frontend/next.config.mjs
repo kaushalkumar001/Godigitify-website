@@ -1,10 +1,10 @@
-import type { NextConfig } from "next";
 import path from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   ...(process.env.VERCEL ? {} : { output: "standalone" }),
   poweredByHeader: false,
   compress: true,
