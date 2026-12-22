@@ -9,22 +9,23 @@ import {
 import { INSIGHTS_GEO_KEYWORDS } from "../../lib/seo-keywords-chandigarh";
 
 export const metadata: Metadata = {
-  title: "Technology Insights & AI Research | Godigitify™",
+  title: "Business Growth, Technology & Digital Strategy Insights | Godigitify",
   description:
-    "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh & Mohali.",
+    "Practical insights on brand strategy, website performance, e-commerce, SEO, software and business automation from Godigitify.",
   keywords: [
-    "enterprise AI research and technology insights",
+    "business growth insights",
+    "brand strategy and positioning",
+    "website performance and SEO",
+    "e-commerce conversion",
+    "custom software and business automation",
     ...INSIGHTS_GEO_KEYWORDS,
-    "autonomous multi-agent frameworks",
-    "enterprise LLM research",
-    "multi agent AI frameworks for enterprise",
   ],
   alternates: buildLanguageAlternates("/insights"),
   other: GEO_META_TAGS,
   openGraph: {
-    title: "Technology Insights & AI Research | Godigitify™",
+    title: "Business Growth, Technology & Digital Strategy Insights | Godigitify",
     description:
-      "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh & Mohali.",
+      "Practical insights on brand strategy, website performance, e-commerce, SEO, software and business automation from Godigitify.",
     url: `${SITE_URL}/insights`,
     locale: "en_IN",
     alternateLocale: ["en_US"],
@@ -34,15 +35,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Technology Insights & AI Research | Godigitify™",
+        alt: "Business Growth, Technology & Digital Strategy Insights | Godigitify",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Technology Insights & AI Research | Godigitify™",
+    title: "Business Growth, Technology & Digital Strategy Insights | Godigitify",
     description:
-      "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh & Mohali.",
+      "Practical insights on brand strategy, website performance, e-commerce, SEO, software and business automation from Godigitify.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -54,10 +55,10 @@ const jsonLdInsights = {
       "@type": "CollectionPage",
       "@id": "https://godigitify.com/insights#collectionpage",
       "url": "https://godigitify.com/insights",
-      "name": "Technology Insights & AI Research | Godigitify™",
+      "name": "Business Growth, Technology & Digital Strategy Insights | Godigitify",
       "description":
-        "Read enterprise AI whitepapers, cloud architecture insights, and software engineering teardowns from Godigitify's research team in Chandigarh & Mohali.",
-      "keywords": "enterprise AI research and technology insights, autonomous multi-agent frameworks, cloud architecture blueprints",
+        "Practical insights on brand strategy, website performance, e-commerce, SEO, software and business automation from Godigitify.",
+      "keywords": "brand strategy, website performance, e-commerce, SEO, software, business automation",
       "isPartOf": { "@id": WEBSITE_ID },
       "inLanguage": "en-IN"
     },

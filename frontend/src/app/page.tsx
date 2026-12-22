@@ -18,30 +18,25 @@ import {
 import { HOME_GEO_KEYWORDS } from "../lib/seo-keywords-chandigarh";
 
 export const metadata: Metadata = {
-  title: "Godigitify™ - We Digitify Possibilities",
+  title: "Godigitify | Business Growth & Technology Partner",
   description:
-    "Godigitify™ — top IT company in Chandigarh & Mohali for enterprise technology consulting, autonomous AI workflows, cloud modernization & custom software.",
+    "Godigitify connects brand strategy, websites, software and growth marketing to help businesses build a stronger digital foundation.",
   keywords: [
-    "technology consulting and AI services",
-    "best IT company in chandigarh",
-    "best IT company in mohali",
-    ...HOME_GEO_KEYWORDS,
-    "digital products studio and AI web platforms",
-    "enterprise digital solutions",
-    "enterprise AI solutions",
-    "custom software development company",
-    "autonomous AI workflows",
-    "cloud application modernization",
-    "intelligent process automation",
-    "godigitify",
-    "we digitify possibilities",
+    "business growth partner India",
+    "digital growth and technology partner",
+    "brand strategy and identity",
+    "website design and development",
+    "custom software development",
+    "SEO and performance marketing",
+    "business workflow automation",
+    "Godigitify",
   ],
   alternates: buildLanguageAlternates(),
   other: GEO_META_TAGS,
   openGraph: {
-    title: "Godigitify™ - We Digitify Possibilities",
+    title: "Godigitify | Business Growth & Technology Partner",
     description:
-      "Godigitify™ is an enterprise technology consulting, autonomous AI, and digital engineering firm delivering smart digital solutions in Chandigarh, Mohali & globally.",
+      "Godigitify connects brand strategy, websites, software and growth marketing to help businesses build a stronger digital foundation.",
     url: SITE_URL,
     locale: "en_IN",
     alternateLocale: ["en_US"],
@@ -51,15 +46,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Godigitify™ - We Digitify Possibilities",
+        alt: "Godigitify | Business Growth & Technology Partner",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Godigitify™ - We Digitify Possibilities",
+    title: "Godigitify | Business Growth & Technology Partner",
     description:
-      "Godigitify™ is an enterprise technology consulting, autonomous AI, and digital engineering firm delivering smart digital solutions in Chandigarh, Mohali & globally.",
+      "Godigitify connects brand strategy, websites, software and growth marketing to help businesses build a stronger digital foundation.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -71,10 +66,10 @@ const jsonLdHome = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/#webpage",
       "url": "https://godigitify.com",
-      "name": "Godigitify™ - We Digitify Possibilities",
+      "name": "Godigitify | Business Growth & Technology Partner",
       "description":
-        "Godigitify™ is an enterprise technology consulting, autonomous AI, and digital engineering firm delivering smart digital solutions in Chandigarh, Mohali & globally.",
-      "keywords": "technology consulting and AI services, best IT company in chandigarh, best IT company in mohali, technology consulting in chandigarh, technology consulting in mohali, enterprise AI solutions",
+        "Godigitify connects brand strategy, websites, software and growth marketing to help businesses build a stronger digital foundation.",
+      "keywords": "business growth partner India, digital growth and technology partner, brand strategy, website development, custom software, growth marketing",
       "isPartOf": {
         "@id": WEBSITE_ID
       },
@@ -86,7 +81,7 @@ const jsonLdHome = {
     {
       "@type": "ProfessionalService",
       "@id": "https://godigitify.com/#service",
-      "name": "Godigitify™ Technology Consulting & Digital Engineering",
+      "name": "Godigitify | Business Growth & Technology Partner",
       "url": SITE_URL,
       "logo": LOGO_URL,
       "image": LOGO_URL,
@@ -101,12 +96,12 @@ const jsonLdHome = {
       "geo": PRIMARY_GEO,
       "serviceArea": TRICITY_SERVICE_AREA,
       "serviceType": [
-        "Technology Consulting",
-        "Digital Engineering Services",
-        "Autonomous AI Solutions",
-        "Enterprise Software Development",
-        "Cloud Native Architecture",
-        "Real-Time Data Pipelines"
+        "Brand Strategy & Identity",
+        "Website Design & Development",
+        "E-commerce Development & Growth",
+        "Custom Software & Digital Products",
+        "Growth Marketing & SEO",
+        "AI & Workflow Automation"
       ],
       "areaServed": AREA_SERVED_ENTITIES
     }

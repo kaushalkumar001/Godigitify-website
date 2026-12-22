@@ -32,13 +32,14 @@ import {
   Send,
   ExternalLink,
   CheckCircle2,
+  PenLine,
 } from "lucide-react";
 import PartifyHero from "./PartifyHero";
 import SolutionsCTA from "../solutions/_components/SolutionsCTA";
 
 interface InsightItem {
   id: string;
-  type: "report" | "guide" | "article";
+  type: "report" | "guide" | "article" | "blog";
   title: string;
   desc: string;
   category: string;
@@ -53,7 +54,7 @@ interface InsightItem {
 }
 
 export default function InsightsPage() {
-  const [activeTab, setActiveTab] = useState<"all" | "report" | "guide" | "article">("all");
+  const [activeTab, setActiveTab] = useState<"all" | "report" | "guide" | "article" | "blog">("all");
   const [selectedItem, setSelectedItem] = useState<InsightItem | null>(null);
   const [requestEmail, setRequestEmail] = useState("");
   const [isRequested, setIsRequested] = useState(false);
@@ -420,6 +421,90 @@ team@godigitify.com | https://godigitify.com/contact
     }
   };
 
+  const blogs: InsightItem[] = [
+    {
+      id: "blog-ai-agent-first-90-days",
+      type: "blog",
+      title: "Your First 90 Days With an AI Agent: What Actually Changes",
+      desc: "A practical, non-hype look at how teams adopt their first AI agent — what to automate first, what to keep human, and how to measure it.",
+      author: "Godigitify Team",
+      date: "Dec 2026",
+      readTime: "5 min read",
+      category: "AI & Automation",
+      icon: Bot,
+      highlights: [
+        "Start with one repetitive, rules-heavy workflow — not a moonshot.",
+        "Keep a human approval step until the agent's accuracy is proven on your data.",
+        "Measure time saved and error rates weekly, not just at launch.",
+      ],
+      content: [
+        "Most teams expect an AI agent to change everything on day one. In practice, the first 90 days are about picking the right workflow, wiring it into the systems people already use, and building trust in its output.",
+        "We usually start with a single process that is repetitive and well-documented — invoice triage, lead routing or ticket classification — and keep a person in the loop until results are consistently right.",
+        "By the end of the first quarter, the goal is simple: one workflow running reliably, a clear picture of time saved, and a shortlist of what to automate next.",
+      ],
+    },
+    {
+      id: "blog-website-speed-revenue",
+      type: "blog",
+      title: "Why Your Website's Speed Is a Revenue Problem, Not a Tech Problem",
+      desc: "Slow pages quietly lose leads and sales. Here's how to explain performance to leadership — and the fixes that matter most.",
+      author: "Godigitify Web Team",
+      date: "Nov 2026",
+      readTime: "4 min read",
+      category: "Web & Growth",
+      icon: Globe,
+      highlights: [
+        "Frame page speed in terms of leads, conversions and ad spend — not milliseconds.",
+        "Images, third-party scripts and unoptimised fonts are the usual culprits.",
+        "Track Core Web Vitals continuously so regressions are caught before launch.",
+      ],
+      content: [
+        "Every extra second a page takes to load is a moment a visitor can leave. For marketing sites and online stores, that makes performance a growth topic, not just an engineering one.",
+        "The biggest wins are rarely exotic: compress and lazy-load images, audit third-party scripts, and load fonts efficiently. Then monitor Core Web Vitals so new features don't quietly slow things down.",
+      ],
+    },
+    {
+      id: "blog-mvp-to-scale",
+      type: "blog",
+      title: "From MVP to Scale: 5 Decisions You'll Thank Yourself For",
+      desc: "Early product choices shape how fast you can grow later. Five calls we recommend every founder makes deliberately.",
+      author: "Godigitify Product Team",
+      date: "Oct 2026",
+      readTime: "6 min read",
+      category: "Product",
+      icon: Layers3,
+      highlights: [
+        "Choose boring, well-supported technology for the core.",
+        "Design your data model for the product you'll have in a year.",
+        "Automate testing and deployment from the first sprint.",
+      ],
+      content: [
+        "An MVP should be fast to build — but a few early decisions determine whether it can grow without a rewrite.",
+        "We look at five of them: the core stack, the data model, authentication and roles, automated testing and deployment, and observability. Getting these right early costs little and saves months later.",
+      ],
+    },
+    {
+      id: "blog-security-small-teams",
+      type: "blog",
+      title: "Security for Growing Teams: A Checklist That Fits on One Page",
+      desc: "You don't need an enterprise budget to be secure. The essentials every growing software team should have in place.",
+      author: "Godigitify Security Team",
+      date: "Sep 2026",
+      readTime: "5 min read",
+      category: "Security",
+      icon: ShieldCheck,
+      highlights: [
+        "Turn on multi-factor authentication everywhere — today.",
+        "Give people only the access they need, and review it quarterly.",
+        "Back up, encrypt and test restores before you need them.",
+      ],
+      content: [
+        "Security often feels like something to worry about later. But most incidents in growing companies come from a handful of preventable gaps.",
+        "This one-page checklist covers the essentials: strong authentication, least-privilege access, dependency updates, encrypted backups with tested restores, and a simple incident plan everyone knows.",
+      ],
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-[#F4F6F9] text-neutral-900">
       {/* Full Size Hero Section with seamless edge-to-edge white background */}
@@ -673,6 +758,66 @@ team@godigitify.com | https://godigitify.com/contact
           </section>
         )}
 
+        {/* Section 4: Blogs — editorial list layout */}
+        {(activeTab === "all" || activeTab === "blog") && (
+          <section id="blog" className="scroll-mt-32 mb-16 sm:mb-20">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-neutral-200">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#5B2D90]">
+                  From the Godigitify Team
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 mt-1">
+                  Blogs
+                </h2>
+              </div>
+              <p className="text-sm text-neutral-500 max-w-md mt-2 sm:mt-0">
+                Practical, plain-language reads on AI, product, web and security for founders and business leaders.
+              </p>
+            </div>
+
+            <div className="bg-white border border-neutral-200/90 divide-y divide-neutral-200/90">
+              {blogs.map((post, i) => {
+                const Icon = post.icon;
+                return (
+                  <button
+                    key={post.id}
+                    type="button"
+                    onClick={() => setSelectedItem(post)}
+                    className="w-full text-left grid grid-cols-1 md:grid-cols-[120px_minmax(0,1fr)_160px] gap-3 md:gap-8 items-start px-6 sm:px-8 py-7 group hover:bg-[#5B2D90]/[0.03] transition-colors cursor-pointer"
+                  >
+                    <div className="flex md:flex-col items-center md:items-start gap-3 md:gap-1">
+                      <span className="text-[28px] font-bold text-neutral-200 group-hover:text-[#5B2D90]/30 transition-colors leading-none tabular-nums">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-xs font-semibold text-neutral-500">{post.date}</span>
+                    </div>
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#5B2D90]">
+                        <Icon className="w-3.5 h-3.5" />
+                        {post.category}
+                      </span>
+                      <h3 className="text-lg sm:text-xl font-bold text-neutral-900 group-hover:text-[#5B2D90] transition-colors mt-2 leading-snug">
+                        {post.title}
+                      </h3>
+                      <p className="text-sm text-neutral-600 leading-relaxed mt-2 max-w-2xl">{post.desc}</p>
+                    </div>
+                    <div className="flex md:flex-col md:items-end justify-between gap-2 md:pt-1">
+                      <span className="inline-flex items-center gap-1.5 text-xs text-neutral-400 font-medium">
+                        <Clock className="w-3.5 h-3.5" />
+                        {post.readTime}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5B2D90] group-hover:translate-x-0.5 transition-transform">
+                        Read Blog
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
       </div>
 
       {/* Solutions Call To Action */}
@@ -706,6 +851,7 @@ team@godigitify.com | https://godigitify.com/contact
                     {selectedItem.type === "report" && <FileText className="w-3.5 h-3.5" />}
                     {selectedItem.type === "guide" && <BookOpen className="w-3.5 h-3.5" />}
                     {selectedItem.type === "article" && <Newspaper className="w-3.5 h-3.5" />}
+                    {selectedItem.type === "blog" && <PenLine className="w-3.5 h-3.5" />}
                     <span>{selectedItem.category}</span>
                   </span>
                   <span className="text-xs text-neutral-400 font-medium">

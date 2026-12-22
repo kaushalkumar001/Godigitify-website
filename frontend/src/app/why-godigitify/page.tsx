@@ -16,25 +16,22 @@ import {
 import { WHY_GODIGITIFY_GEO_KEYWORDS } from "../../lib/seo-keywords-chandigarh";
 
 export const metadata: Metadata = {
-  title: "Why Godigitify™ | Best IT Company in Chandigarh & Mohali",
+  title: "Why Godigitify | Diagnosis-First Strategy, Software & Growth",
   description:
-    "Why Godigitify™ is ranked among the best IT companies in Chandigarh & Mohali: AI-native velocity, custom software craftsmanship, zero legacy drag & ROI.",
+    "See how Godigitify aligns brand strategy, websites, custom software and growth marketing into one practical, measurable system.",
   keywords: [
+    "why Godigitify",
+    "business growth partner India",
+    "diagnosis-first digital strategy",
+    "connected brand website software growth",
     ...WHY_GODIGITIFY_GEO_KEYWORDS,
-    "enterprise AI and IT consulting partner",
-    "why choose Godigitify",
-    "AI agency vs traditional IT",
-    "enterprise software craftsmanship",
-    "technology consulting advantages",
-    "digital transformation partner",
-    "zero legacy bloat",
   ],
   alternates: buildLanguageAlternates("/why-godigitify"),
   other: GEO_META_TAGS,
   openGraph: {
-    title: "Why Godigitify™ | Best IT Company in Chandigarh & Mohali",
+    title: "Why Godigitify | Diagnosis-First Strategy, Software & Growth",
     description:
-      "Why Godigitify™ is ranked among the best IT companies in Chandigarh & Mohali: AI-native velocity, custom software craftsmanship, zero legacy drag & ROI.",
+      "See how Godigitify aligns brand strategy, websites, custom software and growth marketing into one practical, measurable system.",
     url: `${SITE_URL}/why-godigitify`,
     locale: "en_IN",
     alternateLocale: ["en_US"],
@@ -44,15 +41,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Why Godigitify™ | Best IT Company in Chandigarh & Mohali",
+        alt: "Why Godigitify | Diagnosis-First Strategy, Software & Growth",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Why Godigitify™ | Best IT Company in Chandigarh & Mohali",
+    title: "Why Godigitify | Diagnosis-First Strategy, Software & Growth",
     description:
-      "Why Godigitify™ is ranked among the best IT companies in Chandigarh & Mohali: AI-native velocity, custom software craftsmanship, zero legacy drag & ROI.",
+      "See how Godigitify aligns brand strategy, websites, custom software and growth marketing into one practical, measurable system.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -64,10 +61,10 @@ const jsonLdWhyGodigitify = {
       "@type": "WebPage",
       "@id": "https://godigitify.com/why-godigitify#webpage",
       "url": "https://godigitify.com/why-godigitify",
-      "name": "Why Godigitify™ | Best IT Company in Chandigarh & Mohali",
+      "name": "Why Godigitify | Diagnosis-First Strategy, Software & Growth",
       "description":
-        "Why Godigitify™ is ranked among the best IT companies in Chandigarh & Mohali: AI-native velocity, custom software craftsmanship, zero legacy drag & ROI.",
-      "keywords": "best IT company in chandigarh, best IT company in mohali, enterprise AI and IT consulting partner, top IT company in chandigarh, top IT company in mohali",
+        "See how Godigitify aligns brand strategy, websites, custom software and growth marketing into one practical, measurable system.",
+      "keywords": "why Godigitify, business growth partner, diagnosis-first digital strategy, custom software, growth marketing",
       "isPartOf": { "@id": WEBSITE_ID },
       "inLanguage": "en-IN",
       "publisher": { "@id": ORG_ID }

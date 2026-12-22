@@ -17,28 +17,23 @@ import {
 import { CONTACT_GEO_KEYWORDS } from "../../lib/seo-keywords-chandigarh";
 
 export const metadata: Metadata = {
-  title: "Contact Godigitify™ | Tech & AI Advisory Office",
+  title: "Contact Godigitify | Discuss Your Business Requirements",
   description:
-    "Connect with Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals.",
+    "Tell Godigitify what you are trying to improve across brand, website, software or growth. Start with a clear conversation.",
   keywords: [
-    "technology consulting and AI advisory",
-    "best IT company in chandigarh",
-    "best IT company in mohali",
+    "contact Godigitify",
+    "business growth consultation",
+    "website design and development enquiry",
+    "custom software requirements",
+    "SEO and growth marketing consultation",
     ...CONTACT_GEO_KEYWORDS,
-    "IT company in chandigarh contact number",
-    "software company in mohali contact",
-    "Godigitify office chandigarh mohali zirakpur",
-    "technology advisory booking",
-    "software architecture consultation",
-    "schedule AI consultation",
-    "request technical proposal",
   ],
   alternates: buildLanguageAlternates("/contact"),
   other: GEO_META_TAGS,
   openGraph: {
-    title: "Contact Godigitify™ | Tech & AI Advisory Office",
+    title: "Contact Godigitify | Discuss Your Business Requirements",
     description:
-      "Connect with Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals.",
+      "Tell Godigitify what you are trying to improve across brand, website, software or growth. Start with a clear conversation.",
     url: `${SITE_URL}/contact`,
     locale: "en_IN",
     alternateLocale: ["en_US"],
@@ -48,15 +43,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Contact Godigitify™ | Tech & AI Advisory Office",
+        alt: "Contact Godigitify | Discuss Your Business Requirements",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Godigitify™ | Tech & AI Advisory Office",
+    title: "Contact Godigitify | Discuss Your Business Requirements",
     description:
-      "Connect with Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals.",
+      "Tell Godigitify what you are trying to improve across brand, website, software or growth. Start with a clear conversation.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -68,10 +63,10 @@ const jsonLdContact = {
       "@type": "ContactPage",
       "@id": "https://godigitify.com/contact#contactpage",
       "url": "https://godigitify.com/contact",
-      "name": "Contact Godigitify™ | Tech & AI Advisory Office",
+      "name": "Contact Godigitify | Discuss Your Business Requirements",
       "description":
-        "Connect with Godigitify's technology consulting office in Chandigarh & Mohali (Zirakpur). Schedule an AI consultation or request enterprise software proposals.",
-      "keywords": "technology consulting and AI advisory, IT company in chandigarh contact number, software company in mohali contact",
+        "Tell Godigitify what you are trying to improve across brand, website, software or growth. Start with a clear conversation.",
+      "keywords": "contact Godigitify, discuss business requirements, brand, website, software, growth",
       "isPartOf": { "@id": WEBSITE_ID },
       "mainEntity": { "@id": LOCAL_BUSINESS_ID },
       "inLanguage": "en-IN"

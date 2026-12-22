@@ -1,9 +1,8 @@
 import React from "react";
-import HeroSection from "./HeroSection";
+import GodigitifyJourney from "./journey/GodigitifyJourney";
 import StatsSection from "./StatsSection";
 import PartnersSection from "./PartnersSection";
 import SolutionsSection from "./SolutionsSection";
-import ProcessSection from "./ProcessSection";
 import ReviewSection from "./ReviewSection";
 import TechSection from "./TechSection";
 import FAQSection from "./FAQSection";
@@ -16,8 +15,8 @@ import OtherResource from "./OtherResource";
 export default function HomePageSections() {
   return (
     <div className="flex flex-col w-full bg-black">
-      {/* 1. Hero Section with 3-Card Carousel */}
-      <HeroSection />
+      {/* 1. Cinematic scroll journey: From an Idea to a Digital Reality (journey/) */}
+      <GodigitifyJourney />
 
       {/* 2. Scale & Impact Metrics (Black Background Stats) */}
       <StatsSection />
@@ -27,9 +26,6 @@ export default function HomePageSections() {
 
       {/* 4. Full-Spectrum Solutions Stacking Cards */}
       <SolutionsSection />
-
-      {/* 5. Our Trusted Process Section */}
-      <ProcessSection />
 
       <OurWorkSection />
 

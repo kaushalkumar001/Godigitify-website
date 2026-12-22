@@ -55,8 +55,10 @@ import {
   FileText,
   BookOpen,
   Newspaper,
+  PenLine,
 } from "lucide-react";
 import Logo from "./Logo";
+import { INDUSTRIES } from "../industries/industriesData";
 
 export const INSIGHTS_MEGA_DATA = {
   reports: [
@@ -377,8 +379,9 @@ export const COMPANY_CARDS_DATA: CompanyCardItem[] = [
 ];
 
 export default function Navbar() {
-  const [activeMenu, setActiveMenu] = useState<"products" | "solutions" | "company" | "insights" | null>(null);
+  const [activeMenu, setActiveMenu] = useState<"products" | "solutions" | "industry" | "company" | "insights" | null>(null);
   const [selectedDay, setSelectedDay] = useState<number>(0);
+  const [activeIndustry, setActiveIndustry] = useState<number>(0);
   const [calendarDays, setCalendarDays] = useState<{ day: string; date: string }[]>([]);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -392,7 +395,7 @@ export default function Navbar() {
 
   const displayDays = calendarDays.length > 0 ? calendarDays : getUpcomingDays(5);
 
-  const handleMouseEnter = (menu: "products" | "solutions" | "company" | "insights") => {
+  const handleMouseEnter = (menu: "products" | "solutions" | "industry" | "company" | "insights") => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
@@ -475,7 +478,7 @@ export default function Navbar() {
 
           {/* Center: Absolute Fixed Navigation (Immune to any sibling layout changes) */}
           <nav
-            className="hidden md:flex items-center space-x-6 lg:space-x-8 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+            className="hidden lg:flex items-center space-x-5 xl:space-x-7 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
             onMouseEnter={() => {
               if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current);
@@ -494,14 +497,14 @@ export default function Navbar() {
                 onClick={() =>
                   setActiveMenu(activeMenu === "products" ? null : "products")
                 }
-                className={`group inline-flex items-center gap-1.5 py-1 text-sm lg:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
+                className={`group inline-flex items-center gap-1.5 py-1 text-sm xl:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
                   activeMenu === "products" || pathname === "/products" || pathname?.startsWith("/products")
                     ? "text-[#47216B] font-semibold"
                     : "text-neutral-800 hover:text-[#47216B]"
                 }`}
                 aria-expanded={activeMenu === "products"}
               >
-                <span className="shrink-0">Products</span>
+                <span className="shrink-0">Services</span>
                 <span className="w-4 h-4 inline-flex items-center justify-center shrink-0">
                   <ChevronDown
                     className={`w-4 h-4 shrink-0 transition-transform duration-200 transform-gpu origin-center ${
@@ -524,7 +527,7 @@ export default function Navbar() {
                 onClick={() =>
                   setActiveMenu(activeMenu === "solutions" ? null : "solutions")
                 }
-                className={`group inline-flex items-center gap-1.5 py-1 text-sm lg:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
+                className={`group inline-flex items-center gap-1.5 py-1 text-sm xl:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
                   activeMenu === "solutions" || pathname === "/solutions"
                     ? "text-[#47216B] font-semibold"
                     : "text-neutral-800 hover:text-[#47216B]"
@@ -544,6 +547,36 @@ export default function Navbar() {
               </button>
             </div>
 
+            {/* Industry Trigger */}
+            <div
+              className="shrink-0"
+              onMouseEnter={() => handleMouseEnter("industry")}
+            >
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveMenu(activeMenu === "industry" ? null : "industry")
+                }
+                className={`group inline-flex items-center gap-1.5 py-1 text-sm xl:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
+                  activeMenu === "industry" || pathname?.startsWith("/industries")
+                    ? "text-[#47216B] font-semibold"
+                    : "text-neutral-800 hover:text-[#47216B]"
+                }`}
+                aria-expanded={activeMenu === "industry"}
+              >
+                <span className="shrink-0">Industry</span>
+                <span className="w-4 h-4 inline-flex items-center justify-center shrink-0">
+                  <ChevronDown
+                    className={`w-4 h-4 shrink-0 transition-transform duration-200 transform-gpu origin-center ${
+                      activeMenu === "industry"
+                        ? "rotate-180 text-[#47216B]"
+                        : "text-neutral-500 group-hover:text-[#47216B]"
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
+
             {/* Company Trigger */}
             <div
               className="shrink-0"
@@ -554,7 +587,7 @@ export default function Navbar() {
                 onClick={() =>
                   setActiveMenu(activeMenu === "company" ? null : "company")
                 }
-                className={`group inline-flex items-center gap-1.5 py-1 text-sm lg:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
+                className={`group inline-flex items-center gap-1.5 py-1 text-sm xl:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
                   activeMenu === "company" ||
                   pathname === "/about" ||
                   pathname?.startsWith("/about") ||
@@ -588,7 +621,7 @@ export default function Navbar() {
                 onClick={() =>
                   setActiveMenu(activeMenu === "insights" ? null : "insights")
                 }
-                className={`group inline-flex items-center gap-1.5 py-1 text-sm lg:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
+                className={`group inline-flex items-center gap-1.5 py-1 text-sm xl:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
                   activeMenu === "insights" ||
                   pathname === "/insights" ||
                   pathname?.startsWith("/insights")
@@ -612,7 +645,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right: Actions */}
-          <div className="hidden md:flex items-center space-x-5 lg:space-x-6 z-10 shrink-0">
+          <div className="hidden lg:flex items-center space-x-5 lg:space-x-6 z-10 shrink-0">
             <Link
               href="/contact"
               className="inline-flex items-center justify-center bg-[#47216B] hover:bg-[#361952] text-white font-semibold text-xs lg:text-sm uppercase tracking-wider px-6 py-2.5 rounded-sm transition-all duration-200 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] select-none"
@@ -622,7 +655,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile hamburger button */}
-          <div className="flex md:hidden items-center space-x-2 z-10">
+          <div className="flex lg:hidden items-center space-x-2 z-10">
             <Link
               href="/contact"
               className="bg-[#47216B] hover:bg-[#361952] text-white font-bold text-xs uppercase px-3 py-1.5 rounded-sm transition-colors"
@@ -1036,6 +1069,141 @@ export default function Navbar() {
                   </motion.div>
                 )}
 
+                {activeMenu === "industry" && (
+                  <motion.div
+                    key="industry-panel"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.16, ease: "easeOut" }}
+                    className="w-full"
+                  >
+                    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 min-h-[440px]">
+                      {/* Left: numbered industry index (hover / focus to preview) */}
+                      <div className="flex flex-col">
+                        <div className="flex items-baseline justify-between mb-5">
+                          <h3 className="text-[32px] sm:text-[36px] font-bold text-neutral-900 tracking-tight">
+                            Industries
+                          </h3>
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
+                            {String(INDUSTRIES.length).padStart(2, "0")} sectors
+                          </span>
+                        </div>
+                        <ul className="border-t border-neutral-200">
+                          {INDUSTRIES.map((ind, i) => {
+                            const Icon = ind.icon;
+                            const on = i === activeIndustry;
+                            return (
+                              <li key={ind.slug}>
+                                <Link
+                                  href={`/industries#${ind.slug}`}
+                                  onMouseEnter={() => setActiveIndustry(i)}
+                                  onFocus={() => setActiveIndustry(i)}
+                                  onClick={() => setActiveMenu(null)}
+                                  className={`relative flex items-center gap-4 py-3 pl-3 pr-2 border-b border-neutral-200 transition-colors ${
+                                    on ? "text-[#5B2D90] bg-[#5B2D90]/[0.04]" : "text-neutral-800 hover:text-[#5B2D90]"
+                                  }`}
+                                >
+                                  <span
+                                    className={`absolute left-0 top-0 bottom-0 w-[2px] transition-colors ${on ? "bg-[#5B2D90]" : "bg-transparent"}`}
+                                  />
+                                  <span className={`text-[11px] font-mono tabular-nums w-5 ${on ? "text-[#5B2D90]" : "text-neutral-400"}`}>
+                                    {String(i + 1).padStart(2, "0")}
+                                  </span>
+                                  <Icon className="w-[18px] h-[18px] shrink-0" />
+                                  <span className="text-[16px] font-medium flex-1">{ind.short}</span>
+                                  <ArrowRight
+                                    className={`w-4 h-4 transition-all duration-200 ${on ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-1"}`}
+                                  />
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+
+                      {/* Right: dark feature pane for the highlighted industry */}
+                      <div className="relative overflow-hidden bg-[#0B1F3A] text-white p-8 sm:p-10 flex flex-col min-h-[440px]">
+                        <div
+                          className="absolute inset-0 pointer-events-none opacity-[0.06]"
+                          style={{
+                            backgroundImage:
+                              "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)",
+                            backgroundSize: "48px 48px",
+                          }}
+                        />
+                        <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#5B2D90] blur-[110px] opacity-60 pointer-events-none" />
+                        <AnimatePresence mode="wait" initial={false}>
+                          {(() => {
+                            const ind = INDUSTRIES[activeIndustry];
+                            const Icon = ind.icon;
+                            return (
+                              <motion.div
+                                key={ind.slug}
+                                initial={{ opacity: 0, y: 8 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -8 }}
+                                transition={{ duration: 0.18, ease: "easeOut" }}
+                                className="relative z-10 flex flex-col h-full"
+                              >
+                                <div className="flex items-center justify-between">
+                                  <span className="w-12 h-12 grid place-items-center bg-[#5B2D90]">
+                                    <Icon className="w-6 h-6 text-white" />
+                                  </span>
+                                  <span className="text-[12px] font-mono tracking-[0.2em] text-white/50">
+                                    {String(activeIndustry + 1).padStart(2, "0")} / {String(INDUSTRIES.length).padStart(2, "0")}
+                                  </span>
+                                </div>
+                                <h4 className="mt-6 text-[28px] sm:text-[32px] font-bold leading-tight tracking-tight max-w-lg">
+                                  {ind.name}
+                                </h4>
+                                <p className="mt-3 text-[15px] text-white/70 max-w-lg leading-relaxed">{ind.challenge}</p>
+                                <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9B6F2]">
+                                  What we build
+                                </p>
+                                <ul className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                  {ind.builds.map((b) => (
+                                    <li
+                                      key={b}
+                                      className="flex items-start gap-2 border border-white/15 bg-white/[0.04] px-3 py-3 text-[13px] leading-snug"
+                                    >
+                                      <CheckCircle2 className="w-4 h-4 text-[#C9B6F2] shrink-0 mt-px" />
+                                      <span>{b}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                                <div className="mt-auto pt-6 border-t border-white/10 flex flex-wrap items-end justify-between gap-4">
+                                  <div>
+                                    <p className="text-[11px] uppercase tracking-[0.2em] text-white/50">Outcome</p>
+                                    <p className="text-[18px] font-semibold mt-1">{ind.outcome}</p>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    <Link
+                                      href={`/industries#${ind.slug}`}
+                                      onClick={() => setActiveMenu(null)}
+                                      className="inline-flex items-center gap-2 bg-white text-[#0B1F3A] text-[13px] font-semibold px-5 py-3 hover:bg-[#EDE6FA] transition-colors group"
+                                    >
+                                      Explore {ind.short}
+                                      <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                                    </Link>
+                                    <Link
+                                      href="/industries"
+                                      onClick={() => setActiveMenu(null)}
+                                      className="text-[13px] font-medium text-white/70 hover:text-white px-3 py-3 transition-colors"
+                                    >
+                                      All industries
+                                    </Link>
+                                  </div>
+                                </div>
+                              </motion.div>
+                            );
+                          })()}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
                 {activeMenu === "company" && (
                   <motion.div
                     key="company-panel"
@@ -1074,11 +1242,11 @@ export default function Navbar() {
 
                         {/* Title & Navigation Links */}
                         <div className="relative z-10">
-                          <h3 className="text-[32px] sm:text-[36px] font-bold text-neutral-900 tracking-tight mb-8">
+                          <h3 className="text-[32px] sm:text-[36px] font-bold text-neutral-900 tracking-tight mb-6">
                             Company
                           </h3>
 
-                          <ul className="space-y-4">
+                          <ul className="space-y-3">
                             <li>
                               <Link
                                 href="/about"
@@ -1086,6 +1254,15 @@ export default function Navbar() {
                                 className="text-[17px] sm:text-[19px] font-normal text-neutral-900 hover:text-[#5B2D90] transition-colors inline-block"
                               >
                                 About Us
+                              </Link>
+                            </li>
+                            <li>
+                              <Link
+                                href="/#our-work"
+                                onClick={() => setActiveMenu(null)}
+                                className="text-[17px] sm:text-[19px] font-normal text-neutral-900 hover:text-[#5B2D90] transition-colors inline-block"
+                              >
+                                Our Work
                               </Link>
                             </li>
                             <li>
@@ -1273,11 +1450,11 @@ export default function Navbar() {
 
                         {/* Title & Navigation Links */}
                         <div className="relative z-10">
-                          <h3 className="text-[32px] sm:text-[36px] font-bold text-neutral-900 tracking-tight mb-8">
+                          <h3 className="text-[32px] sm:text-[36px] font-bold text-neutral-900 tracking-tight mb-6">
                             Insights
                           </h3>
 
-                          <ul className="space-y-4">
+                          <ul className="space-y-3">
                             <li>
                               <Link
                                 href="/insights#report"
@@ -1303,6 +1480,15 @@ export default function Navbar() {
                                 className="text-[17px] sm:text-[19px] font-normal text-neutral-900 hover:text-[#5B2D90] transition-colors inline-block"
                               >
                                 Article
+                              </Link>
+                            </li>
+                            <li>
+                              <Link
+                                href="/insights#blog"
+                                onClick={() => setActiveMenu(null)}
+                                className="text-[17px] sm:text-[19px] font-normal text-neutral-900 hover:text-[#5B2D90] transition-colors inline-block"
+                              >
+                                Blogs
                               </Link>
                             </li>
                             <li>
@@ -1376,7 +1562,7 @@ export default function Navbar() {
                                 <span className="text-[#5B2D90] font-semibold">Report</span>
                                 <span>Guide</span>
                                 <span>Article</span>
-                                <span>Benchmarks</span>
+                                <span>Blogs</span>
                                 <span>Whitepapers</span>
                                 <span>Q1 2026</span>
                               </div>
@@ -1441,7 +1627,7 @@ export default function Navbar() {
       </AnimatePresence>
 
       {mobileOpen && (
-        <div className="md:hidden bg-white/98 backdrop-blur-2xl border-b border-neutral-200 px-4 pt-4 pb-8 space-y-5 animate-in slide-in-from-top duration-300 shadow-2xl max-h-[85vh] overflow-y-auto">
+        <div className="lg:hidden bg-white/98 backdrop-blur-2xl border-b border-neutral-200 px-4 pt-4 pb-8 space-y-5 animate-in slide-in-from-top duration-300 shadow-2xl max-h-[85vh] overflow-y-auto">
           <div className="space-y-1">
             <p className="text-[11px] font-bold text-neutral-500 uppercase tracking-widest px-3 mb-1">
               Services
@@ -1499,6 +1685,26 @@ export default function Navbar() {
           </div>
 
           <div className="space-y-1 pt-2 border-t border-neutral-200">
+            <p className="text-[11px] font-bold text-neutral-500 uppercase tracking-widest px-3 mb-1">
+              Industry
+            </p>
+            {INDUSTRIES.map((ind) => {
+              const Icon = ind.icon;
+              return (
+                <Link
+                  key={ind.slug}
+                  href={`/industries#${ind.slug}`}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
+                >
+                  <Icon className="w-4 h-4 text-[#5B2D90] shrink-0" />
+                  <span>{ind.short}</span>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="space-y-1 pt-2 border-t border-neutral-200">
             <p className="text-[11px] font-bold text-neutral-500 uppercase tracking-widest px-3">
               Company
             </p>
@@ -1511,6 +1717,13 @@ export default function Navbar() {
                 {item.title}
               </Link>
             ))}
+            <Link
+              href="/#our-work"
+              onClick={() => setMobileOpen(false)}
+              className="block px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
+            >
+              Our Work
+            </Link>
           </div>
 
           <div className="space-y-1 pt-2 border-t border-neutral-200">
@@ -1550,6 +1763,17 @@ export default function Navbar() {
               </div>
               <ChevronRight className="w-4 h-4 text-neutral-400" />
             </Link>
+            <Link
+              href="/insights#blog"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-between px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
+            >
+              <div className="flex items-center gap-2.5">
+                <PenLine className="w-4 h-4 text-[#5B2D90]" />
+                <span>Blogs</span>
+              </div>
+              <ChevronRight className="w-4 h-4 text-neutral-400" />
+            </Link>
           </div>
 
           <div className="pt-2 border-t border-neutral-200 space-y-2">
@@ -1559,6 +1783,13 @@ export default function Navbar() {
               className="block px-3 py-2 text-sm font-semibold uppercase tracking-wider text-neutral-800 hover:text-[#47216B]"
             >
               All Solutions
+            </Link>
+            <Link
+              href="/industries"
+              onClick={() => setMobileOpen(false)}
+              className="block px-3 py-2 text-sm font-semibold uppercase tracking-wider text-neutral-800 hover:text-[#47216B]"
+            >
+              All Industries
             </Link>
             <Link
               href="/insights"

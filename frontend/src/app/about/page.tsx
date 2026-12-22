@@ -17,24 +17,24 @@ import {
 import { ABOUT_GEO_KEYWORDS } from "../../lib/seo-keywords-chandigarh";
 
 export const metadata: Metadata = {
-  title: "About Godigitify™ | Enterprise Tech & AI Consulting",
+  title: "About Godigitify | Strategy, Technology & Growth",
   description:
-    "Discover Godigitify™: enterprise technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
+    "Meet Godigitify, a business growth and technology partner connecting strategy, design, software and growth execution.",
   keywords: [
-    "enterprise technology consulting firm",
-    ...ABOUT_GEO_KEYWORDS,
-    "top IT companies in mohali",
     "about Godigitify",
-    "tech innovation partners",
-    "custom enterprise software studio",
-    "digital strategy leaders",
+    "business growth and technology partner",
+    "brand strategy",
+    "digital experience",
+    "custom software",
+    "growth execution",
+    ...ABOUT_GEO_KEYWORDS,
   ],
   alternates: buildLanguageAlternates("/about"),
   other: GEO_META_TAGS,
   openGraph: {
-    title: "About Godigitify™ | Enterprise Tech & AI Consulting",
+    title: "About Godigitify | Strategy, Technology & Growth",
     description:
-      "Discover Godigitify™: enterprise technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
+      "Meet Godigitify, a business growth and technology partner connecting strategy, design, software and growth execution.",
     url: `${SITE_URL}/about`,
     locale: "en_IN",
     alternateLocale: ["en_US"],
@@ -44,15 +44,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "About Godigitify™ | Enterprise Tech & AI Consulting",
+        alt: "About Godigitify | Strategy, Technology & Growth",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Godigitify™ | Enterprise Tech & AI Consulting",
+    title: "About Godigitify | Strategy, Technology & Growth",
     description:
-      "Discover Godigitify™: enterprise technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
+      "Meet Godigitify, a business growth and technology partner connecting strategy, design, software and growth execution.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
@@ -64,10 +64,10 @@ const jsonLdAbout = {
       "@type": "AboutPage",
       "@id": "https://godigitify.com/about#aboutpage",
       "url": "https://godigitify.com/about",
-      "name": "About Godigitify™ | Enterprise Tech & AI Consulting",
+      "name": "About Godigitify | Strategy, Technology & Growth",
       "description":
-        "Discover Godigitify™: enterprise technology consulting and engineering leadership team based in Chandigarh & Mohali. Meet our architects building enterprise AI.",
-      "keywords": "enterprise technology consulting firm, technology consulting in chandigarh, technology consulting in mohali",
+        "Meet Godigitify, a business growth and technology partner connecting strategy, design, software and growth execution.",
+      "keywords": "about Godigitify, business growth and technology partner, strategy, design, software, growth execution",
       "isPartOf": {
         "@id": WEBSITE_ID
       },

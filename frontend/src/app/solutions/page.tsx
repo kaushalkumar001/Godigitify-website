@@ -13,26 +13,22 @@ import {
 import { SOLUTIONS_GEO_KEYWORDS } from "../../lib/seo-keywords-chandigarh";
 
 export const metadata: Metadata = {
-  title: "Enterprise Digital Solutions, Cloud & AI | Godigitify™",
+  title: "Custom Software Development Company | Godigitify",
   description:
-    "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation engineered by Godigitify™ in Chandigarh & Mohali.",
+    "Godigitify builds custom business software, dashboards, portals and connected workflows designed around your real operating needs.",
   keywords: [
-    "enterprise digital solutions and AI automation",
-    ...SOLUTIONS_GEO_KEYWORDS,
-    "cloud modernization services",
-    "real-time data pipeline engineering",
-    "intelligent process automation",
-    "autonomous agent development",
-    "Kubernetes DevOps consulting",
-    "enterprise AI consulting",
     "custom software development company",
+    "CRM and ERP software development",
+    "business workflow automation",
+    "AI automation services",
+    ...SOLUTIONS_GEO_KEYWORDS,
   ],
   alternates: buildLanguageAlternates("/solutions"),
   other: GEO_META_TAGS,
   openGraph: {
-    title: "Enterprise Digital Solutions, Cloud & AI | Godigitify™",
+    title: "Custom Software Development Company | Godigitify",
     description:
-      "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation engineered by Godigitify™ in Chandigarh & Mohali.",
+      "Godigitify builds custom business software, dashboards, portals and connected workflows designed around your real operating needs.",
     url: `${SITE_URL}/solutions`,
     locale: "en_IN",
     alternateLocale: ["en_US"],
@@ -42,15 +38,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Enterprise Digital Solutions, Cloud & AI | Godigitify™",
+        alt: "Custom Software Development Company | Godigitify",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Enterprise Digital Solutions, Cloud & AI | Godigitify™",
+    title: "Custom Software Development Company | Godigitify",
     description:
-      "Transform operations with enterprise digital solutions, cloud modernization & autonomous AI automation engineered by Godigitify™ in Chandigarh & Mohali.",
+      "Godigitify builds custom business software, dashboards, portals and connected workflows designed around your real operating needs.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };

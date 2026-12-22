@@ -13,25 +13,24 @@ import {
 import { PRODUCTS_GEO_KEYWORDS } from "../../lib/seo-keywords-chandigarh";
 
 export const metadata: Metadata = {
-  title: "Digital Products Studio & AI Platforms | Godigitify™",
+  title: "Digital Strategy, Software & Growth Services | Godigitify",
   description:
-    "Accelerate scale with Godigitify™: digital products studio and AI web platforms in Chandigarh & Mohali. Modern Next.js apps, SaaS & custom cloud software.",
+    "Explore Godigitify services across brand strategy, website development, e-commerce, custom software, SEO, performance marketing and automation.",
   keywords: [
-    "AI web platforms and digital products studio",
-    ...PRODUCTS_GEO_KEYWORDS,
-    "AI web platforms",
-    "AI website builder studio",
+    "digital strategy and technology services",
+    "digital growth services",
+    "brand strategy and identity",
+    "website design and development",
     "custom software development company",
-    "Next.js web development agency",
-    "SaaS product studio",
-    "cloud application modernization consulting",
+    "SEO and performance marketing services",
+    ...PRODUCTS_GEO_KEYWORDS,
   ],
   alternates: buildLanguageAlternates("/products"),
   other: GEO_META_TAGS,
   openGraph: {
-    title: "Digital Products Studio & AI Platforms | Godigitify™",
+    title: "Digital Strategy, Software & Growth Services | Godigitify",
     description:
-      "Accelerate scale with Godigitify™: digital products studio and AI web platforms in Chandigarh & Mohali. Modern Next.js apps, SaaS & custom cloud software.",
+      "Explore Godigitify services across brand strategy, website development, e-commerce, custom software, SEO, performance marketing and automation.",
     url: `${SITE_URL}/products`,
     locale: "en_IN",
     alternateLocale: ["en_US"],
@@ -41,15 +40,15 @@ export const metadata: Metadata = {
         url: "/logo/GodigitifyColoredLogo.png",
         width: 1200,
         height: 630,
-        alt: "Digital Products Studio & AI Platforms | Godigitify™",
+        alt: "Digital Strategy, Software & Growth Services | Godigitify",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Products Studio & AI Platforms | Godigitify™",
+    title: "Digital Strategy, Software & Growth Services | Godigitify",
     description:
-      "Accelerate scale with Godigitify™: digital products studio and AI web platforms in Chandigarh & Mohali. Modern Next.js apps, SaaS & custom cloud software.",
+      "Explore Godigitify services across brand strategy, website development, e-commerce, custom software, SEO, performance marketing and automation.",
     images: ["/logo/GodigitifyColoredLogo.png"],
   },
 };
