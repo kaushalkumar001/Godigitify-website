@@ -10,7 +10,8 @@ import {
   Utensils,
 } from "lucide-react";
 
-/** Shared by the Industry mega-menu (Navbar) and the /industries page. */
+/** Shared by the Industry mega-menu (Navbar), /industries and /industries/[slug].
+ *  Long page copy lives in industryPages.ts. */
 export interface Industry {
   slug: string;
   name: string;
@@ -20,6 +21,7 @@ export interface Industry {
   builds: string[];
   outcome: string;
   services: { label: string; href: string }[];
+  solutions: { label: string; href: string }[];
 }
 
 export const INDUSTRIES: Industry[] = [
@@ -34,6 +36,12 @@ export const INDUSTRIES: Industry[] = [
     services: [
       { label: "Mobile App Development", href: "/products#mobile-apps" },
       { label: "Cybersecurity & Digital Trust", href: "/products#cybersecurity" },
+      { label: "Enterprise Integrations", href: "/products#enterprise-integrations" },
+    ],
+    solutions: [
+      { label: "Data Integration & Connectivity", href: "/solutions#data-integration-connectivity" },
+      { label: "Operational Performance Analytics", href: "/solutions#operational-performance-analytics" },
+      { label: "AI-Ready Data Architecture", href: "/solutions#ai-ready-data-architecture" },
     ],
   },
   {
@@ -46,7 +54,13 @@ export const INDUSTRIES: Industry[] = [
     outcome: "Compliance-ready from day one",
     services: [
       { label: "AI & Agentic Solutions", href: "/products#ai-agentic-solutions" },
-      { label: "Data Engineering & Analytics", href: "/products#data-analytics" },
+      { label: "Cybersecurity & Digital Trust", href: "/products#cybersecurity" },
+      { label: "Custom Software Engineering", href: "/products#custom-software" },
+    ],
+    solutions: [
+      { label: "Real-Time Data Dashboards", href: "/solutions#real-time-data-dashboards" },
+      { label: "Predictive & Advanced Analytics", href: "/solutions#predictive-advanced-analytics" },
+      { label: "Executive & MIS Dashboards", href: "/solutions#executive-mis-dashboards" },
     ],
   },
   {
@@ -58,8 +72,14 @@ export const INDUSTRIES: Industry[] = [
     builds: ["Headless commerce storefronts", "Personalisation & recommendations", "Inventory & order integrations"],
     outcome: "Higher conversion, fewer stock-outs",
     services: [
-      { label: "Web & Digital Experience", href: "/products#web-digital" },
+      { label: "Web & Digital Experience Engineering", href: "/products#web-digital" },
       { label: "Enterprise Integrations", href: "/products#enterprise-integrations" },
+      { label: "UI/UX & Experience Design", href: "/products#ui-ux-design" },
+    ],
+    solutions: [
+      { label: "Customer Analytics", href: "/solutions#customer-analytics" },
+      { label: "Marketing & Campaign Analytics", href: "/solutions#marketing-campaign-analytics" },
+      { label: "Predictive & Advanced Analytics", href: "/solutions#predictive-advanced-analytics" },
     ],
   },
   {
@@ -72,7 +92,13 @@ export const INDUSTRIES: Industry[] = [
     outcome: "On time, every time",
     services: [
       { label: "Intelligent Process Automation", href: "/products#intelligent-process-automation" },
+      { label: "Mobile App Development", href: "/products#mobile-apps" },
       { label: "Custom Software Engineering", href: "/products#custom-software" },
+    ],
+    solutions: [
+      { label: "Real-Time Data Dashboards", href: "/solutions#real-time-data-dashboards" },
+      { label: "Operational Performance Analytics", href: "/solutions#operational-performance-analytics" },
+      { label: "Data Engineering & Pipelines", href: "/solutions#data-engineering-pipelines" },
     ],
   },
   {
@@ -86,6 +112,12 @@ export const INDUSTRIES: Industry[] = [
     services: [
       { label: "SaaS & Product Engineering", href: "/products#product-saas" },
       { label: "UI/UX & Experience Design", href: "/products#ui-ux-design" },
+      { label: "AI & Agentic Solutions", href: "/products#ai-agentic-solutions" },
+    ],
+    solutions: [
+      { label: "Customer Analytics", href: "/solutions#customer-analytics" },
+      { label: "Business Intelligence & Reporting", href: "/solutions#business-intelligence-reporting" },
+      { label: "Data Visualization & Insights", href: "/solutions#data-visualization-insights" },
     ],
   },
   {
@@ -99,6 +131,12 @@ export const INDUSTRIES: Industry[] = [
     services: [
       { label: "Data Engineering & Analytics", href: "/products#data-analytics" },
       { label: "Cloud & Application Modernization", href: "/products#cloud-modernization" },
+      { label: "AI & Agentic Solutions", href: "/products#ai-agentic-solutions" },
+    ],
+    solutions: [
+      { label: "Predictive & Advanced Analytics", href: "/solutions#predictive-advanced-analytics" },
+      { label: "Real-Time Data Dashboards", href: "/solutions#real-time-data-dashboards" },
+      { label: "Operational Performance Analytics", href: "/solutions#operational-performance-analytics" },
     ],
   },
   {
@@ -110,8 +148,14 @@ export const INDUSTRIES: Industry[] = [
     builds: ["Property portals & listings", "CRM & lead automation", "Tenant & facility apps"],
     outcome: "Faster deals, happier tenants",
     services: [
-      { label: "Web & Digital Experience", href: "/products#web-digital" },
+      { label: "Web & Digital Experience Engineering", href: "/products#web-digital" },
       { label: "Intelligent Process Automation", href: "/products#intelligent-process-automation" },
+      { label: "Mobile App Development", href: "/products#mobile-apps" },
+    ],
+    solutions: [
+      { label: "Marketing & Campaign Analytics", href: "/solutions#marketing-campaign-analytics" },
+      { label: "Executive & MIS Dashboards", href: "/solutions#executive-mis-dashboards" },
+      { label: "Business Intelligence & Reporting", href: "/solutions#business-intelligence-reporting" },
     ],
   },
   {
@@ -124,7 +168,13 @@ export const INDUSTRIES: Industry[] = [
     outcome: "Smoother stays, repeat guests",
     services: [
       { label: "Mobile App Development", href: "/products#mobile-apps" },
-      { label: "Data Engineering & Analytics", href: "/products#data-analytics" },
+      { label: "Web & Digital Experience Engineering", href: "/products#web-digital" },
+      { label: "Enterprise Integrations", href: "/products#enterprise-integrations" },
+    ],
+    solutions: [
+      { label: "Predictive & Advanced Analytics", href: "/solutions#predictive-advanced-analytics" },
+      { label: "Customer Analytics", href: "/solutions#customer-analytics" },
+      { label: "Real-Time Data Dashboards", href: "/solutions#real-time-data-dashboards" },
     ],
   },
 ];

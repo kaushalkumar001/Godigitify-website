@@ -21,19 +21,19 @@ export default function IndustriesPage() {
             around the realities of your industry.
           </p>
 
-          {/* Jump navigation */}
-          <nav aria-label="Jump to industry" className="mt-10 flex flex-wrap gap-2">
+          {/* Sector pages */}
+          <nav aria-label="Industries" className="mt-10 flex flex-wrap gap-2">
             {INDUSTRIES.map((ind) => {
               const Icon = ind.icon;
               return (
-                <a
+                <Link
                   key={ind.slug}
-                  href={`#${ind.slug}`}
+                  href={`/industries/${ind.slug}`}
                   className="inline-flex items-center gap-2 px-4 py-2.5 border border-neutral-200 bg-white text-sm font-medium text-neutral-800 hover:border-[#5B2D90] hover:text-[#5B2D90] transition-colors"
                 >
                   <Icon className="w-4 h-4 text-[#5B2D90]" />
                   {ind.short}
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -63,7 +63,11 @@ export default function IndustriesPage() {
                     {String(i + 1).padStart(2, "0")} / {String(INDUSTRIES.length).padStart(2, "0")}
                   </span>
                 </div>
-                <h2 className="mt-8 text-2xl sm:text-3xl font-bold tracking-tight leading-tight">{ind.name}</h2>
+                <h2 className="mt-8 text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
+                  <Link href={`/industries/${ind.slug}`} className="hover:underline underline-offset-4 decoration-1">
+                    {ind.name}
+                  </Link>
+                </h2>
                 <p className={`mt-4 text-base leading-relaxed ${dark ? "text-white/70" : "text-neutral-600"}`}>{ind.challenge}</p>
                 <div className={`mt-auto pt-8 ${dark ? "text-white" : "text-neutral-900"}`}>
                   <p className={`text-[11px] uppercase tracking-[0.2em] ${dark ? "text-white/50" : "text-neutral-400"}`}>Outcome</p>
@@ -91,10 +95,10 @@ export default function IndustriesPage() {
                 </ul>
 
                 <p className={`mt-8 text-[11px] font-semibold uppercase tracking-[0.2em] ${dark ? "text-white/50" : "text-neutral-400"}`}>
-                  Related services
+                  Related services and solutions
                 </p>
                 <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-                  {ind.services.map((sv) => (
+                  {[...ind.services, ...ind.solutions].map((sv) => (
                     <Link
                       key={sv.label}
                       href={sv.href}
@@ -108,15 +112,23 @@ export default function IndustriesPage() {
                   ))}
                 </div>
 
-                <div className="mt-auto pt-10">
+                <div className="mt-auto pt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
                   <Link
-                    href={`/contact?industry=${encodeURIComponent(ind.short)}`}
+                    href={`/industries/${ind.slug}`}
                     className={`inline-flex items-center gap-2 px-6 py-3.5 text-[13px] font-semibold transition-colors group ${
                       dark ? "bg-white text-[#0B1F3A] hover:bg-[#EDE6FA]" : "bg-[#1E1E22] text-white hover:bg-black"
                     }`}
                   >
-                    Talk to us about {ind.short}
+                    Explore {ind.short}
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                  <Link
+                    href={`/contact?industry=${encodeURIComponent(ind.short)}`}
+                    className={`text-[13px] font-semibold underline underline-offset-4 decoration-1 transition-colors ${
+                      dark ? "text-white/80 hover:text-white" : "text-neutral-700 hover:text-[#5B2D90]"
+                    }`}
+                  >
+                    Talk to us
                   </Link>
                 </div>
               </div>

@@ -11,33 +11,12 @@ import {
   X,
   ArrowRight,
   Sparkles,
-  Layout,
   Palette,
   Globe,
-  ShoppingBag,
-  Calendar,
-  Lock,
-  CreditCard,
-  Mail,
   TrendingUp,
   BarChart3,
-  Camera,
-  Store,
-  Briefcase,
-  Building2,
-  Utensils,
   Activity,
-  Award,
-  Layers,
-  GraduationCap,
-  HeartPulse,
-  CircleDollarSign,
-  Film,
-  Truck,
-  HardHat,
-  MessageSquare,
   ChevronRight,
-  BrainCircuit,
   Code2,
   Layers3,
   Smartphone,
@@ -49,13 +28,7 @@ import {
   CheckCircle2,
   Server,
   Database,
-  UserCheck,
-  Target,
   Settings,
-  FileText,
-  BookOpen,
-  Newspaper,
-  PenLine,
 } from "lucide-react";
 import Logo from "./Logo";
 import { INDUSTRIES } from "../industries/industriesData";
@@ -378,12 +351,60 @@ export const COMPANY_CARDS_DATA: CompanyCardItem[] = [
   },
 ];
 
+type MenuKey = "products" | "solutions" | "industry" | "company" | "insights";
+
+const NAV_ITEMS: { key: MenuKey; label: string; paths: string[] }[] = [
+  { key: "products", label: "Services", paths: ["/products"] },
+  { key: "solutions", label: "Solutions", paths: ["/solutions"] },
+  { key: "industry", label: "Industries", paths: ["/industries"] },
+  { key: "company", label: "Company", paths: ["/about", "/careers", "/why-godigitify"] },
+  { key: "insights", label: "Insights", paths: ["/insights"] },
+];
+
+const MOBILE_GROUPS: { key: MenuKey; all?: { label: string; href: string }; links: { label: string; href: string }[] }[] = [
+  {
+    key: "products",
+    all: { label: "All services", href: "/products" },
+    links: [...PRODUCTS_MEGA_DATA.services, ...PRODUCTS_MEGA_DATA.technology].map((i) => ({ label: i.title, href: i.href })),
+  },
+  {
+    key: "solutions",
+    all: { label: "All solutions", href: "/solutions" },
+    links: SOLUTIONS_CARDS_DATA.map((i) => ({ label: i.title, href: i.href })),
+  },
+  {
+    key: "industry",
+    all: { label: "All industries", href: "/industries" },
+    links: INDUSTRIES.map((i) => ({ label: i.short, href: `/industries/${i.slug}` })),
+  },
+  {
+    key: "company",
+    links: [
+      { label: "About us", href: "/about" },
+      { label: "Our work", href: "/#our-work" },
+      { label: "Careers", href: "/careers" },
+      { label: "Why Godigitify", href: "/why-godigitify" },
+    ],
+  },
+  {
+    key: "insights",
+    all: { label: "All insights", href: "/insights" },
+    links: [
+      { label: "Reports", href: "/insights#report" },
+      { label: "Guides", href: "/insights#guide" },
+      { label: "Articles", href: "/insights#article" },
+      { label: "Blogs", href: "/insights#blog" },
+    ],
+  },
+];
+
 export default function Navbar() {
-  const [activeMenu, setActiveMenu] = useState<"products" | "solutions" | "industry" | "company" | "insights" | null>(null);
+  const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
   const [selectedDay, setSelectedDay] = useState<number>(0);
   const [activeIndustry, setActiveIndustry] = useState<number>(0);
   const [calendarDays, setCalendarDays] = useState<{ day: string; date: string }[]>([]);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileGroup, setMobileGroup] = useState<MenuKey | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -395,7 +416,7 @@ export default function Navbar() {
 
   const displayDays = calendarDays.length > 0 ? calendarDays : getUpcomingDays(5);
 
-  const handleMouseEnter = (menu: "products" | "solutions" | "industry" | "company" | "insights") => {
+  const handleMouseEnter = (menu: MenuKey) => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
@@ -429,8 +450,19 @@ export default function Navbar() {
         setScrolled(false);
       }
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setActiveMenu(null);
+      setMobileOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, []);
 
   useEffect(() => {
@@ -448,209 +480,73 @@ export default function Navbar() {
     setMobileOpen(false);
   }, [pathname]);
 
-  const isSolidDarkNavbar =
-    pathname === "/products" ||
-    pathname?.startsWith("/products") ||
-    pathname === "/about" ||
-    pathname?.startsWith("/about") ||
-    pathname === "/contact" ||
-    pathname?.startsWith("/contact") ||
-    pathname === "/careers" ||
-    pathname?.startsWith("/careers") ||
-    pathname === "/insights" ||
-    pathname?.startsWith("/insights");
+  const currentKey = NAV_ITEMS.find((i) => i.paths.some((p) => pathname?.startsWith(p)))?.key;
 
   return (
     <header
       ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-neutral-200/90 shadow-md py-3"
-          : "bg-white border-b border-neutral-200/80 shadow-xs py-3.5"
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300 ${
+        scrolled && !activeMenu && !mobileOpen
+          ? "bg-white/90 backdrop-blur-md border-neutral-200 shadow-[0_6px_24px_-12px_rgba(42,17,69,0.25)]"
+          : "bg-white border-neutral-200"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="flex items-center justify-between relative h-10">
+        <div className="flex items-center justify-between relative h-16 lg:h-[72px]">
           {/* Left: Logo */}
           <div className="flex items-center shrink-0 z-10">
             <Logo size="md" theme="colored" src="/logo/GodigitifyColoredLogo.png" />
           </div>
 
-          {/* Center: Absolute Fixed Navigation (Immune to any sibling layout changes) */}
+          {/* Center: main navigation. One bar slides between the open menu and the current page. */}
           <nav
-            className="hidden lg:flex items-center space-x-5 xl:space-x-7 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-            onMouseEnter={() => {
-              if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-                timeoutRef.current = null;
-              }
-            }}
+            aria-label="Main"
+            className="hidden lg:flex items-stretch h-full absolute left-1/2 top-0 -translate-x-1/2"
             onMouseLeave={handleMouseLeave}
           >
-            {/* Services Trigger */}
-            <div
-              className="shrink-0"
-              onMouseEnter={() => handleMouseEnter("products")}
-            >
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveMenu(activeMenu === "products" ? null : "products")
-                }
-                className={`group inline-flex items-center gap-1.5 py-1 text-sm xl:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
-                  activeMenu === "products" || pathname === "/products" || pathname?.startsWith("/products")
-                    ? "text-[#47216B] font-semibold"
-                    : "text-neutral-800 hover:text-[#47216B]"
-                }`}
-                aria-expanded={activeMenu === "products"}
-              >
-                <span className="shrink-0">Services</span>
-                <span className="w-4 h-4 inline-flex items-center justify-center shrink-0">
+            {NAV_ITEMS.map((item) => {
+              const open = activeMenu === item.key;
+              const marked = activeMenu ? open : item.key === currentKey;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onMouseEnter={() => handleMouseEnter(item.key)}
+                  onClick={(e) => {
+                    // hover already opened it for a mouse; keyboard and touch toggle
+                    const mouse = e.detail > 0 && window.matchMedia("(hover: hover)").matches;
+                    setActiveMenu(open && !mouse ? null : item.key);
+                  }}
+                  aria-expanded={open}
+                  aria-controls="mega-menu"
+                  className={`group relative inline-flex items-center gap-1.5 px-3.5 xl:px-5 text-[15px] xl:text-base font-medium cursor-pointer select-none transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#5B2D90] ${
+                    marked ? "text-[#47216B]" : "text-neutral-800 hover:text-[#47216B]"
+                  }`}
+                >
+                  {item.label}
                   <ChevronDown
-                    className={`w-4 h-4 shrink-0 transition-transform duration-200 transform-gpu origin-center ${
-                      activeMenu === "products"
-                        ? "rotate-180 text-[#47216B]"
-                        : "text-neutral-500 group-hover:text-[#47216B]"
-                    }`}
+                    aria-hidden
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${open ? "rotate-180" : "text-neutral-400 group-hover:text-[#47216B]"}`}
                   />
-                </span>
-              </button>
-            </div>
-
-            {/* Solutions Trigger */}
-            <div
-              className="shrink-0"
-              onMouseEnter={() => handleMouseEnter("solutions")}
-            >
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveMenu(activeMenu === "solutions" ? null : "solutions")
-                }
-                className={`group inline-flex items-center gap-1.5 py-1 text-sm xl:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
-                  activeMenu === "solutions" || pathname === "/solutions"
-                    ? "text-[#47216B] font-semibold"
-                    : "text-neutral-800 hover:text-[#47216B]"
-                }`}
-                aria-expanded={activeMenu === "solutions"}
-              >
-                <span className="shrink-0">Solutions</span>
-                <span className="w-4 h-4 inline-flex items-center justify-center shrink-0">
-                  <ChevronDown
-                    className={`w-4 h-4 shrink-0 transition-transform duration-200 transform-gpu origin-center ${
-                      activeMenu === "solutions"
-                        ? "rotate-180 text-[#47216B]"
-                        : "text-neutral-500 group-hover:text-[#47216B]"
-                    }`}
-                  />
-                </span>
-              </button>
-            </div>
-
-            {/* Industry Trigger */}
-            <div
-              className="shrink-0"
-              onMouseEnter={() => handleMouseEnter("industry")}
-            >
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveMenu(activeMenu === "industry" ? null : "industry")
-                }
-                className={`group inline-flex items-center gap-1.5 py-1 text-sm xl:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
-                  activeMenu === "industry" || pathname?.startsWith("/industries")
-                    ? "text-[#47216B] font-semibold"
-                    : "text-neutral-800 hover:text-[#47216B]"
-                }`}
-                aria-expanded={activeMenu === "industry"}
-              >
-                <span className="shrink-0">Industry</span>
-                <span className="w-4 h-4 inline-flex items-center justify-center shrink-0">
-                  <ChevronDown
-                    className={`w-4 h-4 shrink-0 transition-transform duration-200 transform-gpu origin-center ${
-                      activeMenu === "industry"
-                        ? "rotate-180 text-[#47216B]"
-                        : "text-neutral-500 group-hover:text-[#47216B]"
-                    }`}
-                  />
-                </span>
-              </button>
-            </div>
-
-            {/* Company Trigger */}
-            <div
-              className="shrink-0"
-              onMouseEnter={() => handleMouseEnter("company")}
-            >
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveMenu(activeMenu === "company" ? null : "company")
-                }
-                className={`group inline-flex items-center gap-1.5 py-1 text-sm xl:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
-                  activeMenu === "company" ||
-                  pathname === "/about" ||
-                  pathname?.startsWith("/about") ||
-                  pathname === "/careers" ||
-                  pathname?.startsWith("/careers")
-                    ? "text-[#47216B] font-semibold"
-                    : "text-neutral-800 hover:text-[#47216B]"
-                }`}
-                aria-expanded={activeMenu === "company"}
-              >
-                <span className="shrink-0">Company</span>
-                <span className="w-4 h-4 inline-flex items-center justify-center shrink-0">
-                  <ChevronDown
-                    className={`w-4 h-4 shrink-0 transition-transform duration-200 transform-gpu origin-center ${
-                      activeMenu === "company"
-                        ? "rotate-180 text-[#47216B]"
-                        : "text-neutral-500 group-hover:text-[#47216B]"
-                    }`}
-                  />
-                </span>
-              </button>
-            </div>
-
-            {/* Insights Trigger */}
-            <div
-              className="shrink-0"
-              onMouseEnter={() => handleMouseEnter("insights")}
-            >
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveMenu(activeMenu === "insights" ? null : "insights")
-                }
-                className={`group inline-flex items-center gap-1.5 py-1 text-sm xl:text-base font-medium tracking-wider uppercase transition-colors cursor-pointer select-none ${
-                  activeMenu === "insights" ||
-                  pathname === "/insights" ||
-                  pathname?.startsWith("/insights")
-                    ? "text-[#47216B] font-semibold"
-                    : "text-neutral-800 hover:text-[#47216B]"
-                }`}
-                aria-expanded={activeMenu === "insights"}
-              >
-                <span className="shrink-0">Insights</span>
-                <span className="w-4 h-4 inline-flex items-center justify-center shrink-0">
-                  <ChevronDown
-                    className={`w-4 h-4 shrink-0 transition-transform duration-200 transform-gpu origin-center ${
-                      activeMenu === "insights"
-                        ? "rotate-180 text-[#47216B]"
-                        : "text-neutral-500 group-hover:text-[#47216B]"
-                    }`}
-                  />
-                </span>
-              </button>
-            </div>
+                  {marked && (
+                    <motion.span
+                      layoutId="nav-marker"
+                      transition={{ type: "spring", stiffness: 520, damping: 42 }}
+                      className="absolute left-3.5 right-3.5 xl:left-5 xl:right-5 -bottom-px h-[3px] bg-[#5B2D90]"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </nav>
 
           {/* Right: Actions */}
-          <div className="hidden lg:flex items-center space-x-5 lg:space-x-6 z-10 shrink-0">
+          <div className="hidden lg:flex items-center z-10 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center bg-[#47216B] hover:bg-[#361952] text-white font-semibold text-xs lg:text-sm uppercase tracking-wider px-6 py-2.5 rounded-sm transition-all duration-200 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] select-none"
+              className="inline-flex items-center justify-center bg-[#47216B] hover:bg-[#361952] text-white font-medium text-[15px] h-11 px-6 transition-colors select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B2D90]"
             >
-              Contact
+              Contact us
             </Link>
           </div>
 
@@ -658,15 +554,16 @@ export default function Navbar() {
           <div className="flex lg:hidden items-center space-x-2 z-10">
             <Link
               href="/contact"
-              className="bg-[#47216B] hover:bg-[#361952] text-white font-bold text-xs uppercase px-3 py-1.5 rounded-sm transition-colors"
+              className="bg-[#47216B] hover:bg-[#361952] text-white font-medium text-sm px-4 h-10 inline-flex items-center transition-colors"
             >
               Contact
             </Link>
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="p-2 rounded-lg text-neutral-800 hover:text-black hover:bg-neutral-100 transition-colors"
-              aria-label="Toggle Menu"
+              className="p-2 -mr-2 text-neutral-900 hover:text-[#47216B] transition-colors"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -692,7 +589,8 @@ export default function Navbar() {
               duration: 0.2,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="absolute top-full left-0 right-0 w-full bg-white border-b border-neutral-200 shadow-2xl z-50 pointer-events-auto text-neutral-900"
+            id="mega-menu"
+            className="absolute top-full left-0 right-0 w-full bg-white border-b border-neutral-200 shadow-2xl z-50 pointer-events-auto text-neutral-900 max-h-[calc(100vh-73px)] overflow-y-auto overscroll-contain"
           >
             {/* Invisible top hover bridge */}
             <div className="absolute -top-3 left-0 right-0 h-3" />
@@ -1096,7 +994,7 @@ export default function Navbar() {
                             return (
                               <li key={ind.slug}>
                                 <Link
-                                  href={`/industries#${ind.slug}`}
+                                  href={`/industries/${ind.slug}`}
                                   onMouseEnter={() => setActiveIndustry(i)}
                                   onFocus={() => setActiveIndustry(i)}
                                   onClick={() => setActiveMenu(null)}
@@ -1158,20 +1056,37 @@ export default function Navbar() {
                                   {ind.name}
                                 </h4>
                                 <p className="mt-3 text-[15px] text-white/70 max-w-lg leading-relaxed">{ind.challenge}</p>
-                                <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9B6F2]">
-                                  What we build
-                                </p>
-                                <ul className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                  {ind.builds.map((b) => (
-                                    <li
-                                      key={b}
-                                      className="flex items-start gap-2 border border-white/15 bg-white/[0.04] px-3 py-3 text-[13px] leading-snug"
-                                    >
-                                      <CheckCircle2 className="w-4 h-4 text-[#C9B6F2] shrink-0 mt-px" />
-                                      <span>{b}</span>
-                                    </li>
+                                <div className="mt-7 mb-7 grid sm:grid-cols-3 gap-x-6 gap-y-6">
+                                  <div>
+                                    <p className="text-sm font-medium text-[#C9B6F2] pb-2.5 border-b border-white/20">What we build</p>
+                                    <ul className="mt-3 space-y-2.5 text-[14px] leading-snug text-white/85">
+                                      {ind.builds.map((b) => (
+                                        <li key={b}>{b}</li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                  {[
+                                    { title: "Services", items: ind.services },
+                                    { title: "Solutions", items: ind.solutions },
+                                  ].map((col) => (
+                                    <div key={col.title}>
+                                      <p className="text-sm font-medium text-[#C9B6F2] pb-2.5 border-b border-white/20">{col.title}</p>
+                                      <ul className="mt-3 space-y-2.5 text-[14px] leading-snug">
+                                        {col.items.map((it) => (
+                                          <li key={it.href}>
+                                            <Link
+                                              href={it.href}
+                                              onClick={() => setActiveMenu(null)}
+                                              className="text-white/85 hover:text-white hover:underline underline-offset-4 decoration-1"
+                                            >
+                                              {it.label}
+                                            </Link>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
                                   ))}
-                                </ul>
+                                </div>
                                 <div className="mt-auto pt-6 border-t border-white/10 flex flex-wrap items-end justify-between gap-4">
                                   <div>
                                     <p className="text-[11px] uppercase tracking-[0.2em] text-white/50">Outcome</p>
@@ -1179,7 +1094,7 @@ export default function Navbar() {
                                   </div>
                                   <div className="flex items-center gap-2">
                                     <Link
-                                      href={`/industries#${ind.slug}`}
+                                      href={`/industries/${ind.slug}`}
                                       onClick={() => setActiveMenu(null)}
                                       className="inline-flex items-center gap-2 bg-white text-[#0B1F3A] text-[13px] font-semibold px-5 py-3 hover:bg-[#EDE6FA] transition-colors group"
                                     >
@@ -1627,193 +1542,61 @@ export default function Navbar() {
       </AnimatePresence>
 
       {mobileOpen && (
-        <div className="lg:hidden bg-white/98 backdrop-blur-2xl border-b border-neutral-200 px-4 pt-4 pb-8 space-y-5 animate-in slide-in-from-top duration-300 shadow-2xl max-h-[85vh] overflow-y-auto">
-          <div className="space-y-1">
-            <p className="text-[11px] font-bold text-neutral-500 uppercase tracking-widest px-3 mb-1">
-              Services
-            </p>
-            {PRODUCTS_MEGA_DATA.services.map((item, idx) => {
-              const Icon = item.icon;
+        <nav
+          aria-label="Mobile"
+          className="lg:hidden bg-white border-t border-neutral-200 text-neutral-950 px-4 sm:px-6 pb-8 h-[calc(100dvh-65px)] overflow-y-auto overscroll-contain"
+        >
+          <ul>
+            {MOBILE_GROUPS.map((group) => {
+              const open = mobileGroup === group.key;
+              const label = NAV_ITEMS.find((i) => i.key === group.key)?.label;
               return (
-                <Link
-                  key={idx}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
-                >
-                  <Icon className="w-4 h-4 text-[#5B2D90] shrink-0" />
-                  <span>{item.title}</span>
-                </Link>
+                <li key={group.key} className="border-b border-neutral-200">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => setMobileGroup(open ? null : group.key)}
+                    className={`w-full flex items-center justify-between py-5 text-[22px] font-medium tracking-tight text-left ${
+                      open || currentKey === group.key ? "text-[#47216B]" : "text-neutral-950"
+                    }`}
+                  >
+                    {label}
+                    <ChevronDown aria-hidden className={`w-5 h-5 text-[#5B2D90] transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+                  </button>
+                  {open && (
+                    <ul className="pb-5">
+                      {[...group.links, ...(group.all ? [group.all] : [])].map((link) => (
+                        <li key={link.href}>
+                          <Link
+                            href={link.href}
+                            onClick={() => setMobileOpen(false)}
+                            className={`block py-2.5 text-base ${link === group.all ? "font-medium text-[#47216B]" : "text-neutral-700"}`}
+                          >
+                            {link.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
               );
             })}
-          </div>
-
-          <div className="space-y-1 pt-3 border-t border-neutral-200">
-            <p className="text-[11px] font-bold text-neutral-500 uppercase tracking-widest px-3 mb-1">
-              Technology & Engineering
-            </p>
-            {PRODUCTS_MEGA_DATA.technology.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={idx}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
-                >
-                  <Icon className="w-4 h-4 text-[#5B2D90] shrink-0" />
-                  <span>{item.title}</span>
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="space-y-1 pt-2 border-t border-neutral-200">
-            <p className="text-[11px] font-bold text-neutral-500 uppercase tracking-widest px-3 mb-1">
-              Solutions
-            </p>
-            {SOLUTIONS_CARDS_DATA.map((item) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
-              >
-                {item.title}
-              </Link>
-            ))}
-          </div>
-
-          <div className="space-y-1 pt-2 border-t border-neutral-200">
-            <p className="text-[11px] font-bold text-neutral-500 uppercase tracking-widest px-3 mb-1">
-              Industry
-            </p>
-            {INDUSTRIES.map((ind) => {
-              const Icon = ind.icon;
-              return (
-                <Link
-                  key={ind.slug}
-                  href={`/industries#${ind.slug}`}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
-                >
-                  <Icon className="w-4 h-4 text-[#5B2D90] shrink-0" />
-                  <span>{ind.short}</span>
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="space-y-1 pt-2 border-t border-neutral-200">
-            <p className="text-[11px] font-bold text-neutral-500 uppercase tracking-widest px-3">
-              Company
-            </p>
-            {COMPANY_CARDS_DATA.map((item) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                className="block px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
-              >
-                {item.title}
-              </Link>
-            ))}
-            <Link
-              href="/#our-work"
-              onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
-            >
-              Our Work
-            </Link>
-          </div>
-
-          <div className="space-y-1 pt-2 border-t border-neutral-200">
-            <p className="text-[11px] font-bold text-neutral-500 uppercase tracking-widest px-3">
-              Insights
-            </p>
-            <Link
-              href="/insights#report"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
-            >
-              <div className="flex items-center gap-2.5">
-                <FileText className="w-4 h-4 text-[#5B2D90]" />
-                <span>Report</span>
-              </div>
-              <ChevronRight className="w-4 h-4 text-neutral-400" />
-            </Link>
-            <Link
-              href="/insights#guide"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
-            >
-              <div className="flex items-center gap-2.5">
-                <BookOpen className="w-4 h-4 text-[#5B2D90]" />
-                <span>Guide</span>
-              </div>
-              <ChevronRight className="w-4 h-4 text-neutral-400" />
-            </Link>
-            <Link
-              href="/insights#article"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
-            >
-              <div className="flex items-center gap-2.5">
-                <Newspaper className="w-4 h-4 text-[#5B2D90]" />
-                <span>Article</span>
-              </div>
-              <ChevronRight className="w-4 h-4 text-neutral-400" />
-            </Link>
-            <Link
-              href="/insights#blog"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between px-3 py-2 text-sm font-medium text-neutral-800 hover:text-black hover:bg-neutral-100 rounded-lg transition-colors"
-            >
-              <div className="flex items-center gap-2.5">
-                <PenLine className="w-4 h-4 text-[#5B2D90]" />
-                <span>Blogs</span>
-              </div>
-              <ChevronRight className="w-4 h-4 text-neutral-400" />
-            </Link>
-          </div>
-
-          <div className="pt-2 border-t border-neutral-200 space-y-2">
-            <Link
-              href="/solutions"
-              onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 text-sm font-semibold uppercase tracking-wider text-neutral-800 hover:text-[#47216B]"
-            >
-              All Solutions
-            </Link>
-            <Link
-              href="/industries"
-              onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 text-sm font-semibold uppercase tracking-wider text-neutral-800 hover:text-[#47216B]"
-            >
-              All Industries
-            </Link>
-            <Link
-              href="/insights"
-              onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 text-sm font-semibold uppercase tracking-wider text-neutral-800 hover:text-[#47216B]"
-            >
-              All Insights
-            </Link>
-            <Link
-              href="/login"
-              onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 text-sm font-semibold uppercase tracking-wider text-neutral-800 hover:text-[#47216B]"
-            >
-              Log In
-            </Link>
-            <Link
-              href="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="w-full mt-3 flex items-center justify-center bg-[#47216B] hover:bg-[#361952] text-white font-bold text-sm uppercase py-3 rounded-sm tracking-wider shadow-sm transition-colors"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </div>
+          </ul>
+          <Link
+            href="/contact"
+            onClick={() => setMobileOpen(false)}
+            className="mt-7 w-full flex items-center justify-center bg-[#47216B] hover:bg-[#361952] text-white font-medium text-base h-13 transition-colors"
+          >
+            Contact us
+          </Link>
+          <Link
+            href="/login"
+            onClick={() => setMobileOpen(false)}
+            className="mt-3 w-full flex items-center justify-center border border-neutral-300 text-neutral-950 font-medium text-base h-13"
+          >
+            Log in
+          </Link>
+        </nav>
       )}
     </header>
   );

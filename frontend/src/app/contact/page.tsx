@@ -11,6 +11,7 @@ function ContactForm() {
   const searchParams = useSearchParams();
   const inquiryType = searchParams.get("inquiry") || "";
   const inquiryTitle = searchParams.get("title") || "";
+  const industry = searchParams.get("industry") || "";
 
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -24,7 +25,9 @@ function ContactForm() {
     email: "",
     message: inquiryTitle
       ? `Hello Godigitify team,\n\nI would like to request the full copy of "${inquiryTitle}" and connect with your engineering team to discuss technical implementation.`
-      : "",
+      : industry
+        ? `Hello Godigitify team,\n\nWe work in ${industry} and would like to discuss a project.\n\n`
+        : "",
     agreeComm: false,
     agreeConsent: false,
   });
@@ -48,8 +51,8 @@ function ContactForm() {
         lastName: formData.lastName,
         email: formData.email,
         message: formData.message,
-        inquiryType: activeInquiry?.type || "General Enquiry",
-        inquiryTitle: activeInquiry?.title,
+        inquiryType: activeInquiry?.type || (industry ? "Industry Enquiry" : "General Enquiry"),
+        inquiryTitle: activeInquiry?.title || industry || undefined,
         agreeComm: formData.agreeComm,
       });
     } catch (err) {
