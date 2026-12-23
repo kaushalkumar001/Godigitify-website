@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { drawLogo, drawLogoCentered } from "./brand";
+import { hiDpiCanvas } from "./quality";
 
 export const C = { navy: 0x0b1f3a, purple: 0x5b2d90, lilac: 0x8c5cd6, soft: 0xc9b6f2 };
 const FONT = `"Clarkson","Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif`;
@@ -14,13 +15,11 @@ const MONO = `"SFMono-Regular",Menlo,Consolas,monospace`;
 type Ctx = CanvasRenderingContext2D;
 
 export function canvasTexture(w: number, h: number, draw: (c: Ctx) => void, srgb = true) {
-  const cnv = document.createElement("canvas");
-  cnv.width = w;
-  cnv.height = h;
-  draw(cnv.getContext("2d") as Ctx);
+  const [cnv, ctx] = hiDpiCanvas(w, h);
+  draw(ctx);
   const t = new THREE.CanvasTexture(cnv);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
+  t.anisotropy = 16; // three clamps this to what the GPU supports
   return t;
 }
 

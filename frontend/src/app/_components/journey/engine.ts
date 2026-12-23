@@ -39,6 +39,7 @@ import {
   tubeAlong,
 } from "./models";
 import { FINALE_NODES, darknessAt } from "./journeyData";
+import { MAX_DPR, MIN_DPR, setTextureScale } from "./quality";
 
 /* --------------------------------- math --------------------------------- */
 const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -183,10 +184,9 @@ export class JourneyEngine {
   private tmpV = new THREE.Vector3();
 
   constructor(private canvas: HTMLCanvasElement, private opts: EngineOptions) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !opts.mobile, powerPreference: "high-performance" });
-    this.dprMax = Math.min(window.devicePixelRatio || 1, opts.mobile ? 1.5 : 1.75);
-    this.dpr = this.dprMax;
-    this.renderer.setPixelRatio(this.dpr);
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    setTextureScale(opts.mobile); // must run before build() paints the textures
+    this.readScreenDpr();
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
@@ -236,7 +236,20 @@ export class JourneyEngine {
     this.tmpV.set(x, y, z).project(this.camera);
     return { x: (this.tmpV.x * 0.5 + 0.5) * this.w, y: (-this.tmpV.y * 0.5 + 0.5) * this.h, behind: this.tmpV.z > 1 };
   }
+  /** pick the render resolution for the screen we are on (re-run on zoom / monitor change) */
+  private readScreenDpr() {
+    const screenDpr = window.devicePixelRatio || 1;
+    if (screenDpr === this.screenDpr) return;
+    this.screenDpr = screenDpr;
+    const which = this.opts.mobile ? "mobile" : "desktop";
+    // standard 1x monitors are supersampled so small UI text stays legible
+    this.dprMax = Math.min(Math.max(screenDpr, 1.5), MAX_DPR[which]);
+    this.dprMin = Math.min(screenDpr, MIN_DPR[which]);
+    this.dpr = this.dprMax;
+    this.renderer.setPixelRatio(this.dpr);
+  }
   resize() {
+    this.readScreenDpr();
     const el = this.canvas.parentElement;
     this.w = Math.max(1, el?.clientWidth ?? window.innerWidth);
     this.h = Math.max(1, el?.clientHeight ?? window.innerHeight);
@@ -274,15 +287,20 @@ export class JourneyEngine {
     this.opts.onFrame?.(this.progress, this.dark);
   }
 
-  /* adaptive resolution: keep the frame rate, give up pixels if needed */
-  private dtAvg = 1 / 60;
+  /* adaptive resolution: only a device that is slow for a sustained stretch
+     gives up pixels, and never below dprMin so the screens stay readable */
+  private slowFrames = 0;
   private dtFrames = 0;
   private dpr = 1;
   private dprMax = 1;
+  private dprMin = 1;
+  private screenDpr = 0;
   private adaptQuality(dt: number) {
-    this.dtAvg += (dt - this.dtAvg) * 0.05;
-    if (++this.dtFrames < 90) return;
-    if (this.dtAvg > 1 / 40 && this.dpr > 1) this.setDpr(Math.max(1, this.dpr - 0.25));
+    // 1/27s: a phone capped at 30fps (iOS Low Power Mode) is not "slow"
+    if (dt > 1 / 27) this.slowFrames++;
+    if (++this.dtFrames < 120) return;
+    if (this.slowFrames > 72 && this.dpr > this.dprMin) this.setDpr(Math.max(this.dprMin, this.dpr - 0.25));
+    this.slowFrames = 0;
     this.dtFrames = 0;
   }
   private setDpr(v: number) {
@@ -346,6 +364,7 @@ export class JourneyEngine {
     const dot = dotTexture(r);
     const radial = radialTexture();
     this.disposables.push(dot, radial);
+    const dash = dashboardTexture(false, r); // shared by the platform window and the tablet
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3();
 
     /* -------------------------- ambient environment ------------------------- */
@@ -717,7 +736,6 @@ export class JourneyEngine {
       screenBg.position.z = 0.052;
       frame.add(screenBg);
       product.add(frame);
-      const dash = dashboardTexture(false, r);
       const rects: [number, number, number, number, number][] = [
         // x, y, w, h, explode depth
         [0, 0, 250, 1000, 0.35],
@@ -825,7 +843,7 @@ export class JourneyEngine {
       const X = WORLD.mobile.x;
       const center = phone(driverAppTexture());
       const left = phone(mobileTexture(false, r));
-      const tab = tablet(dashboardTexture(false, r));
+      const tab = tablet(dash);
       const devs = [
         { g: left, home: new THREE.Vector3(X - 3.0, 0.0, -0.4), ry: 0.38, s: 1.25 },
         { g: center, home: new THREE.Vector3(X, 0.35, 0.6), ry: 0, s: 1.45 },

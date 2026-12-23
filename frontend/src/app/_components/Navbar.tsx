@@ -487,7 +487,10 @@ export default function Navbar() {
       ref={navRef}
       className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300 ${
         scrolled && !activeMenu && !mobileOpen
-          ? "bg-white/90 backdrop-blur-md border-neutral-200 shadow-[0_6px_24px_-12px_rgba(42,17,69,0.25)]"
+          ? `${
+              // re-blurring a moving 3D scene every frame is the costliest thing on sector pages
+              pathname?.startsWith("/industries/") ? "bg-white/95" : "bg-white/90 backdrop-blur-md"
+            } border-neutral-200 shadow-[0_6px_24px_-12px_rgba(42,17,69,0.25)]`
           : "bg-white border-neutral-200"
       }`}
     >

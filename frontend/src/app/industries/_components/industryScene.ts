@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 /**
  * The scroll model on every /industries/[slug] page: a white architectural
@@ -7,6 +8,10 @@ import * as THREE from "three";
  *
  * Progress is measured in beats: 0 = whole model (hero), 1..4 = stations.
  * Everything is procedural, so there are no model or texture downloads.
+ *
+ * Kept smooth by: merging each station into one mesh per tone, rendering the
+ * shadow map once (nothing that casts a shadow moves), building in small steps
+ * so the page never freezes, and allocating nothing per frame.
  */
 
 type Tone = "paper" | "main" | "soft" | "warm" | "ink";
@@ -22,6 +27,11 @@ const STATIONS: [number, number][] = [
 ];
 const BEATS = 4;
 
+const TONES = Object.keys(PAINT) as Tone[];
+const colors = (hex: Record<Tone, string>) => Object.fromEntries(TONES.map((t) => [t, new THREE.Color(hex[t])])) as Record<Tone, THREE.Color>;
+const PAINT_C = colors(PAINT);
+const PLAIN_C = colors(PLAIN);
+
 /** Small modelling helper. y is always the underside of the part. */
 class Kit {
   readonly root = new THREE.Group();
@@ -31,12 +41,36 @@ class Kit {
 
   constructor() {
     this.mats = Object.fromEntries(
-      (Object.keys(PAINT) as Tone[]).map((t) => [t, new THREE.MeshLambertMaterial({ color: PAINT[t] })])
+      TONES.map((t) => [t, new THREE.MeshLambertMaterial({ color: PAINT[t] })])
     ) as Record<Tone, THREE.MeshLambertMaterial>;
   }
   setPaint(k: number) {
+    if (k === this.paint) return;
     this.paint = k;
-    (Object.keys(PAINT) as Tone[]).forEach((t) => this.mats[t].color.set(PLAIN[t]).lerp(tmp.set(PAINT[t]), k));
+    for (const t of TONES) this.mats[t].color.copy(PLAIN_C[t]).lerp(PAINT_C[t], k);
+  }
+  /** collapses the hundred-odd parts into one mesh per tone; call before positioning root */
+  merge() {
+    this.root.updateMatrixWorld(true);
+    const parts = new Map<THREE.Material, THREE.BufferGeometry[]>();
+    this.root.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const g = o.geometry as THREE.BufferGeometry;
+      g.applyMatrix4(o.matrixWorld);
+      g.deleteAttribute("uv");
+      // extruded shapes have no index; merging needs all parts to have one
+      if (!g.index) g.setIndex(Array.from({ length: g.attributes.position.count }, (_, i) => i));
+      const list = parts.get(o.material as THREE.Material);
+      if (list) list.push(g);
+      else parts.set(o.material as THREE.Material, [g]);
+    });
+    this.root.clear();
+    parts.forEach((list, mat) => {
+      const m = new THREE.Mesh(mergeGeometries(list), mat);
+      m.castShadow = m.receiveShadow = true;
+      this.root.add(m);
+      list.forEach((g) => g.dispose());
+    });
   }
   private add(geo: THREE.BufferGeometry, tone: Tone, x: number, y: number, z: number) {
     const m = new THREE.Mesh(geo, this.mats[tone]);
@@ -80,7 +114,6 @@ class Kit {
     this.at = prev;
   }
 }
-const tmp = new THREE.Color();
 
 /* ---------------------------------------------------------------- props */
 
@@ -445,29 +478,98 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t);
 };
 
+
+// the path runs along the front of each plot and crosses where plots meet
+const at = (x: number, z: number) => new THREE.Vector3(x, 0.24, z);
+const PATH = new THREE.CatmullRomCurve3(
+  STATIONS.flatMap(([x, z], n) => [at(x - 1.35, z + 2), at(x, z + 2), at(x + (n < 3 ? 1.35 : 1.7), z + 2)]),
+  false,
+  "centripetal"
+);
+/** how far along the path (0..1) it passes a given x */
+const uAtX = (curve: THREE.Curve<THREE.Vector3>, x: number) => {
+  let best = 0;
+  let err = Infinity;
+  for (let n = 0; n <= 400; n++) {
+    const e = Math.abs(curve.getPointAt(n / 400).x - x);
+    if (e < err) [err, best] = [e, n / 400];
+  }
+  return best;
+};
+
+/** soft round shadow for the moving token, so the real shadow map can stay frozen */
+const softDot = () => {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const x = c.getContext("2d") as CanvasRenderingContext2D;
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, "rgba(255,255,255,1)");
+  g.addColorStop(0.45, "rgba(255,255,255,.6)");
+  g.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = g;
+  x.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+};
+/** lets the browser paint and handle input between build steps */
+const breathe = () => new Promise<void>((r) => setTimeout(r, 0));
+
+/** one camera framing per beat: look-at x y z, distance, azimuth, elevation, path position */
+type View = [x: number, y: number, z: number, d: number, az: number, el: number, u: number];
+/**
+ * Slopes for a monotone cubic through the beats. The camera glides through each
+ * station without stopping dead or overshooting, so scrolling always moves something.
+ */
+const slopes = (views: View[]) =>
+  views.map((_, n) =>
+    views[n].map((v, c) => {
+      if (n === 0 || n === views.length - 1) return 0;
+      const a = v - views[n - 1][c];
+      const b = views[n + 1][c] - v;
+      return a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+    })
+  );
+const SPRING = 14; // higher = follows the scroll more tightly
+const MAX_DPR = 2;
+const MIN_DPR = 1.5;
+
 export class IndustryScene {
+  /** settles when the model is built and its first frame is drawn */
+  readonly ready: Promise<void>;
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(26, 1, 1, 160);
   private kits: Kit[] = [];
-  private curve: THREE.CatmullRomCurve3;
+  private curve = PATH;
+  private marks = [0.02, ...STATIONS.map(([x]) => uAtX(PATH, x))];
+  private views: View[] = [];
+  private slope: number[][] = [];
   private trail: THREE.Mesh<THREE.TubeGeometry, THREE.MeshBasicMaterial>;
   private token: THREE.Mesh;
+  private tokenShadow: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
   private sun = new THREE.DirectionalLight("#ffffff", 2.1);
   private raf = 0;
   private last = 0;
   private target = 0;
   private beat = 0;
+  private speed = 0;
   private intro = 1;
+  private built = false;
+  private disposed = false;
+  private look = new THREE.Vector3();
+  private dpr = 1;
+  private frames = 0;
+  private slow = 0;
   private w = 1;
   private h = 1;
   private visible = true;
 
-  constructor(canvas: HTMLCanvasElement, slug: string, private onReady?: () => void) {
+  constructor(canvas: HTMLCanvasElement, slug: string, private onReady?: () => void, private onBeat?: (beat: number) => void) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    this.renderer.setPixelRatio(this.dpr);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.shadowMap.autoUpdate = false; // drawn once, after the build
     this.scene.background = new THREE.Color(SCENE_BG);
 
     this.scene.add(new THREE.HemisphereLight("#f3ecff", "#c9b8e8", 2.1));
@@ -479,36 +581,54 @@ export class IndustryScene {
     Object.assign(this.sun.shadow.camera, { left: -12, right: 12, top: 9, bottom: -9, near: 1, far: 45 });
     this.scene.add(this.sun);
 
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ color: "#47216B", opacity: 0.16 }));
+    // only as big as the shadows reach: it is invisible elsewhere but still costs every pixel
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 22), new THREE.ShadowMaterial({ color: "#47216B", opacity: 0.16 }));
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     this.scene.add(floor);
 
-    (SECTORS[slug] ?? SECTORS.healthcare).forEach((build, i) => {
-      const kit = new Kit();
-      kit.box(3.84, 0.16, 4.5, 0, -0.16, 0.2, "paper");
-      build(kit);
-      kit.root.position.set(STATIONS[i][0], 0.2, STATIONS[i][1]);
-      this.scene.add(kit.root);
-      this.kits.push(kit);
-    });
-
-    // the path runs along the front of each plot and crosses where plots meet
-    const v = (x: number, z: number) => new THREE.Vector3(x, 0.24, z);
-    this.curve = new THREE.CatmullRomCurve3(
-      STATIONS.flatMap(([x, z], n) => [v(x - 1.35, z + 2), v(x, z + 2), v(x + (n < 3 ? 1.35 : 1.7), z + 2)]),
-      false,
-      "centripetal"
-    );
     const track = new THREE.Mesh(new THREE.TubeGeometry(this.curve, 220, 0.05, 8), new THREE.MeshBasicMaterial({ color: "#C6B6DF" }));
     this.trail = new THREE.Mesh(new THREE.TubeGeometry(this.curve, 220, 0.085, 10), new THREE.MeshBasicMaterial({ color: "#5B2D90" }));
     this.token = new THREE.Mesh(new THREE.SphereGeometry(0.24, 28, 20), new THREE.MeshLambertMaterial({ color: "#5B2D90" }));
-    this.token.castShadow = true;
-    this.scene.add(track, this.trail, this.token);
+    this.tokenShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.95, 0.95),
+      new THREE.MeshBasicMaterial({ map: softDot(), color: "#47216B", transparent: true, opacity: 0.3, depthWrite: false })
+    );
+    this.tokenShadow.rotation.x = -Math.PI / 2;
+    this.scene.add(track, this.trail, this.tokenShadow, this.token);
 
+    canvas.addEventListener("webglcontextrestored", this.onRestored);
     this.resize();
-    this.onReady?.();
+    this.ready = this.build(slug);
   }
+
+  /** one station per step, then shaders, then the first frame */
+  private async build(slug: string) {
+    const stations = SECTORS[slug] ?? SECTORS.healthcare;
+    for (let i = 0; i < stations.length; i++) {
+      await breathe();
+      if (this.disposed) return;
+      const kit = new Kit();
+      kit.box(3.84, 0.16, 4.5, 0, -0.16, 0.2, "paper");
+      stations[i](kit);
+      kit.merge();
+      kit.root.position.set(STATIONS[i][0], 0.2, STATIONS[i][1]);
+      this.scene.add(kit.root);
+      this.kits.push(kit);
+    }
+    await this.renderer.compileAsync(this.scene, this.camera);
+    if (this.disposed) return;
+    this.built = true;
+    this.beat = this.target; // open at the current scroll position, don't race to it
+    this.renderer.shadowMap.needsUpdate = true;
+    this.draw();
+    this.onReady?.();
+    this.wake();
+  }
+  private onRestored = () => {
+    this.renderer.shadowMap.needsUpdate = true;
+    this.draw();
+  };
 
   /** p: 0..1 across the pinned section */
   setProgress(p: number) {
@@ -523,104 +643,140 @@ export class IndustryScene {
   resize() {
     const el = this.renderer.domElement.parentElement;
     if (!el) return;
-    this.w = Math.max(1, el.clientWidth);
-    this.h = Math.max(1, el.clientHeight);
-    this.renderer.setSize(this.w, this.h, false);
+    const w = Math.max(1, el.clientWidth);
+    const h = Math.max(1, el.clientHeight);
+    if (w === this.w && h === this.h && this.views.length) return; // reallocating the canvas is slow
+    this.w = w;
+    this.h = h;
+    this.renderer.setSize(w, h, false);
+    this.frame();
     this.draw();
   }
 
+  /** camera framings for this screen size: hero shows the whole model, each beat one station */
+  private frame() {
+    // same test as the page's `lg:` styles; canvas width would miss the scrollbar
+    const wide = window.matchMedia("(min-width: 1024px)").matches;
+    const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    const aspect = Math.max(0.1, this.w / this.h);
+    const d = Math.max((wide ? 14.5 : 7) / (2 * tan * aspect), (wide ? 8 : 12) / (2 * tan));
+    this.views = [
+      [0, 1.1, 0.2, (wide ? 30 : 17.5) / (2 * tan * aspect), 0.42, 0.52, this.marks[0]],
+      ...STATIONS.map(([x, z], n): View => [x, 1.55, z, d, n % 2 ? 0.2 : 0.55, 0.36, this.marks[n + 1]]),
+    ];
+    this.slope = slopes(this.views);
+    this.camera.aspect = aspect;
+    // copy sits left on desktop and below on small screens, so shift the frame
+    this.camera.setViewOffset(this.w, this.h, wide ? -this.w * 0.218 : 0, wide ? -this.h * 0.03 : this.h * 0.2, this.w, this.h);
+  }
+
   private wake() {
-    if (this.raf || !this.visible) return;
-    this.last = performance.now();
+    if (this.raf || !this.visible || !this.built) return;
+    this.last = 0;
     this.raf = requestAnimationFrame(this.tick);
   }
   /** renders only while something is still moving, then sleeps */
   private tick = (now: number) => {
     this.raf = 0;
-    const dt = Math.min(0.05, (now - this.last) / 1000);
+    // frame timestamps only: mixing in performance.now() can give a negative step
+    const dt = this.last ? Math.min(0.05, Math.max(0, (now - this.last) / 1000)) : 1 / 60;
     this.last = now;
-    this.beat += (this.target - this.beat) * (1 - Math.exp(-dt * 7));
+    this.frames++;
+    if (dt > 1 / 27) this.slow++;
+
+    // critically damped spring: eases in as well as out, so wheel steps never jerk
+    const x = this.beat - this.target;
+    const e = Math.exp(-SPRING * dt);
+    const c = (this.speed + SPRING * x) * dt;
+    this.speed = (this.speed - SPRING * c) * e;
+    this.beat = this.target + (x + c) * e;
     this.intro *= Math.exp(-dt * 2.6);
-    if (Math.abs(this.target - this.beat) < 0.0008) this.beat = this.target;
+    if (Math.abs(this.target - this.beat) < 0.0005 && Math.abs(this.speed) < 0.004) {
+      this.beat = this.target;
+      this.speed = 0;
+    }
     if (this.intro < 0.002) this.intro = 0;
     this.draw();
-    if (this.visible && (this.beat !== this.target || this.intro > 0)) this.raf = requestAnimationFrame(this.tick);
+    if (this.beat !== this.target || this.intro > 0) {
+      if (this.visible) this.raf = requestAnimationFrame(this.tick);
+    } else this.adapt();
   };
+  /** a device that struggled gets fewer pixels, changed only at rest so it is never a hitch */
+  private adapt() {
+    if (this.frames < 60) return;
+    if (this.slow > this.frames * 0.5 && this.dpr > MIN_DPR) {
+      this.dpr = Math.max(MIN_DPR, this.dpr - 0.25);
+      this.renderer.setPixelRatio(this.dpr);
+      this.draw();
+    }
+    this.frames = this.slow = 0;
+  }
 
   private draw() {
-    const b = Number.isFinite(this.beat) ? Math.min(BEATS, Math.max(0, this.beat)) : 0;
-    const i = Math.min(BEATS - 1, Math.max(0, Math.floor(b)));
-    const t = smooth(0.18, 0.82, b - i);
+    if (!this.built) return;
+    const b = Math.min(BEATS, Math.max(0, this.beat));
+    const i = Math.min(BEATS - 1, Math.floor(b));
+    const t = b - i;
 
     // paint
     const hero = 1 - smooth(0.25, 0.7, b);
-    this.kits.forEach((k, n) => {
+    for (let n = 0; n < this.kits.length; n++) {
       const near = 1 - smooth(0.28, 0.72, Math.abs(b - (n + 1)));
-      k.setPaint(Math.max(hero, near));
-    });
+      this.kits[n].setPaint(n === 0 && b < 1 ? 1 : Math.max(hero, near));
+    }
 
-    // camera: hero frames the whole model, each beat frames one station
-    const wide = this.w >= 1024;
-    const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    const aspect = Math.max(0.1, this.w / Math.max(1, this.h));
-    const key = (n: number) => {
-      if (n <= 0) return { x: 0, y: 1.1, z: 0.2, d: (wide ? 30 : 17.5) / (2 * tan * aspect), az: 0.42, el: 0.52 };
-      const station = STATIONS[Math.min(STATIONS.length - 1, n - 1)] ?? STATIONS[0];
-      const [x, z] = station;
-      const d = Math.max((wide ? 14.5 : 7) / (2 * tan * aspect), (wide ? 8 : 12) / (2 * tan));
-      return { x, y: 1.55, z, d, az: n % 2 ? 0.55 : 0.2, el: 0.36 };
-    };
-    const A = key(i);
-    const B = key(i + 1);
-    const m = (p: "x" | "y" | "z" | "d" | "az" | "el") => A[p] + (B[p] - A[p]) * t;
-    const lift = Math.sin(t * Math.PI) * (i === 0 ? 0 : 0.1);
-    const d = m("d") * (1 + lift + this.intro * 0.16);
-    const az = m("az") + this.intro * 0.35;
-    const el = m("el") + lift * 0.6;
-    const look = new THREE.Vector3(m("x"), m("y"), m("z"));
+    // camera
+    const lift = i === 0 ? 0 : 0.08 * Math.sin(t * Math.PI) ** 2;
+    const d = this.at(3, i, t) * (1 + lift + this.intro * 0.16);
+    const az = this.at(4, i, t) + this.intro * 0.35;
+    const el = this.at(5, i, t) + lift * 0.6;
+    const look = this.look.set(this.at(0, i, t), this.at(1, i, t), this.at(2, i, t));
     this.camera.position.set(
       look.x + Math.sin(az) * Math.cos(el) * d,
       look.y + Math.sin(el) * d,
       look.z + Math.cos(az) * Math.cos(el) * d
     );
-    this.camera.aspect = aspect;
     this.camera.lookAt(look);
-    // copy sits left on desktop and below on small screens, so shift the frame
-    this.camera.setViewOffset(this.w, this.h, wide ? -this.w * 0.218 : 0, wide ? -this.h * 0.03 : this.h * 0.2, this.w, this.h);
 
     // path
-    const marks = [0.02, ...STATIONS.map(([x]) => this.uAtX(x))];
-    const u = marks[i] + (marks[i + 1] - marks[i]) * t;
-    this.token.position.copy(this.curve.getPointAt(u)).setY(0.46);
+    const u = this.at(6, i, t);
+    this.curve.getPointAt(u, this.token.position).setY(0.46);
+    this.tokenShadow.position.set(this.token.position.x + 0.1, 0.215, this.token.position.z - 0.12);
     const count = this.trail.geometry.index?.count ?? 0;
     this.trail.geometry.setDrawRange(0, Math.floor((count * u) / 60) * 60);
 
     this.renderer.render(this.scene, this.camera);
+    this.onBeat?.(b);
   }
-  private marks = new Map<number, number>();
-  private uAtX(x: number) {
-    const hit = this.marks.get(x);
-    if (hit !== undefined) return hit;
-    let best = 0;
-    let err = Infinity;
-    for (let n = 0; n <= 400; n++) {
-      const e = Math.abs(this.curve.getPointAt(n / 400).x - x);
-      if (e < err) [err, best] = [e, n / 400];
-    }
-    this.marks.set(x, best);
-    return best;
+  /** channel c of the camera curve, t of the way from beat i to i+1 */
+  private at(c: number, i: number, t: number) {
+    const t2 = t * t;
+    const t3 = t2 * t;
+    return (
+      (2 * t3 - 3 * t2 + 1) * this.views[i][c] +
+      (t3 - 2 * t2 + t) * this.slope[i][c] +
+      (3 * t2 - 2 * t3) * this.views[i + 1][c] +
+      (t3 - t2) * this.slope[i + 1][c]
+    );
   }
 
   dispose() {
     cancelAnimationFrame(this.raf);
     this.visible = false;
+    this.disposed = true;
+    this.built = false;
+    const canvas = this.renderer.domElement;
+    canvas.removeEventListener("webglcontextrestored", this.onRestored);
     this.scene.traverse((o) => {
       if (o instanceof THREE.Mesh) {
         o.geometry.dispose();
         (o.material as THREE.Material).dispose();
       }
     });
+    this.tokenShadow.material.map?.dispose();
     this.sun.shadow.map?.dispose();
     this.renderer.dispose();
+    // hand the GPU context back now, so browsing several sectors never piles them up
+    setTimeout(() => !canvas.isConnected && this.renderer.forceContextLoss(), 0);
   }
 }

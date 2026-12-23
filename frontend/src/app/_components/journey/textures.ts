@@ -4,6 +4,7 @@
  */
 import * as THREE from "three";
 import { drawLogo, drawLogoCentered } from "./brand";
+import { hiDpiCanvas } from "./quality";
 
 export const BRAND = {
   navy: "#0B1F3A",
@@ -22,17 +23,15 @@ const MONO = `"SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace`;
 
 type Ctx = CanvasRenderingContext2D;
 
+/** all drawing code uses w×h units; the bitmap itself is `textureScale` times denser */
 function canvas(w: number, h: number): [HTMLCanvasElement, Ctx] {
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
-  return [c, c.getContext("2d") as Ctx];
+  return hiDpiCanvas(w, h);
 }
 
 function toTexture(c: HTMLCanvasElement, renderer?: THREE.WebGLRenderer) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = renderer ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
+  t.anisotropy = renderer ? Math.min(16, renderer.capabilities.getMaxAnisotropy()) : 16;
   t.needsUpdate = true;
   return t;
 }
