@@ -85,8 +85,8 @@ export default async function IndustryPage({ params }: Props) {
   };
 
   const links = [
-    { title: "Services", base: "/products", items: page.services },
-    { title: "Solutions", base: "/solutions", items: page.solutions },
+    { title: "Services", items: industry.services, notes: page.services },
+    { title: "Solutions", items: industry.solutions, notes: page.solutions },
   ];
 
   return (
@@ -149,13 +149,15 @@ export default async function IndustryPage({ params }: Props) {
                 <h3 className="text-lg font-medium text-[#C9B6F2] pb-4 border-b border-white/25">{col.title}</h3>
                 <ul>
                   {col.items.map((it) => (
-                    <li key={it.id} className="border-b border-white/15">
-                      <Link href={`${col.base}#${it.id}`} className="group flex items-start justify-between gap-6 py-6">
+                    <li key={it.href} className="border-b border-white/15">
+                      <Link href={it.href} className="group flex items-start justify-between gap-6 py-6">
                         <span>
                           <span className="block text-xl lg:text-2xl font-medium tracking-tight group-hover:text-[#C9B6F2] transition-colors">
                             {it.label}
                           </span>
-                          <span className="block mt-1.5 text-[15px] text-white/70">{it.why}</span>
+                          {col.notes[it.href] && (
+                            <span className="block mt-1.5 text-[15px] text-white/70">{col.notes[it.href]}</span>
+                          )}
                         </span>
                         <ArrowUpRight className="w-5 h-5 mt-1.5 shrink-0 text-white/50 group-hover:text-[#C9B6F2] transition-colors" aria-hidden />
                       </Link>

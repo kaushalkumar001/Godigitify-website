@@ -27,11 +27,16 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => mq.matches && setMode("static");
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const shortMq = window.matchMedia("(max-height: 560px)");
+    const sync = () => setMode(reducedMq.matches || shortMq.matches ? "static" : "film");
     sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    reducedMq.addEventListener("change", sync);
+    shortMq.addEventListener("change", sync);
+    return () => {
+      reducedMq.removeEventListener("change", sync);
+      shortMq.removeEventListener("change", sync);
+    };
   }, []);
 
   useEffect(() => {

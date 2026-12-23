@@ -32,7 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...INDUSTRIES.map(({ slug }) => ({
       url: `${baseUrl}/industries/${slug}`,
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

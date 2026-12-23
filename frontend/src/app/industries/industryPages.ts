@@ -10,12 +10,17 @@ export interface IndustryPageContent {
   metaDescription: string;
   headline: string;
   lede: string;
-  stages: { name: string; title: string; body: string }[];
+  stages: [
+    { name: string; title: string; body: string },
+    { name: string; title: string; body: string },
+    { name: string; title: string; body: string },
+    { name: string; title: string; body: string },
+  ];
   problemsTitle: string;
   problems: { problem: string; answer: string }[];
   builds: { title: string; body: string }[];
-  services: { id: string; label: string; why: string }[];
-  solutions: { id: string; label: string; why: string }[];
+  services: Record<string, string>;
+  solutions: Record<string, string>;
   standards: { name: string; note: string }[];
   faqs: { q: string; a: string }[];
 }
@@ -48,16 +53,16 @@ export const INDUSTRY_PAGES: Record<string, IndustryPageContent> = {
       { title: "Remote monitoring", body: "Device readings, thresholds and alerts for the care team." },
       { title: "Claims and billing automation", body: "Document extraction and checks before a claim is submitted." },
     ],
-    services: [
-      { id: "mobile-apps", label: "Mobile App Development", why: "Patient and clinician apps for iOS and Android" },
-      { id: "cybersecurity", label: "Cybersecurity & Digital Trust", why: "Access control, encryption and testing for health records" },
-      { id: "enterprise-integrations", label: "Enterprise Integrations", why: "Connecting hospital, lab and billing systems" },
-    ],
-    solutions: [
-      { id: "data-integration-connectivity", label: "Data Integration & Connectivity", why: "One patient record from many sources" },
-      { id: "operational-performance-analytics", label: "Operational Performance Analytics", why: "Bed, theatre and waiting-time visibility" },
-      { id: "ai-ready-data-architecture", label: "AI-Ready Data Architecture", why: "Governed data that AI tools can safely use" },
-    ],
+    services: {
+      "/products#mobile-apps": "Patient and clinician apps for iOS and Android",
+      "/products#cybersecurity": "Access control, encryption and testing for health records",
+      "/products#enterprise-integrations": "Connecting hospital, lab and billing systems",
+    },
+    solutions: {
+      "/solutions#data-integration-connectivity": "One patient record from many sources",
+      "/solutions#operational-performance-analytics": "Bed, theatre and waiting-time visibility",
+      "/solutions#ai-ready-data-architecture": "Governed data that AI tools can safely use",
+    },
     standards: [
       { name: "HL7 FHIR", note: "Exchanging health records" },
       { name: "DICOM", note: "Medical imaging" },
@@ -99,16 +104,16 @@ export const INDUSTRY_PAGES: Record<string, IndustryPageContent> = {
       { title: "Lending workflows", body: "Application, underwriting support, disbursal and collections." },
       { title: "Regulatory reporting", body: "Traceable figures from source transaction to submitted report." },
     ],
-    services: [
-      { id: "ai-agentic-solutions", label: "AI & Agentic Solutions", why: "Fraud triage and document review with human approval" },
-      { id: "cybersecurity", label: "Cybersecurity & Digital Trust", why: "Threat modelling, testing and secure delivery" },
-      { id: "custom-software", label: "Custom Software Engineering", why: "Ledgers, payment services and API layers" },
-    ],
-    solutions: [
-      { id: "real-time-data-dashboards", label: "Real-Time Data Dashboards", why: "Live view of payments, failures and risk" },
-      { id: "predictive-advanced-analytics", label: "Predictive & Advanced Analytics", why: "Credit, churn and fraud models" },
-      { id: "executive-mis-dashboards", label: "Executive & MIS Dashboards", why: "Board and regulator-ready numbers" },
-    ],
+    services: {
+      "/products#ai-agentic-solutions": "Fraud triage and document review with human approval",
+      "/products#cybersecurity": "Threat modelling, testing and secure delivery",
+      "/products#custom-software": "Ledgers, payment services and API layers",
+    },
+    solutions: {
+      "/solutions#real-time-data-dashboards": "Live view of payments, failures and risk",
+      "/solutions#predictive-advanced-analytics": "Credit, churn and fraud models",
+      "/solutions#executive-mis-dashboards": "Board and regulator-ready numbers",
+    },
     standards: [
       { name: "PCI DSS", note: "Card data security" },
       { name: "UPI", note: "Indian instant payments" },
@@ -150,16 +155,16 @@ export const INDUSTRY_PAGES: Record<string, IndustryPageContent> = {
       { title: "Inventory integrations", body: "ERP, POS, marketplace and warehouse in step." },
       { title: "Customer data platform", body: "One profile across channels, with consent respected." },
     ],
-    services: [
-      { id: "web-digital", label: "Web & Digital Experience Engineering", why: "Storefronts built for speed and search" },
-      { id: "enterprise-integrations", label: "Enterprise Integrations", why: "ERP, POS and marketplace connections" },
-      { id: "ui-ux-design", label: "UI/UX & Experience Design", why: "Browse, basket and checkout journeys that get tested" },
-    ],
-    solutions: [
-      { id: "customer-analytics", label: "Customer Analytics", why: "Segments, lifetime value and repeat purchase" },
-      { id: "marketing-campaign-analytics", label: "Marketing & Campaign Analytics", why: "Which spend produced which orders" },
-      { id: "predictive-advanced-analytics", label: "Predictive & Advanced Analytics", why: "Demand forecasts for buying and replenishment" },
-    ],
+    services: {
+      "/products#web-digital": "Storefronts built for speed and search",
+      "/products#enterprise-integrations": "ERP, POS and marketplace connections",
+      "/products#ui-ux-design": "Browse, basket and checkout journeys that get tested",
+    },
+    solutions: {
+      "/solutions#customer-analytics": "Segments, lifetime value and repeat purchase",
+      "/solutions#marketing-campaign-analytics": "Which spend produced which orders",
+      "/solutions#predictive-advanced-analytics": "Demand forecasts for buying and replenishment",
+    },
     standards: [
       { name: "PCI DSS", note: "Card data security" },
       { name: "ONDC", note: "India's open commerce network" },
@@ -201,16 +206,16 @@ export const INDUSTRY_PAGES: Record<string, IndustryPageContent> = {
       { title: "ERP and carrier integrations", body: "Orders, labels, rates and status in step." },
       { title: "Document automation", body: "Invoices, e-way bills and customs papers read and checked." },
     ],
-    services: [
-      { id: "intelligent-process-automation", label: "Intelligent Process Automation", why: "Shipping documents processed without retyping" },
-      { id: "mobile-apps", label: "Mobile App Development", why: "Driver and warehouse apps that work offline" },
-      { id: "custom-software", label: "Custom Software Engineering", why: "Dispatch and planning built around your operation" },
-    ],
-    solutions: [
-      { id: "real-time-data-dashboards", label: "Real-Time Data Dashboards", why: "Live fleet, dock and delay boards" },
-      { id: "operational-performance-analytics", label: "Operational Performance Analytics", why: "Cost per drop, fill rate and on-time delivery" },
-      { id: "data-engineering-pipelines", label: "Data Engineering & Pipelines", why: "Telematics and scan events at volume" },
-    ],
+    services: {
+      "/products#intelligent-process-automation": "Shipping documents processed without retyping",
+      "/products#mobile-apps": "Driver and warehouse apps that work offline",
+      "/products#custom-software": "Dispatch and planning built around your operation",
+    },
+    solutions: {
+      "/solutions#real-time-data-dashboards": "Live fleet, dock and delay boards",
+      "/solutions#operational-performance-analytics": "Cost per drop, fill rate and on-time delivery",
+      "/solutions#data-engineering-pipelines": "Telematics and scan events at volume",
+    },
     standards: [
       { name: "GS1", note: "Barcodes and shipment identifiers" },
       { name: "EDI X12 / EDIFACT", note: "Trading partner messages" },
@@ -251,16 +256,16 @@ export const INDUSTRY_PAGES: Record<string, IndustryPageContent> = {
       { title: "Admissions and administration", body: "Applications, documents, timetables and staff tasks." },
       { title: "Course marketplaces", body: "Subscriptions, certificates and instructor tools." },
     ],
-    services: [
-      { id: "product-saas", label: "SaaS & Product Engineering", why: "Multi-campus and multi-tenant learning products" },
-      { id: "ui-ux-design", label: "UI/UX & Experience Design", why: "Interfaces tested with learners and teachers" },
-      { id: "ai-agentic-solutions", label: "AI & Agentic Solutions", why: "Tutoring and feedback with teacher oversight" },
-    ],
-    solutions: [
-      { id: "customer-analytics", label: "Customer Analytics", why: "Engagement and drop-off, applied to learners" },
-      { id: "business-intelligence-reporting", label: "Business Intelligence & Reporting", why: "Enrolment, attendance and outcome reports" },
-      { id: "data-visualization-insights", label: "Data Visualization & Insights", why: "Progress views teachers can read at a glance" },
-    ],
+    services: {
+      "/products#product-saas": "Multi-campus and multi-tenant learning products",
+      "/products#ui-ux-design": "Interfaces tested with learners and teachers",
+      "/products#ai-agentic-solutions": "Tutoring and feedback with teacher oversight",
+    },
+    solutions: {
+      "/solutions#customer-analytics": "Engagement and drop-off, applied to learners",
+      "/solutions#business-intelligence-reporting": "Enrolment, attendance and outcome reports",
+      "/solutions#data-visualization-insights": "Progress views teachers can read at a glance",
+    },
     standards: [
       { name: "SCORM / xAPI", note: "Portable course content" },
       { name: "LTI", note: "Connecting learning tools" },
@@ -302,16 +307,16 @@ export const INDUSTRY_PAGES: Record<string, IndustryPageContent> = {
       { title: "Traceability", body: "Material, machine and operator history for each batch." },
       { title: "ERP and shop-floor integration", body: "Orders down to machines, results back to finance." },
     ],
-    services: [
-      { id: "data-analytics", label: "Data Engineering & Analytics", why: "Sensor data collected, cleaned and stored" },
-      { id: "cloud-modernization", label: "Cloud & Application Modernization", why: "Moving ageing plant systems without stopping them" },
-      { id: "ai-agentic-solutions", label: "AI & Agentic Solutions", why: "Failure prediction and visual inspection" },
-    ],
-    solutions: [
-      { id: "predictive-advanced-analytics", label: "Predictive & Advanced Analytics", why: "Remaining-life and demand models" },
-      { id: "real-time-data-dashboards", label: "Real-Time Data Dashboards", why: "Andon boards and line status" },
-      { id: "operational-performance-analytics", label: "Operational Performance Analytics", why: "OEE, scrap and downtime causes" },
-    ],
+    services: {
+      "/products#data-analytics": "Sensor data collected, cleaned and stored",
+      "/products#cloud-modernization": "Moving ageing plant systems without stopping them",
+      "/products#ai-agentic-solutions": "Failure prediction and visual inspection",
+    },
+    solutions: {
+      "/solutions#predictive-advanced-analytics": "Remaining-life and demand models",
+      "/solutions#real-time-data-dashboards": "Andon boards and line status",
+      "/solutions#operational-performance-analytics": "OEE, scrap and downtime causes",
+    },
     standards: [
       { name: "OPC UA", note: "Reading data from machines" },
       { name: "MQTT", note: "Lightweight sensor messaging" },
@@ -352,16 +357,16 @@ export const INDUSTRY_PAGES: Record<string, IndustryPageContent> = {
       { title: "Tenant and resident apps", body: "Rent, requests, visitors and notices." },
       { title: "Facility management", body: "Assets, vendors, inspections and cost by building." },
     ],
-    services: [
-      { id: "web-digital", label: "Web & Digital Experience Engineering", why: "Portals and project sites with interactive tours" },
-      { id: "intelligent-process-automation", label: "Intelligent Process Automation", why: "Lead routing and document handling" },
-      { id: "mobile-apps", label: "Mobile App Development", why: "Resident, agent and facility apps" },
-    ],
-    solutions: [
-      { id: "marketing-campaign-analytics", label: "Marketing & Campaign Analytics", why: "Cost per site visit and booking by source" },
-      { id: "executive-mis-dashboards", label: "Executive & MIS Dashboards", why: "Inventory, collections and occupancy" },
-      { id: "business-intelligence-reporting", label: "Business Intelligence & Reporting", why: "Sales and portfolio reports without spreadsheets" },
-    ],
+    services: {
+      "/products#web-digital": "Portals and project sites with interactive tours",
+      "/products#intelligent-process-automation": "Lead routing and document handling",
+      "/products#mobile-apps": "Resident, agent and facility apps",
+    },
+    solutions: {
+      "/solutions#marketing-campaign-analytics": "Cost per site visit and booking by source",
+      "/solutions#executive-mis-dashboards": "Inventory, collections and occupancy",
+      "/solutions#business-intelligence-reporting": "Sales and portfolio reports without spreadsheets",
+    },
     standards: [
       { name: "RERA", note: "Project disclosure in India" },
       { name: "Aadhaar eSign", note: "Electronic signatures in India" },
@@ -402,16 +407,16 @@ export const INDUSTRY_PAGES: Record<string, IndustryPageContent> = {
       { title: "Revenue analytics", body: "Occupancy, rate and demand by segment." },
       { title: "Staff operations", body: "Housekeeping, maintenance and shift handover." },
     ],
-    services: [
-      { id: "mobile-apps", label: "Mobile App Development", why: "Guest and staff apps" },
-      { id: "web-digital", label: "Web & Digital Experience Engineering", why: "Direct booking sites that load fast abroad" },
-      { id: "enterprise-integrations", label: "Enterprise Integrations", why: "PMS, POS and channel manager connections" },
-    ],
-    solutions: [
-      { id: "predictive-advanced-analytics", label: "Predictive & Advanced Analytics", why: "Demand and price forecasting" },
-      { id: "customer-analytics", label: "Customer Analytics", why: "Guest preferences and repeat stays" },
-      { id: "real-time-data-dashboards", label: "Real-Time Data Dashboards", why: "Occupancy and service levels as they change" },
-    ],
+    services: {
+      "/products#mobile-apps": "Guest and staff apps",
+      "/products#web-digital": "Direct booking sites that load fast abroad",
+      "/products#enterprise-integrations": "PMS, POS and channel manager connections",
+    },
+    solutions: {
+      "/solutions#predictive-advanced-analytics": "Demand and price forecasting",
+      "/solutions#customer-analytics": "Guest preferences and repeat stays",
+      "/solutions#real-time-data-dashboards": "Occupancy and service levels as they change",
+    },
     standards: [
       { name: "PCI DSS", note: "Card data security" },
       { name: "OpenTravel", note: "Travel booking messages" },

@@ -15,6 +15,7 @@ function ContactForm() {
 
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [activeIndustry, setActiveIndustry] = useState(industry);
   const [activeInquiry, setActiveInquiry] = useState<{ type: string; title: string } | null>(
     inquiryTitle ? { type: inquiryType || "Publication", title: inquiryTitle } : null
   );
@@ -31,6 +32,10 @@ function ContactForm() {
     agreeComm: false,
     agreeConsent: false,
   });
+
+  useEffect(() => {
+    setActiveIndustry(industry);
+  }, [industry]);
 
   useEffect(() => {
     if (inquiryTitle) {
@@ -51,8 +56,8 @@ function ContactForm() {
         lastName: formData.lastName,
         email: formData.email,
         message: formData.message,
-        inquiryType: activeInquiry?.type || (industry ? "Industry Enquiry" : "General Enquiry"),
-        inquiryTitle: activeInquiry?.title || industry || undefined,
+        inquiryType: activeInquiry?.type || (activeIndustry ? "Industry Enquiry" : "General Enquiry"),
+        inquiryTitle: activeInquiry?.title || activeIndustry || undefined,
         agreeComm: formData.agreeComm,
       });
     } catch (err) {
@@ -154,6 +159,8 @@ function ContactForm() {
                   type="button"
                   onClick={() => {
                     setFormSubmitted(false);
+                    setActiveInquiry(null);
+                    setActiveIndustry("");
                     setFormData({
                       firstName: "",
                       lastName: "",
