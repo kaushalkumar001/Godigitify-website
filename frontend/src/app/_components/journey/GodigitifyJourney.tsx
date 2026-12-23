@@ -21,6 +21,7 @@ import { CHAPTERS, FINALE_NODES, JOURNEY_HEIGHT_VH, darknessAt } from "./journey
 
 const NODE_ICONS = { dashboard: LayoutDashboard, globe: Globe, phone: Smartphone, ai: BrainCircuit };
 import type { JourneyEngine } from "./engine";
+import { copyRect, type Rect } from "../../../lib/stageFit";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,6 +55,9 @@ function visibility(p: number, i: number) {
 
 export default function GodigitifyJourney() {
   const rootRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  /** portrait: copy sits under the scene. floating: room for labels pinned to the 3D finale */
+  const layoutRef = useRef({ portrait: false, floating: true });
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const blockRefs = useRef<(HTMLDivElement | null)[]>([]);
   const chromeLabelRef = useRef<HTMLSpanElement>(null);
@@ -61,6 +65,7 @@ export default function GodigitifyJourney() {
   const hintRef = useRef<HTMLDivElement>(null);
   const transitRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const nodeHalf = useRef<number[]>([0, 0, 0, 0]);
   const engineRef = useRef<JourneyEngine | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const lastActive = useRef(-1);
@@ -84,7 +89,7 @@ export default function GodigitifyJourney() {
     css(root, "--bg-rgb", mix(BG_L, BG_D, dark).join(","));
     css(root, "--accent", dark > 0.5 ? "#B79BF0" : "#5B2D90");
     const eng = engineRef.current;
-    const narrow = window.innerWidth < 768;
+    const { portrait, floating } = layoutRef.current;
 
     let active = 0;
     CHAPTERS.forEach((c, i) => {
@@ -98,7 +103,7 @@ export default function GodigitifyJourney() {
       if (o < 0.01) return;
       if (c.mode === "horizontal") {
         // horizontal chapters slide in from the right and leave to the left
-        if (!reduced && !narrow) css(el, "transform", `translate3d(${((1 - fin) * 70 - (1 - fout) * 70).toFixed(1)}px, 0, 0)`);
+        if (!reduced && !portrait) css(el, "transform", `translate3d(${((1 - fin) * 70 - (1 - fout) * 70).toFixed(1)}px, 0, 0)`);
       } else if (!reduced) {
         css(el, "transform", `translate3d(0, ${((1 - fin) * 40 - (1 - fout) * 40).toFixed(1)}px, 0)`);
       }
@@ -114,12 +119,14 @@ export default function GodigitifyJourney() {
     FINALE_NODES.forEach((n, i) => {
       const el = nodeRefs.current[i];
       if (!el) return;
-      const k = narrow || !eng ? 0 : smooth((p - (0.905 + i * 0.011)) / 0.02);
+      const k = !floating || !eng ? 0 : smooth((p - (0.905 + i * 0.011)) / 0.02);
       css(el, "opacity", r3(k));
       css(el, "visibility", k < 0.01 ? "hidden" : "visible");
       if (k < 0.01 || !eng) return;
       const s = eng.project(n.at[0], n.at[1], n.at[2]);
-      css(el, "transform", `translate3d(${s.x.toFixed(1)}px, ${(s.y + (1 - k) * 10).toFixed(1)}px, 0)`);
+      const half = nodeHalf.current[i] + 10;
+      const x = Math.min(window.innerWidth - half, Math.max(half, s.x)); // never clipped by the edge
+      css(el, "transform", `translate3d(${x.toFixed(1)}px, ${(s.y + (1 - k) * 10).toFixed(1)}px, 0)`);
     });
     if (transitRef.current) {
       const k = smooth((p - 0.44) / 0.025) * (1 - smooth((p - 0.5) / 0.02));
@@ -128,7 +135,37 @@ export default function GodigitifyJourney() {
     }
   };
   const paintRef = useRef(paint);
-  paintRef.current = paint;
+  useEffect(() => {
+    paintRef.current = paint;
+  });
+
+  /** tells the engine where the copy really is, so every scene is framed around it */
+  const measure = () => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    layoutRef.current = { portrait: h >= w, floating: w > h && w >= 900 && h > 560 };
+    nodeHalf.current = nodeRefs.current.map((el) => (el?.offsetWidth ?? 0) / 2);
+    const hint = hintRef.current;
+    const copy = blockRefs.current.map((el, i) => {
+      if (!el) return [];
+      const text = copyRect(stage, el, el.querySelectorAll(".gd-kicker,.gd-title,.gd-body"));
+      const actions = copyRect(stage, el, el.querySelectorAll(".gd-node-list,.gd-ctas"));
+      const arrow = i === 0 && hint ? copyRect(stage, hint, [hint]) : null;
+      const rects = [text, actions, arrow].filter((r): r is Rect => !!r);
+      // stacked layouts: treat copy as a full-width band so the scene stays centred
+      const align = CHAPTERS[i].align;
+      const stacked = h >= w || (h > 560 && (align === "center" || align === "bottom" || CHAPTERS[i].mode === "finale"));
+      return stacked ? rects.map((r) => ({ ...r, l: 0, r: w })) : rects;
+    });
+    const top = (document.querySelector("header")?.offsetHeight ?? 72) + 12;
+    const side = Math.max(12, w * 0.025);
+    engineRef.current?.setLayout({ safe: { l: side, t: top, r: w - side, b: h - 64 }, copy });
+  };
+  const measureRef = useRef(measure);
+  useEffect(() => {
+    measureRef.current = measure;
+  });
 
   /* ----------------------- engine + scroll wiring ---------------------- */
   useEffect(() => {
@@ -156,6 +193,8 @@ export default function GodigitifyJourney() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    let lastW = window.innerWidth;
+    let lastP = 0;
     // the single scroll → progress source for the whole experience
     const st = ScrollTrigger.create({
       trigger: root,
@@ -163,22 +202,36 @@ export default function GodigitifyJourney() {
       end: "bottom bottom",
       onUpdate: (self) => {
         progress.v = self.progress;
+        if (window.innerWidth === lastW) lastP = self.progress;
         if (engine) engine.setProgress(self.progress);
         else paintRef.current(self.progress);
       },
     });
     progress.v = st.progress;
+    lastP = st.progress;
 
     const onPointer = (e: PointerEvent) => engine?.setPointer((e.clientX / window.innerWidth) * 2 - 1, -((e.clientY / window.innerHeight) * 2 - 1));
     let resizeT = 0;
-    let lastW = window.innerWidth;
+    let keep = -1; // progress to return to after a rotation
     const onResize = () => {
       engine?.resize();
+      measureRef.current();
       // only re-measure scroll on real width changes (not the mobile URL bar)
       if (Math.abs(window.innerWidth - lastW) < 2) return;
       lastW = window.innerWidth;
+      if (keep < 0) keep = lastP;
       window.clearTimeout(resizeT);
-      resizeT = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+      resizeT = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+        // the page height changed: stay in the same scene instead of jumping
+        if (keep > 0 && keep < 1) {
+          const y = st.start + keep * (st.end - st.start);
+          lenis?.resize();
+          if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+          else window.scrollTo({ top: y, behavior: "instant" });
+        }
+        keep = -1;
+      }, 150);
     };
     const onVisibility = () => {
       if (!engine) return;
@@ -204,7 +257,8 @@ export default function GodigitifyJourney() {
       if (disposed) return;
       try {
         engine = new JourneyEngine(canvas, {
-          mobile: window.innerWidth < 768,
+          // a phone in either orientation: lighter textures, sharper pixel ratio
+          mobile: Math.min(window.innerWidth, window.innerHeight) < 600 && window.matchMedia("(pointer: coarse)").matches,
           reducedMotion: reduced,
           onFrame: (p) => paintRef.current(p),
         });
@@ -215,6 +269,7 @@ export default function GodigitifyJourney() {
         return;
       }
       engineRef.current = engine;
+      measureRef.current();
       if (process.env.NODE_ENV !== "production") (window as unknown as { __journey?: JourneyEngine }).__journey = engine;
       engine.snap(progress.v);
       engine.start();
@@ -263,7 +318,7 @@ export default function GodigitifyJourney() {
       style={{ background: "rgb(var(--bg-rgb))" }}
     >
       <style>{JOURNEY_CSS}</style>
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+      <div ref={stageRef} className="sticky top-0 h-[100svh] w-full overflow-hidden">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
         {noWebGL && <div className="gd-fallback absolute inset-0" aria-hidden="true" />}
 
@@ -308,11 +363,6 @@ export default function GodigitifyJourney() {
                     </Link>
                   </div>
                 )}
-                {i === 0 && (
-                  <div ref={hintRef} className="gd-hint" aria-hidden="true">
-                    <ArrowDown className="h-4 w-4 gd-bob" />
-                  </div>
-                )}
               </div>
             </div>
           );
@@ -339,6 +389,10 @@ export default function GodigitifyJourney() {
             );
           })}
         </ul>
+
+        <div ref={hintRef} className="gd-hint" aria-hidden="true">
+          <ArrowDown className="h-4 w-4 gd-bob" />
+        </div>
 
         <div ref={transitRef} className="gd-transit" aria-hidden="true">
           <span>Entering the product</span>
@@ -378,13 +432,14 @@ const JOURNEY_CSS = `
 .gd-center .gd-inner{display:flex;flex-direction:column;align-items:center}
 .gd-center .gd-kicker::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
 .gd-center .gd-title{font-size:clamp(2.8rem,6.6vw,7rem);max-width:12ch}
-.gd-left{left:clamp(28px,7vw,128px);top:50%;width:min(460px,34vw);margin-top:-110px}
-.gd-right{right:clamp(60px,8vw,150px);top:50%;width:min(460px,34vw);margin-top:-110px}
+.gd-left,.gd-right,.gd-h{top:calc(50% + 20px);translate:0 -50%}
+.gd-left{left:clamp(24px,7vw,128px);width:min(460px,34vw)}
+.gd-right{right:clamp(24px,7vw,128px);width:min(460px,34vw)}
 .gd-bottom{left:50%;bottom:clamp(48px,9vh,100px);width:min(900px,88vw);margin-left:calc(min(900px,88vw)/-2);text-align:center}
 .gd-bottom .gd-inner{display:flex;flex-direction:column;align-items:center}
 .gd-bottom .gd-kicker::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
 /* horizontal chapters: positioned by translate3d from the world anchor */
-.gd-h{left:clamp(28px,7vw,128px);top:50%;width:min(400px,30vw);margin-top:-80px}
+.gd-h{left:clamp(24px,7vw,128px);width:min(400px,30vw)}
 .gd-h .gd-title{font-size:clamp(2rem,3vw,3.2rem)}
 .gd-h .gd-body{font-size:15px;margin-top:10px}
 /* finale */
@@ -402,14 +457,14 @@ const JOURNEY_CSS = `
 .gd-btn-primary:hover{background:#EDE6FA}
 .gd-btn-ghost{border:1px solid rgba(255,255,255,.28);color:#fff}
 .gd-btn-ghost:hover{border-color:#B79BF0}
-.gd-hint{margin-top:clamp(24px,40vh,400px);width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(var(--ink-rgb),.18);color:rgba(var(--ink-rgb),.7)}
+.gd-hint{position:absolute;left:50%;bottom:clamp(20px,4vh,40px);margin-left:-22px;z-index:6;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(var(--ink-rgb),.18);color:rgba(var(--ink-rgb),.7)}
 .gd-bob{animation:gdBob 1.8s ease-in-out infinite}
 @keyframes gdBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .gd-nodes{position:absolute;inset:0;z-index:5;pointer-events:none;list-style:none}
 .gd-node{position:absolute;left:0;top:0;margin:16px 0 0 0;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(14,18,36,.86);border:1px solid rgba(201,182,242,.28);color:#fff;font-size:13px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;translate:-50% 0;will-change:transform,opacity}
 .gd-node-list{display:none}
 .gd-node-ic{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#5B2D90;color:#fff}
-.gd-transit{position:absolute;right:clamp(60px,8vw,150px);top:50%;z-index:6;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.2);font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:rgb(var(--ink-rgb));opacity:0;pointer-events:none}
+.gd-transit{position:absolute;left:50%;bottom:clamp(56px,9vh,96px);translate:-50% 0;white-space:nowrap;z-index:6;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.2);font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:rgb(var(--ink-rgb));opacity:0;pointer-events:none}
 .gd-chrome{position:absolute;left:clamp(28px,7vw,128px);bottom:clamp(22px,4vh,40px);z-index:6;display:flex;align-items:center;gap:14px;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(var(--ink-rgb),.5)}
 .gd-bar{width:96px;height:1px;background:rgba(var(--ink-rgb),.15);overflow:hidden}
 .gd-bar>div{height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
@@ -418,24 +473,55 @@ const JOURNEY_CSS = `
 .gd-loader-bar{width:120px;height:1px;background:rgba(11,31,58,.15);overflow:hidden}
 .gd-loader-bar>div{width:40%;height:100%;background:#5B2D90;animation:gdLoad 1.1s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes gdLoad{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
-@media (max-width:767px){
+/* portrait, any width: scene above, copy below (matches layoutRef in measure()) */
+@media (orientation:portrait){
   .gd-journey{height:${JOURNEY_HEIGHT_VH.mobile}vh}
-  .gd-left,.gd-right,.gd-bottom,.gd-h{left:24px;right:24px;top:auto;width:auto;margin:0;bottom:clamp(70px,10vh,100px);text-align:left;transform:none!important}
+  .gd-left,.gd-right,.gd-bottom,.gd-h{left:clamp(20px,6vw,72px);right:clamp(20px,6vw,72px);top:auto;width:auto;margin:0;translate:none;bottom:clamp(88px,11vh,150px);text-align:left;transform:none!important}
+  .gd-left::before,.gd-right::before,.gd-bottom::before,.gd-h::before{content:"";position:absolute;inset:-36px -72px -160px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(var(--bg-rgb),.94) 60px)}
   .gd-bottom .gd-inner{align-items:flex-start}
   .gd-bottom .gd-kicker::before{display:none}
-  .gd-left::before,.gd-right::before,.gd-bottom::before,.gd-h::before{content:"";position:absolute;inset:-60px -24px -100px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(var(--bg-rgb),.9) 40%)}
-  .gd-title,.gd-h .gd-title{font-size:clamp(2rem,9vw,2.7rem)}
-  .gd-center{top:110px}
-  .gd-center .gd-title{font-size:clamp(2.5rem,12vw,3.4rem)}
-  .gd-finale{top:96px;bottom:70px}
-  .gd-finale .gd-title{font-size:clamp(2.3rem,10vw,3rem)}
-  .gd-finale .gd-body{font-size:10px}
-  .gd-hint{margin-top:36vh}
+  .gd-title,.gd-h .gd-title{font-size:clamp(1.9rem,7.4vw,4rem)}
+  .gd-body,.gd-h .gd-body{font-size:clamp(.95rem,2.3vw,1.35rem);margin-top:14px}
+  .gd-kicker{margin-bottom:14px}
+  .gd-center{top:clamp(92px,13vh,180px)}
+  .gd-center .gd-title,.gd-finale .gd-title{font-size:clamp(2.2rem,10.5vw,6rem)}
+  .gd-finale{top:clamp(88px,11vh,160px);bottom:clamp(88px,11vh,150px)}
+  .gd-finale .gd-body{font-size:clamp(9px,2.35vw,14px);letter-spacing:.12em}
+  .gd-hint{bottom:88px}
   .gd-transit,.gd-nodes{display:none}
-  .gd-node-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;width:100%;max-width:340px;list-style:none}
+  .gd-node-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;width:100%;max-width:440px;list-style:none}
   .gd-node-list li{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:999px;background:rgba(14,18,36,.72);border:1px solid rgba(201,182,242,.28);color:#fff;font-size:12.5px;font-weight:500}
-  .gd-finale .gd-ctas{margin-top:20px}
-  .gd-chrome{left:24px;bottom:24px}
+  .gd-finale .gd-ctas{margin-top:18px}
+  .gd-chrome{left:clamp(20px,6vw,72px);bottom:24px}
+}
+@media (orientation:portrait) and (max-width:430px){.gd-bar{width:28px}}
+/* short portrait phones: tighter copy so the scene keeps its share */
+@media (orientation:portrait) and (max-height:680px){
+  .gd-title,.gd-h .gd-title{font-size:1.65rem}
+  .gd-center .gd-title,.gd-finale .gd-title{font-size:2rem}
+  .gd-body,.gd-h .gd-body{font-size:14px;margin-top:8px}
+  .gd-kicker{margin-bottom:10px}
+  .gd-center{top:84px}
+  .gd-finale{top:82px;bottom:80px}
+  .gd-finale .gd-body{margin-top:10px}
+  .gd-finale .gd-node-list{display:none}
+  .gd-finale .gd-ctas{gap:8px}
+  .gd-btn{padding:11px 18px;font-size:13px}
+  .gd-hint{display:none}
+}
+/* landscape phones and very short windows: copy left, scene right, on every chapter */
+@media (orientation:landscape) and (max-height:560px){
+  .gd-center,.gd-bottom,.gd-finale,.gd-left,.gd-right,.gd-h{left:max(24px,env(safe-area-inset-left));right:auto;top:calc(50% + 24px);bottom:auto;width:38vw;margin:0;translate:0 -50%;text-align:left}
+  .gd-center .gd-inner,.gd-bottom .gd-inner,.gd-finale .gd-inner{align-items:flex-start;height:auto}
+  .gd-center .gd-kicker::before,.gd-bottom .gd-kicker::before,.gd-finale .gd-kicker::before{display:none}
+  .gd-title,.gd-h .gd-title,.gd-center .gd-title,.gd-finale .gd-title{font-size:clamp(1.4rem,7.4vh,2.4rem)}
+  .gd-body,.gd-h .gd-body{font-size:14px;line-height:1.4;margin-top:8px}
+  .gd-finale .gd-body{font-size:9px;letter-spacing:.1em;margin-top:10px}
+  .gd-kicker{margin-bottom:10px}
+  .gd-finale .gd-ctas{justify-content:flex-start;gap:8px;margin-top:14px}
+  .gd-btn{padding:9px 15px;font-size:12.5px}
+  .gd-hint,.gd-transit,.gd-nodes{display:none}
+  .gd-chrome{left:max(24px,env(safe-area-inset-left));bottom:12px}
 }
 @media (prefers-reduced-motion:reduce){.gd-bob,.gd-loader-bar>div{animation:none}}
 `;

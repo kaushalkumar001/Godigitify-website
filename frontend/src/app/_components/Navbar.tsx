@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import Logo from "./Logo";
 import { INDUSTRIES } from "../industries/industriesData";
+import { getIndustryWork } from "../our-work/industryWork";
 
 export const INSIGHTS_MEGA_DATA = {
   reports: [
@@ -357,7 +358,7 @@ const NAV_ITEMS: { key: MenuKey; label: string; paths: string[] }[] = [
   { key: "products", label: "Services", paths: ["/products"] },
   { key: "solutions", label: "Solutions", paths: ["/solutions"] },
   { key: "industry", label: "Industries", paths: ["/industries"] },
-  { key: "company", label: "Company", paths: ["/about", "/careers", "/why-godigitify"] },
+  { key: "company", label: "Company", paths: ["/about", "/our-work", "/careers", "/why-godigitify"] },
   { key: "insights", label: "Insights", paths: ["/insights"] },
 ];
 
@@ -381,7 +382,7 @@ const MOBILE_GROUPS: { key: MenuKey; all?: { label: string; href: string }; link
     key: "company",
     links: [
       { label: "About us", href: "/about" },
-      { label: "Our work", href: "/#our-work" },
+      { label: "Our work", href: "/our-work" },
       { label: "Careers", href: "/careers" },
       { label: "Why Godigitify", href: "/why-godigitify" },
     ],
@@ -1023,101 +1024,78 @@ export default function Navbar() {
                         </ul>
                       </div>
 
-                      {/* Right: dark feature pane for the highlighted industry */}
-                      <div className="relative overflow-hidden bg-[#0B1F3A] text-white p-8 sm:p-10 flex flex-col min-h-[440px]">
-                        <div
-                          className="absolute inset-0 pointer-events-none opacity-[0.06]"
-                          style={{
-                            backgroundImage:
-                              "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)",
-                            backgroundSize: "48px 48px",
-                          }}
-                        />
-                        <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#5B2D90] blur-[110px] opacity-60 pointer-events-none" />
-                        <AnimatePresence mode="wait" initial={false}>
-                          {(() => {
-                            const ind = INDUSTRIES[activeIndustry];
-                            const Icon = ind.icon;
-                            return (
-                              <motion.div
-                                key={ind.slug}
-                                initial={{ opacity: 0, y: 8 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -8 }}
-                                transition={{ duration: 0.18, ease: "easeOut" }}
-                                className="relative z-10 flex flex-col h-full"
-                              >
-                                <div className="flex items-center justify-between">
-                                  <span className="w-12 h-12 grid place-items-center bg-[#5B2D90]">
-                                    <Icon className="w-6 h-6 text-white" />
-                                  </span>
-                                  <span className="text-[12px] font-mono tracking-[0.2em] text-white/50">
-                                    {String(activeIndustry + 1).padStart(2, "0")} / {String(INDUSTRIES.length).padStart(2, "0")}
-                                  </span>
+                      {/* Right: the real page for the highlighted industry */}
+                      {(() => {
+                        const ind = INDUSTRIES[activeIndustry];
+                        const close = () => setActiveMenu(null);
+                        const work = getIndustryWork(ind.slug);
+                        return (
+                          <div className="bg-[#0B1F3A] text-white flex flex-col">
+                            <Link
+                              href={`/industries/${ind.slug}`}
+                              onClick={close}
+                              tabIndex={-1}
+                              aria-hidden
+                              className="relative block w-full aspect-[16/8.4] overflow-hidden bg-[#EFEAF6] border border-b-0 border-neutral-200"
+                            >
+                              {/* all stacked, so switching sector is instant */}
+                              {INDUSTRIES.map((item, i) => (
+                                <Image
+                                  key={item.slug}
+                                  src={`/images/industries/${item.slug}.webp`}
+                                  alt=""
+                                  fill
+                                  sizes="(min-width: 1280px) 720px, 58vw"
+                                  className={`object-cover object-top transition-opacity duration-200 ${i === activeIndustry ? "opacity-100" : "opacity-0"}`}
+                                />
+                              ))}
+                            </Link>
+                            <div className="p-6 xl:p-7 flex flex-col flex-1">
+                              <div className="flex items-start justify-between gap-6">
+                                <div>
+                                  <h4 className="text-[22px] xl:text-2xl font-medium leading-tight tracking-tight">{ind.name}</h4>
+                                  <p className="mt-1.5 text-[15px] text-white/75 leading-snug max-w-lg">{ind.challenge}</p>
                                 </div>
-                                <h4 className="mt-6 text-[28px] sm:text-[32px] font-bold leading-tight tracking-tight max-w-lg">
-                                  {ind.name}
-                                </h4>
-                                <p className="mt-3 text-[15px] text-white/70 max-w-lg leading-relaxed">{ind.challenge}</p>
-                                <div className="mt-7 mb-7 grid sm:grid-cols-3 gap-x-6 gap-y-6">
-                                  <div>
-                                    <p className="text-sm font-medium text-[#C9B6F2] pb-2.5 border-b border-white/20">What we build</p>
-                                    <ul className="mt-3 space-y-2.5 text-[14px] leading-snug text-white/85">
-                                      {ind.builds.map((b) => (
-                                        <li key={b}>{b}</li>
+                                <Link
+                                  href={`/industries/${ind.slug}`}
+                                  onClick={close}
+                                  className="shrink-0 inline-flex items-center gap-2 bg-white text-[#0B1F3A] text-[13px] font-semibold px-5 py-3 hover:bg-[#EDE6FA] transition-colors group"
+                                >
+                                  Open page
+                                  <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                                </Link>
+                              </div>
+                              <div className={`mt-5 pt-4 border-t border-white/20 grid gap-x-5 ${work.length ? "grid-cols-4" : "grid-cols-3"}`}>
+                                {[
+                                  { title: "What we build", items: ind.builds.map((label) => ({ label, href: undefined })) },
+                                  { title: "Services", items: ind.services },
+                                  { title: "Solutions", items: ind.solutions },
+                                  ...(work.length
+                                    ? [{ title: "Our work", items: work.slice(0, 4).map((p) => ({ label: p.name, href: `/our-work/${p.slug}` })) }]
+                                    : []),
+                                ].map((col) => (
+                                  <div key={col.title}>
+                                    <p className="text-sm font-medium text-[#C9B6F2]">{col.title}</p>
+                                    <ul className="mt-2 space-y-1.5 text-[13.5px] leading-snug text-white/85">
+                                      {col.items.map((it) => (
+                                        <li key={it.label}>
+                                          {it.href ? (
+                                            <Link href={it.href} onClick={close} className="hover:text-white hover:underline underline-offset-4 decoration-1">
+                                              {it.label}
+                                            </Link>
+                                          ) : (
+                                            it.label
+                                          )}
+                                        </li>
                                       ))}
                                     </ul>
                                   </div>
-                                  {[
-                                    { title: "Services", items: ind.services },
-                                    { title: "Solutions", items: ind.solutions },
-                                  ].map((col) => (
-                                    <div key={col.title}>
-                                      <p className="text-sm font-medium text-[#C9B6F2] pb-2.5 border-b border-white/20">{col.title}</p>
-                                      <ul className="mt-3 space-y-2.5 text-[14px] leading-snug">
-                                        {col.items.map((it) => (
-                                          <li key={it.href}>
-                                            <Link
-                                              href={it.href}
-                                              onClick={() => setActiveMenu(null)}
-                                              className="text-white/85 hover:text-white hover:underline underline-offset-4 decoration-1"
-                                            >
-                                              {it.label}
-                                            </Link>
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    </div>
-                                  ))}
-                                </div>
-                                <div className="mt-auto pt-6 border-t border-white/10 flex flex-wrap items-end justify-between gap-4">
-                                  <div>
-                                    <p className="text-[11px] uppercase tracking-[0.2em] text-white/50">Outcome</p>
-                                    <p className="text-[18px] font-semibold mt-1">{ind.outcome}</p>
-                                  </div>
-                                  <div className="flex items-center gap-2">
-                                    <Link
-                                      href={`/industries/${ind.slug}`}
-                                      onClick={() => setActiveMenu(null)}
-                                      className="inline-flex items-center gap-2 bg-white text-[#0B1F3A] text-[13px] font-semibold px-5 py-3 hover:bg-[#EDE6FA] transition-colors group"
-                                    >
-                                      Explore {ind.short}
-                                      <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                                    </Link>
-                                    <Link
-                                      href="/industries"
-                                      onClick={() => setActiveMenu(null)}
-                                      className="text-[13px] font-medium text-white/70 hover:text-white px-3 py-3 transition-colors"
-                                    >
-                                      All industries
-                                    </Link>
-                                  </div>
-                                </div>
-                              </motion.div>
-                            );
-                          })()}
-                        </AnimatePresence>
-                      </div>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })()}
                     </div>
                   </motion.div>
                 )}
@@ -1176,7 +1154,7 @@ export default function Navbar() {
                             </li>
                             <li>
                               <Link
-                                href="/#our-work"
+                                href="/our-work"
                                 onClick={() => setActiveMenu(null)}
                                 className="text-[17px] sm:text-[19px] font-normal text-neutral-900 hover:text-[#5B2D90] transition-colors inline-block"
                               >

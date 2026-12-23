@@ -5,6 +5,7 @@ import Link from "next/link";
 import Lenis from "lenis";
 import { ChevronRight } from "lucide-react";
 import type { IndustryScene } from "./industryScene";
+import { copyRect, type Rect } from "../../../lib/stageFit";
 
 interface IndustryStoryProps {
   slug: string;
@@ -32,6 +33,8 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
   const copyRefs = useRef<(HTMLDivElement | null)[]>([]);
   const barRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const veilRef = useRef<HTMLDivElement>(null);
+  const fadeRef = useRef<HTMLDivElement>(null);
+  const crumbRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const [mode, setMode] = useState<"film" | "static">("film");
   const [beat, setBeat] = useState(0);
@@ -39,14 +42,11 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
 
   useEffect(() => {
     const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const shortMq = window.matchMedia("(max-height: 560px)");
-    const sync = () => setMode(reducedMq.matches || shortMq.matches ? "static" : "film");
+    const sync = () => setMode(reducedMq.matches ? "static" : "film");
     sync();
     reducedMq.addEventListener("change", sync);
-    shortMq.addEventListener("change", sync);
     return () => {
       reducedMq.removeEventListener("change", sync);
-      shortMq.removeEventListener("change", sync);
     };
   }, []);
 
@@ -92,12 +92,42 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
     // measured against the pinned stage, whose height (unlike innerHeight) stays
     // put when a phone's address bar slides away mid-scroll
     let run = 0;
+    let last = 0;
     const measure = () => {
+      const before = run;
       run = section.offsetHeight - stage.offsetHeight;
+      // turning the phone changes the page height: stay on the same step
+      if (before && last > 0 && last < 1 && Math.abs(run - before) > before * 0.08) {
+        lenis.resize();
+        lenis.scrollTo(section.getBoundingClientRect().top + window.scrollY + last * run, { immediate: true, force: true });
+      }
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      const portrait = h >= w;
+      const text = copyRefs.current.map((el) => el && copyRect(stage, el, [el]));
+      const crumb = crumbRef.current && copyRect(stage, crumbRef.current, [crumbRef.current]);
+      const header = document.querySelector("header")?.offsetHeight ?? 72;
+      const side = Math.max(12, w * 0.02);
+      const is = (r: Rect | null): r is Rect => !!r;
+      scene?.setLayout({
+        // the last strip of a landscape phone belongs to the floating contact button
+        safe: { l: side, t: Math.max(header, portrait ? (crumb?.b ?? 0) : 0) + 10, r: w - side, b: h - (!portrait && h < 560 ? 68 : 20) },
+        // portrait: model above the copy. landscape: model beside it.
+        copy: text.map((r) => (r ? [portrait ? { l: 0, t: r.t, r: w, b: h } : { l: 0, t: 0, r: r.r, b: h }] : [])),
+      });
+      // the fades that keep copy readable follow the copy's real edges
+      const steps = text.slice(1).filter(is);
+      if (veilRef.current) {
+        const soft = Math.round(Math.max(80, w * 0.12));
+        veilRef.current.style.width = `${Math.max(0, ...steps.map((r) => r.r)) + soft}px`;
+        veilRef.current.style.setProperty("--soft", `${soft}px`);
+      }
+      if (fadeRef.current) fadeRef.current.style.height = `${h - Math.min(h, ...steps.map((r) => r.t)) + 48}px`;
       read();
     };
     const read = () => {
       const p = run > 0 ? Math.min(1, Math.max(0, -section.getBoundingClientRect().top / run)) : 0;
+      last = p;
       scene?.setProgress(p);
       if (!live) paint(p * stages.length); // until the model is ready to drive it
     };
@@ -120,12 +150,13 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
           paint
         );
         seen.observe(section);
-        read();
+        measure();
         return scene.ready;
       })
       .catch(() => !dead && setMode("static"));
 
     window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", measure);
     resize.observe(stage);
     resize.observe(section);
     return () => {
@@ -133,6 +164,7 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
       lenis.destroy();
       lenisRef.current = null;
       window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", measure);
       resize.disconnect();
       seen.disconnect();
       scene?.dispose();
@@ -147,6 +179,15 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
     lenisRef.current?.scrollTo(section.offsetTop + (run * n) / stages.length, { duration: 1.4 });
   };
 
+  // fonts change line breaks, so frame again once they are in
+  useEffect(() => {
+    let on = true;
+    document.fonts?.ready.then(() => on && window.dispatchEvent(new Event("resize")));
+    return () => {
+      on = false;
+    };
+  }, []);
+
   const breadcrumb = (
     <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-neutral-600">
       <Link href="/industries" className="hover:text-[#47216B] transition-colors">
@@ -160,20 +201,20 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
   );
   const intro = (
     <>
-      <h1 className="text-[34px] sm:text-5xl xl:text-[56px] font-medium tracking-tight leading-[1.06] text-neutral-950 text-balance">
+      <h1 className="text-[clamp(1.75rem,8.6vw,3.6rem)] landscape:text-[clamp(1.9rem,3.7vw,3.5rem)] short:text-[26px] landscape:short:text-[clamp(1.3rem,6.6vh,2rem)] font-medium tracking-tight leading-[1.06] text-neutral-950 text-balance">
         {headline}
       </h1>
-      <p className="mt-4 lg:mt-6 text-base lg:text-[18px] text-neutral-700 leading-relaxed max-w-[42ch] lg:max-w-[34ch] xl:max-w-[42ch]">{lede}</p>
-      <div className="mt-6 lg:mt-8 flex flex-wrap gap-3">
+      <p className="mt-4 lg:mt-6 short:mt-2.5 text-base lg:text-[18px] short:text-sm text-neutral-700 leading-relaxed short:leading-snug max-w-[42ch] short:line-clamp-3 landscape:short:line-clamp-2">{lede}</p>
+      <div className="mt-6 lg:mt-8 short:mt-3.5 flex flex-wrap gap-3">
         <Link
           href={`/contact?industry=${encodeURIComponent(short)}`}
-          className="inline-flex items-center gap-2.5 bg-[#47216B] hover:bg-[#361952] text-white font-semibold text-sm lg:text-base px-6 py-3.5 transition-colors"
+          className="inline-flex items-center gap-2.5 bg-[#47216B] hover:bg-[#361952] text-white font-semibold text-sm lg:text-base short:text-sm px-6 short:px-4 py-3.5 short:py-2.5 transition-colors"
         >
           Discuss your project
         </Link>
         <a
           href="#what-we-build"
-          className="hidden sm:inline-flex items-center bg-white hover:bg-neutral-50 text-neutral-950 border border-neutral-300 font-semibold text-sm lg:text-base px-6 py-3.5 transition-colors"
+          className="hidden sm:inline-flex short:hidden items-center bg-white hover:bg-neutral-50 text-neutral-950 border border-neutral-300 font-semibold text-sm lg:text-base short:text-sm px-6 short:px-4 py-3.5 short:py-2.5 transition-colors"
         >
           See what we build
         </a>
@@ -203,7 +244,7 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
     );
   }
 
-  const place = "absolute inset-x-0 bottom-0 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2";
+  const place = "absolute inset-x-0 bottom-0 landscape:bottom-auto landscape:top-1/2 landscape:-translate-y-1/2";
 
   return (
     <section ref={sectionRef} aria-label={name} className="relative bg-[#EFEAF6] text-neutral-950" style={{ height: `${(stages.length + 1) * 100}vh` }}>
@@ -215,14 +256,16 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
         <div
           ref={veilRef}
           style={{ opacity: 0 }}
-          className="absolute inset-y-0 left-0 w-[62%] bg-gradient-to-r from-[#EFEAF6] from-62% to-transparent hidden lg:block pointer-events-none will-change-[opacity]"
+          className="absolute inset-y-0 left-0 bg-[linear-gradient(to_right,#EFEAF6_calc(100%-var(--soft,110px)),transparent)] hidden landscape:block pointer-events-none will-change-[opacity]"
         />
-        <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#EFEAF6] via-[#EFEAF6]/95 via-65% to-transparent lg:hidden pointer-events-none" />
+        <div ref={fadeRef} className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_top,#EFEAF6_calc(100%-56px),transparent)] landscape:hidden pointer-events-none" />
 
-        <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-22 lg:pt-24 pb-24 sm:pb-8 flex flex-col pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
-          {breadcrumb}
+        <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-22 lg:pt-24 short:pt-[76px] landscape:short:pt-[68px] pb-24 landscape:pb-8 landscape:short:pb-4 flex flex-col pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
+          <div ref={crumbRef} className="landscape:short:hidden">
+            {breadcrumb}
+          </div>
 
-          <div className="relative flex-1 lg:max-w-[460px] xl:max-w-[530px]">
+          <div className="relative flex-1 landscape:w-[42%] landscape:max-w-[530px]">
             <div className={`${place} ${beat === 0 ? "" : "pointer-events-none"}`} inert={beat !== 0}>
               <div
                 ref={(el) => {
@@ -242,15 +285,15 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
                   style={{ opacity: 0 }}
                   className="will-change-[opacity,transform]"
                 >
-                  <h2 className="text-[30px] sm:text-4xl xl:text-[52px] font-medium tracking-tight leading-[1.08] text-balance">{s.title}</h2>
-                  <p className="mt-4 lg:mt-6 text-base lg:text-[18px] text-neutral-700 leading-relaxed max-w-[44ch]">{s.body}</p>
+                  <h2 className="text-[clamp(1.6rem,7.6vw,3.2rem)] landscape:text-[clamp(1.7rem,3.4vw,3.25rem)] short:text-2xl landscape:short:text-[clamp(1.25rem,6.4vh,2rem)] font-medium tracking-tight leading-[1.08] text-balance">{s.title}</h2>
+                  <p className="mt-4 lg:mt-6 short:mt-2 text-base lg:text-[18px] short:text-sm text-neutral-700 leading-relaxed short:leading-snug max-w-[44ch]">{s.body}</p>
                 </div>
               </div>
             ))}
           </div>
 
           {/* step rail: shows where you are and jumps to a step */}
-          <ol className="mt-7 lg:mt-0 grid grid-cols-4 gap-2 sm:gap-4 lg:max-w-[560px]">
+          <ol className="mt-7 short:mt-4 landscape:mt-0 grid grid-cols-4 gap-2 sm:gap-4 landscape:short:gap-1.5 landscape:w-[42%] landscape:max-w-[530px]">
             {stages.map((s, i) => (
               <li key={s.name}>
                 <button
@@ -269,7 +312,7 @@ export default function IndustryStory({ slug, name, short, headline, lede, stage
                     />
                   </span>
                   <span
-                    className={`block mt-2.5 text-[13px] sm:text-[15px] transition-colors ${
+                    className={`block mt-2.5 short:mt-1.5 text-[13px] landscape:text-[clamp(11px,1.1vw,15px)] truncate transition-colors ${
                       beat === i + 1 ? "text-[#47216B] font-semibold" : "text-neutral-600 group-hover:text-[#47216B]"
                     }`}
                   >

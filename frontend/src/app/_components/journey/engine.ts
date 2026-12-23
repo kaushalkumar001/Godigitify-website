@@ -39,6 +39,7 @@ import {
   tubeAlong,
 } from "./models";
 import { FINALE_NODES, darknessAt } from "./journeyData";
+import { fitBox, freeArea, type Box, type StageLayout } from "../../../lib/stageFit";
 import { MAX_DPR, MIN_DPR, setTextureScale } from "./quality";
 
 /* --------------------------------- math --------------------------------- */
@@ -55,6 +56,8 @@ const easeOut = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
 const range = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
 const win = (p: number, a0: number, a1: number, b0: number, b1: number) => smooth(range(p, a0, a1)) * (1 - smooth(range(p, b0, b1)));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+/** a product steps back once the next one is on stage, and returns for the finale */
+const onStage = (p: number, leave: number) => Math.max(1 - smooth(range(p, leave, leave + 0.022)), smooth(range(p, 0.872, 0.9)));
 
 /* ----------------------------- world layout ----------------------------- */
 export const WORLD = {
@@ -66,38 +69,64 @@ export const WORLD = {
 };
 
 /* ------------------------------ camera keys ----------------------------- */
-// [progress, pos xyz, target xyz, screen shift (+ = content to the right)]
-type Key = [number, number, number, number, number, number, number, number];
+// [progress, pos xyz, target xyz]: the viewing angle and the closest distance.
+// layoutCamera() backs off from here until the subject fits the free screen area.
+type Key = [number, number, number, number, number, number, number];
+/** key as used on this screen: progress, pos, target, frame shift x/y, distance factor */
+type FittedKey = [number, number, number, number, number, number, number, number, number, number];
 const KEYS: Key[] = [
-  [0.0, 0, 0.6, 12, 0, 1.3, 0, 0],
-  [0.05, 0, 0.6, 9.5, 0, 0.9, 0, 0],
-  [0.1, 2.5, 3.2, 10, 0, 0, 0, 0.14],
-  [0.16, -1.5, 2.6, 10.5, 0, 0.2, 0, 0.14],
-  [0.2, -4, 1.4, 12, 0, 0.3, 0, -0.14],
-  [0.25, -1, 1.0, 13, 0, 0.3, 0, -0.15],
-  [0.3, 4.5, 2.4, 12.5, 0, -0.2, 0, 0.13],
-  [0.345, 2.5, 1.8, 12.5, 0, 0, 0, 0.12],
-  [0.39, 0, 1.2, 11.5, 0, 0.8, 0, 0],
-  [0.44, 0, 0.9, 10.5, 0, 1.0, 0, 0],
-  [0.515, 21, 0.8, 11.4, 21.6, 0.6, 0, 0.08],
-  [0.565, 23.2, 1.6, 12.4, 22.8, 0.6, 0, 0.2],
-  [0.605, 25.4, 1.3, 12.2, 24.4, 0.6, 0, 0.2],
-  [0.65, 36.6, 1.1, 10.8, 37.6, 0.6, -1, 0.12],
-  [0.69, 39.2, 1.6, 10.2, 38.8, 0.6, -1, 0.12],
-  [0.735, 51.6, 1.2, 11.6, 52.6, 0.3, 0, 0.2],
-  [0.775, 54.2, 1.7, 11.2, 53.8, 0.3, 0, 0.2],
-  [0.82, 65.8, 1.1, 13.8, 66.6, -0.1, 0, 0.1],
-  [0.86, 68.2, 1.5, 13.4, 67.6, -0.1, 0, 0.1],
-  [0.935, 77, 3.4, 23, 54, 0.6, 0, 0],
-  [0.975, 79, 4.2, 31, 50, 1.2, 0, 0],
-  [1.0, 80, 4.4, 33, 49, 1.3, 0, 0],
+  [0.0, 0, 0.6, 12, 0, 1.3, 0],
+  [0.05, 0, 0.6, 9.5, 0, 0.9, 0],
+  [0.1, 2.5, 3.2, 10, 0, 0, 0],
+  [0.16, -1.5, 2.6, 10.5, 0, 0.2, 0],
+  [0.2, -4, 1.4, 12, 0, 0.3, 0],
+  [0.25, -1, 1.0, 13, 0, 0.3, 0],
+  [0.3, 4.5, 2.4, 12.5, 0, -0.2, 0],
+  [0.345, 2.5, 1.8, 12.5, 0, 0, 0],
+  [0.39, 0, 1.2, 11.5, 0, 0.8, 0],
+  [0.44, 0, 0.9, 10.5, 0, 1.0, 0],
+  [0.515, 21, 0.8, 11.4, 21.6, 0.6, 0],
+  [0.565, 23.2, 1.6, 12.4, 22.8, 0.6, 0],
+  [0.605, 25.4, 1.3, 12.2, 24.4, 0.6, 0],
+  [0.65, 36.6, 1.1, 10.8, 37.6, 0.6, -1],
+  [0.69, 39.2, 1.6, 10.2, 38.8, 0.6, -1],
+  [0.735, 51.6, 1.2, 11.6, 52.6, 0.3, 0],
+  [0.775, 54.2, 1.7, 11.2, 53.8, 0.3, 0],
+  [0.82, 65.8, 1.1, 13.8, 66.6, -0.1, 0],
+  [0.86, 68.2, 1.5, 13.4, 67.6, -0.1, 0],
+  [0.935, 77, 3.4, 23, 54, 0.6, 0],
+  [0.975, 79, 4.2, 31, 50, 1.2, 0],
+  [1.0, 80, 4.4, 33, 49, 1.3, 0],
 ];
 
+/** the insight cards must not slide under the panel between them */
+const aiSpread = (k: number) => Math.max(k, 0.76);
+/** which chapter's copy each key has to keep clear of */
+const KEY_CHAPTER = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9];
+/**
+ * What must be fully visible at each key. `k` is the sideways spread (1 = wide
+ * screens; narrow ones pull side-by-side objects together so they stay large).
+ */
+const subjects = (k: number): Box[] => {
+  const seed: Box = [0, 0, 0, 2.3, 1.9, 1];
+  const lattice: Box = [0, 0.1, 0, 2.9, 2.4, 1.7];
+  const neural: Box = [0, 0, 0, 4.4, 2.5, 2];
+  const eng: Box = [0, -0.2, 0, 4.4 * k + 0.5, 2.7, 1.2];
+  const product: Box = [0, 0.75, 0, 3.4, 2.45, 0.1];
+  const platform: Box = [22, 0.75, 0.5, 3.4, 2.45, 0.6];
+  const site: Box = [38, 0.75, -1, 3.4, 2.45, 0.2];
+  const l = -3 * k - 0.75, r = 3.4 * k + 1.65;
+  const devices: Box = [53 + (l + r) / 2, 0.15, 0, (r - l) / 2, 1.9, 0.6];
+  const ai: Box = [67, -0.05, 0.6, 3.15 * aiSpread(k) + 1.05, 2.65, 0.9];
+  const row: Box = [45, 0.1, 0.5, 26, 2.7, 1.5];
+  return [seed, seed, lattice, lattice, neural, neural, eng, eng, product, product, platform, platform, platform, site, site, devices, devices, ai, ai, [52, 0.1, 0.5, 19, 2.7, 1.5], row, row];
+};
+
 /** monotone cubic Hermite through keyed values: smooth velocity, never overshoots */
-function mono(j: number, i: number, p: number) {
-  const n = KEYS.length;
-  const t = (k: number) => KEYS[k][0];
-  const v = (k: number) => KEYS[k][j];
+function mono(keys: readonly number[][], j: number, i: number, p: number) {
+  const n = keys.length;
+  const t = (k: number) => keys[k][0];
+  const v = (k: number) => keys[k][j];
   const slope = (a: number, b: number) => (v(b) - v(a)) / (t(b) - t(a));
   const tan = (k: number) => {
     if (k <= 0 || k >= n - 1) return 0; // ease in/out at the very start and end
@@ -113,22 +142,25 @@ function mono(j: number, i: number, p: number) {
   return (2 * u3 - 3 * u2 + 1) * v(i) + (u3 - 2 * u2 + u) * h * tan(i) + (-2 * u3 + 3 * u2) * v(i + 1) + (u3 - u2) * h * tan(i + 1);
 }
 
-/** keyed camera x at p — the product rides this same curve during the transit */
-function camX(p: number) {
-  const n = KEYS.length;
-  let i = 0;
-  while (i < n - 2 && p > KEYS[i + 1][0]) i++;
-  return mono(1, i, p);
+interface Cam {
+  pos: THREE.Vector3;
+  tgt: THREE.Vector3;
+  ox: number;
+  oy: number;
+  far: number;
 }
+const newCam = (): Cam => ({ pos: new THREE.Vector3(), tgt: new THREE.Vector3(), ox: 0, oy: 0, far: 1 });
 
-function sampleCam(p: number, out: { pos: THREE.Vector3; tgt: THREE.Vector3; shift: number }) {
-  const n = KEYS.length;
+function sampleCam(keys: FittedKey[], p: number, out: Cam) {
+  const n = keys.length;
   let i = 0;
-  while (i < n - 2 && p > KEYS[i + 1][0]) i++;
-  const c = (j: number) => mono(j, i, p);
+  while (i < n - 2 && p > keys[i + 1][0]) i++;
+  const c = (j: number) => mono(keys, j, i, p);
   out.pos.set(c(1), c(2), c(3));
   out.tgt.set(c(4), c(5), c(6));
-  out.shift = c(7);
+  out.ox = c(7);
+  out.oy = c(8);
+  out.far = c(9);
 }
 
 /* ------------------------------- helpers -------------------------------- */
@@ -177,7 +209,11 @@ export class JourneyEngine {
   private w = 1;
   private h = 1;
   private dark = 0;
-  private cam = { pos: new THREE.Vector3(), tgt: new THREE.Vector3(), shift: 0 };
+  private cam = newCam();
+  private keys: FittedKey[] = KEYS.map((k) => [...k, 0, 0, 1]);
+  private layout: StageLayout | null = null;
+  /** 1 on wide screens; below 1 side-by-side objects sit closer together */
+  private spread = 1;
   private bgLight = new THREE.Color("#EDECE8");
   private bgDark = new THREE.Color("#060A15");
   private bg = new THREE.Color();
@@ -227,8 +263,8 @@ export class JourneyEngine {
   }
   /** QA helper: camera position/target at a given progress (no render) */
   sampleCamera(p: number) {
-    const o = { pos: new THREE.Vector3(), tgt: new THREE.Vector3(), shift: 0 };
-    sampleCam(p, o);
+    const o = newCam();
+    sampleCam(this.keys, p, o);
     return [o.pos.x, o.pos.y, o.pos.z, o.tgt.x, o.tgt.y, o.tgt.z];
   }
   /** world → CSS pixels inside the canvas; z>1 means behind the camera */
@@ -251,12 +287,44 @@ export class JourneyEngine {
   resize() {
     this.readScreenDpr();
     const el = this.canvas.parentElement;
-    this.w = Math.max(1, el?.clientWidth ?? window.innerWidth);
-    this.h = Math.max(1, el?.clientHeight ?? window.innerHeight);
-    this.renderer.setSize(this.w, this.h, false);
-    this.camera.aspect = this.w / this.h;
-    this.camera.fov = this.camera.aspect < 0.8 ? 50 : 36;
-    this.camera.updateProjectionMatrix();
+    const w = Math.max(1, el?.clientWidth ?? window.innerWidth);
+    const h = Math.max(1, el?.clientHeight ?? window.innerHeight);
+    const size = this.renderer.domElement;
+    // a phone's address bar fires resize without changing the stage: reallocating would hitch
+    if (w === this.w && h === this.h && size.width === Math.floor(w * this.dpr)) return;
+    this.w = w;
+    this.h = h;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.layoutCamera();
+  }
+  /** the page reports where its copy is; call after resize() */
+  setLayout(layout: StageLayout) {
+    this.layout = layout;
+    this.layoutCamera();
+  }
+  /** fits every camera key to this screen; runs on resize only, never per frame */
+  private layoutCamera() {
+    const { w, h } = this;
+    this.spread = THREE.MathUtils.clamp(w / h / 1.6, 0.64, 1);
+    const layout = this.layout ?? { safe: { l: 16, t: 84, r: w - 16, b: h - 60 }, copy: [] };
+    const boxes = subjects(this.spread);
+    const tgt = new THREE.Vector3(), dir = new THREE.Vector3();
+    this.keys = KEYS.map((k, i) => {
+      const box = boxes[i];
+      // in the product world the camera aims at the product itself, so it stays centred between keys
+      const chapter = KEY_CHAPTER[i];
+      tgt.set(chapter >= 5 && chapter <= 8 ? box[0] : k[4], k[5], k[6]);
+      dir.set(k[1] - k[4], k[2] - k[5], k[3] - k[6]);
+      const base = dir.length();
+      const area = freeArea(layout.safe, layout.copy[chapter] ?? [], box[3] / box[4]);
+      // the long finale row needs a steeper angle when the space for it is not wide
+      if (chapter === 9 && (area.r - area.l) / (area.b - area.t) < 1.7) dir.set(0.84, 0.3, 0.46);
+      dir.normalize();
+      const fit = fitBox(this.camera.fov, w, h, tgt, dir, box, area, base);
+      dir.multiplyScalar(fit.d).add(tgt);
+      return [k[0], dir.x, dir.y, dir.z, tgt.x, tgt.y, tgt.z, fit.ox, fit.oy, fit.d / base];
+    });
   }
   /** rendering is allowed (in view, tab visible) */
   start() {
@@ -338,19 +406,15 @@ export class JourneyEngine {
     this.scene.environmentIntensity = lerp(1, 0.6, this.dark);
     this.renderer.toneMappingExposure = lerp(1, 1.12, this.dark);
 
-    sampleCam(p, this.cam);
-    const portrait = this.camera.aspect < 0.8;
-    if (portrait) {
-      const k = THREE.MathUtils.clamp((1.0 / this.camera.aspect) * 0.62, 1, 1.7);
-      this.cam.pos.sub(this.cam.tgt).multiplyScalar(k).add(this.cam.tgt);
-      this.cam.tgt.y -= 1.0; // content in the upper half, copy below
-    }
+    sampleCam(this.keys, p, this.cam);
+    const fog = this.scene.fog as THREE.Fog;
+    fog.near = 34 * this.cam.far;
+    fog.far = 140 * this.cam.far;
     this.camera.position.copy(this.cam.pos);
     this.camera.position.x += this.pointerS.x * 0.35;
     this.camera.position.y += this.pointerS.y * 0.2;
     this.camera.lookAt(this.cam.tgt);
-    const shift = portrait ? 0 : this.cam.shift;
-    this.camera.setViewOffset(this.w, this.h, -shift * this.w, 0, this.w, this.h);
+    this.camera.setViewOffset(this.w, this.h, -this.cam.ox * this.w, -this.cam.oy * this.h, this.w, this.h);
     this.camera.updateMatrixWorld();
 
     for (const u of this.updaters) u(p, t);
@@ -551,8 +615,8 @@ export class JourneyEngine {
       lattice.add(bp);
       // wireframe interfaces drifting in
       const wires = [
-        { tex: websiteTexture(true, r), w: 2.6, h: 1.62, pos: new THREE.Vector3(-4.4, 1.4, -1.2), ry: 0.45 },
-        { tex: mobileTexture(true, r), w: 0.86, h: 1.8, pos: new THREE.Vector3(4.3, 0.9, -0.6), ry: -0.45 },
+        { tex: websiteTexture(true, r), w: 2.6, h: 1.62, pos: new THREE.Vector3(-1.5, 2.9, -2.4), ry: 0.2 },
+        { tex: mobileTexture(true, r), w: 0.86, h: 1.8, pos: new THREE.Vector3(2.6, 2.7, -2), ry: -0.35 },
       ].map((d) => {
         const m = new THREE.Mesh(new THREE.PlaneGeometry(d.w, d.h), withBase(screenMat(d.tex), 0.92));
         m.position.copy(d.pos);
@@ -704,7 +768,7 @@ export class JourneyEngine {
         const merge = ease(range(p, 0.37, 0.425));
         engItems.forEach(({ g, home, ry, s }, i) => {
           const k = easeOut(range(p, 0.27 + i * 0.012, 0.31 + i * 0.012));
-          g.position.set(home.x, home.y + (1 - k) * -3, home.z);
+          g.position.set(home.x * this.spread, home.y + (1 - k) * -3, home.z);
           g.position.lerp(MERGE_TO, merge);
           g.position.y += Math.sin(t * 0.6 + i * 2) * 0.04;
           g.rotation.y = ry + (1 - k) * (i % 2 ? -1 : 1) * 1.2;
@@ -713,6 +777,7 @@ export class JourneyEngine {
         paths.forEach(({ mesh }, i) => {
           const k = smooth(range(p, 0.3 + i * 0.01, 0.33 + i * 0.01)) * (1 - merge);
           const idx = mesh.geometry.index!.count;
+          mesh.scale.x = this.spread;
           mesh.geometry.setDrawRange(0, Math.floor((idx * k) / 6) * 6);
         });
         const flowK = smooth(range(p, 0.32, 0.34)) * (1 - merge);
@@ -720,7 +785,7 @@ export class JourneyEngine {
           const c = paths[i % 2].curve;
           const u = (i / fn + t * 0.18 * (this.opts.reducedMotion ? 0 : 1) + p * 2) % 1;
           c.getPoint(u, P);
-          fp.set(flowK > 0.01 ? [P.x, P.y, P.z] : [0, -999, 0], i * 3);
+          fp.set(flowK > 0.01 ? [P.x * this.spread, P.y, P.z] : [0, -999, 0], i * 3);
         }
         fg.attributes.position.needsUpdate = true;
       });
@@ -764,23 +829,23 @@ export class JourneyEngine {
 
       this.updaters.push((p, t) => {
         // whole product visible from floating UI components (0.29) onwards
-        const w = smooth(range(p, 0.29, 0.325));
+        const w = smooth(range(p, 0.29, 0.325)) * onStage(p, 0.628);
         setOpacity(product, w);
         if (!product.visible) return;
         const fw = smooth(range(p, 0.355, 0.39));
         setOpacity(frame, w * fw);
         frame.scale.setScalar(lerp(0.85, 1, easeOut(range(p, 0.355, 0.4))));
         // transition: slide right with the camera
-        // transit: the product rides the camera's own curve, so they move as one
+        // transit: the product rides the camera's own target, so they move as one
         const go = range(p, 0.44, 0.515);
-        const px = p <= 0.44 ? 0 : p >= 0.515 ? WORLD.platform.x : camX(p) * (WORLD.platform.x / 21);
+        const px = p <= 0.44 ? 0 : p >= 0.515 ? WORLD.platform.x : this.cam.tgt.x;
         product.position.set(px, WORLD.platform.y + Math.sin(go * Math.PI) * 0.25, 0);
         product.rotation.set(0, -Math.sin(go * Math.PI) * 0.28, 0);
         const ex = smooth(range(p, 0.53, 0.565)) * (1 - smooth(range(p, 0.595, 0.625)));
         tiles.forEach(({ m, home, sc, spin, depth, i }) => {
           const k = ease(range(p, 0.36 + i * 0.004, 0.4 + i * 0.004));
           const float = (1 - k) * Math.sin(t * 0.7 + i) * 0.08;
-          m.position.set(lerp(sc.x, home.x, k), lerp(sc.y, home.y, k) + float, lerp(sc.z, home.z, k) + ex * depth);
+          m.position.set(lerp(sc.x * this.spread, home.x, k), lerp(sc.y, home.y, k) + float, lerp(sc.z, home.z, k) + ex * depth);
           m.rotation.set(spin.x * (1 - k), spin.y * (1 - k) + ex * -0.04, spin.z * (1 - k));
           m.scale.setScalar(lerp(0.75, 1, k));
         });
@@ -820,7 +885,7 @@ export class JourneyEngine {
       });
       scene.add(shadow(WORLD.website.x, WORLD.website.z, 9, 3, 0.14));
       this.updaters.push((p, t) => {
-        const w = smooth(range(p, 0.6, 0.63));
+        const w = smooth(range(p, 0.6, 0.63)) * onStage(p, 0.708);
         setOpacity(site, w);
         if (!site.visible) return;
         const rise = easeOut(range(p, 0.605, 0.645));
@@ -865,21 +930,30 @@ export class JourneyEngine {
       fg.setAttribute("position", new THREE.BufferAttribute(fp, 3));
       const fMat = withBase(new THREE.PointsMaterial({ size: 0.17, map: dot, color: C.purple, transparent: true, depthWrite: false }), 1);
       mobileG.add(new THREE.Points(fg, fMat));
-      devs.forEach((d) => scene.add(shadow(d.home.x, d.home.z, 2.4 * d.s, 1.1, 0.13)));
+      const devShadows = devs.map((d) => {
+        const m = shadow(d.home.x, d.home.z, 2.4 * d.s, 1.1, 0.13);
+        scene.add(m);
+        return m;
+      });
+      /** pulls x towards the centre phone on narrow screens */
+      const near = (x: number) => X + (x - X) * this.spread;
 
       this.updaters.push((p, t) => {
-        const w = smooth(range(p, 0.69, 0.71));
+        const w = smooth(range(p, 0.69, 0.71)) * onStage(p, 0.79);
         setOpacity(mobileG, w);
         const retire = 1 - smooth(range(p, 0.87, 0.895));
         links.forEach(({ mesh }) => setOpacity(mesh, w * retire));
         if (!mobileG.visible) return;
         devs.forEach(({ g, home, ry, s }, i) => {
           const k = easeOut(range(p, 0.7 + i * 0.012, 0.745 + i * 0.012));
-          g.position.set(home.x, home.y + (1 - k) * -3 + Math.sin(t * 0.7 + i * 2) * 0.05, home.z);
+          devShadows[i].position.x = near(home.x);
+          g.position.set(near(home.x), home.y + (1 - k) * -3 + Math.sin(t * 0.7 + i * 2) * 0.05, home.z);
           g.rotation.set(0, ry + (1 - k) * (i - 1) * 1.4, 0);
           g.scale.setScalar(Math.max(0.001, s * k));
         });
         links.forEach(({ mesh }, i) => {
+          mesh.scale.x = this.spread;
+          mesh.position.x = X * (1 - this.spread);
           const k = smooth(range(p, (i === 2 ? 0.7 : 0.745) + i * 0.006, (i === 2 ? 0.75 : 0.77) + i * 0.006));
           const n = mesh.geometry.index!.count;
           mesh.geometry.setDrawRange(0, Math.floor((n * k) / 6) * 6);
@@ -889,7 +963,7 @@ export class JourneyEngine {
           const c = links[i % 3].curve;
           const u = (i / fn + t * 0.15 * (this.opts.reducedMotion ? 0 : 1) + p * 3) % 1;
           c.getPoint(u, P);
-          fp.set(on > 0.01 ? [P.x, P.y, P.z] : [0, -999, 0], i * 3);
+          fp.set(on > 0.01 ? [near(P.x), P.y, P.z] : [0, -999, 0], i * 3);
         }
         fg.attributes.position.needsUpdate = true;
         fMat.opacity = w * on * retire;
@@ -950,6 +1024,8 @@ export class JourneyEngine {
       const fMat = withBase(new THREE.PointsMaterial({ size: 0.13, map: dot, color: C.purple, transparent: true, depthWrite: false }), 1);
       aiG.add(new THREE.Points(fg, fMat));
       scene.add(shadow(X, 0.6, 9.5, 3.0, 0.1));
+      const near = (x: number) => X + (x - X) * aiSpread(this.spread);
+      const endX = ends.map((d) => d.position.x);
 
       this.updaters.push((p, t) => {
         const w = smooth(range(p, 0.775, 0.795));
@@ -960,6 +1036,9 @@ export class JourneyEngine {
         chip.rotation.y = (1 - ck) * 1.2;
         pool.material.opacity = w * ck * 0.4;
         traces.forEach(({ mesh }, i) => {
+          mesh.scale.x = aiSpread(this.spread);
+          mesh.position.x = X * (1 - aiSpread(this.spread));
+          ends[i].position.x = near(endX[i]);
           const k = smooth(range(p, 0.805 + i * 0.004, 0.83 + i * 0.004));
           const n = mesh.geometry.index!.count;
           mesh.geometry.setDrawRange(0, Math.floor((n * k) / 6) * 6);
@@ -971,14 +1050,14 @@ export class JourneyEngine {
         panel.position.y = 1.05 + (1 - pk) * -0.35 + Math.sin(t * 0.6) * 0.03;
         cards.forEach(({ m, d }, i) => {
           const k = easeOut(range(p, 0.83 + i * 0.006, 0.855 + i * 0.006));
-          m.position.set(d.pos.x, d.pos.y + (1 - k) * -0.3 + Math.sin(t * 0.7 + i * 2) * 0.03, d.pos.z);
+          m.position.set(near(d.pos.x), d.pos.y + (1 - k) * -0.3 + Math.sin(t * 0.7 + i * 2) * 0.03, d.pos.z);
           (m.material as THREE.MeshBasicMaterial).opacity = w * k;
         });
         const on = smooth(range(p, 0.84, 0.855));
         for (let i = 0; i < fn; i++) {
           const u = (i / fn + t * 0.2 * (this.opts.reducedMotion ? 0 : 1) + p * 3) % 1;
           traces[i % 3].curve.getPoint(u, P);
-          fp.set(on > 0.01 ? [P.x, P.y, P.z] : [0, -999, 0], i * 3);
+          fp.set(on > 0.01 ? [near(P.x), P.y, P.z] : [0, -999, 0], i * 3);
         }
         fg.attributes.position.needsUpdate = true;
         fMat.opacity = w * on;

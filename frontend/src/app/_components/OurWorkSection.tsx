@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import CircularCarousel from './CircularCarousel';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
@@ -80,6 +82,15 @@ export default function OurWorkSection() {
             />
           )}
         </motion.div>
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/our-work"
+            className="inline-flex items-center gap-2 bg-white hover:bg-[#EDE6FA] text-[#47216B] font-semibold text-base px-7 py-4 transition-colors"
+          >
+            See all our work
+            <ArrowRight className="w-4 h-4" aria-hidden />
+          </Link>
+        </div>
       </div>
     </section>
   );

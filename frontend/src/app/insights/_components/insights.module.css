@@ -1,0 +1,217 @@
+/* ---- covers: type is sized from the cover, so they look the same at any width ---- */
+.cover {
+  container-type: inline-size;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.sheet {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8cqw;
+}
+
+.coverTitle {
+  font-size: 9.2cqw;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.coverFoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 4cqw;
+  font-size: 4.6cqw;
+  line-height: 1.2;
+}
+
+.artOnly {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.artOnly .drawing {
+  width: auto;
+  height: 74%;
+  max-width: 78%;
+}
+
+/* ---- opening: a fan of covers that gathers into a pile, then turns over ---- */
+.track {
+  height: 480svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #efeaf6;
+  transition: background-color 0.7s ease;
+}
+
+.stageGrid {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 20px;
+  padding-top: 92px;
+}
+
+.copy {
+  position: relative;
+  display: grid;
+}
+
+.step {
+  grid-area: 1 / 1;
+  align-self: start;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0s 0.18s;
+}
+
+/* the next text waits until the last one has gone, so they never overlap */
+.step[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s ease 0.18s,
+    transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1) 0.18s,
+    visibility 0s 0.18s;
+}
+
+.pile {
+  position: relative;
+  container-type: size;
+}
+
+.card {
+  --w: min(58cqw, 66cqh, 420px);
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: var(--w);
+  margin-left: calc(var(--w) / -2);
+  margin-top: calc(var(--w) / -1.5);
+  will-change: transform;
+  box-shadow: 0 1px 2px rgb(11 31 58 / 0.12), 0 24px 48px -18px rgb(11 31 58 / 0.38);
+}
+
+@media (min-width: 1024px) {
+  .stageGrid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 72px;
+  }
+
+  .step {
+    align-self: center;
+  }
+
+  .card {
+    --w: min(60cqw, 60cqh, 440px);
+    top: 50%;
+  }
+}
+
+/* no pinned scene on squat screens or when motion is unwelcome: just the headline and the fan */
+@media (max-height: 560px), (prefers-reduced-motion: reduce) {
+  .track {
+    height: auto;
+  }
+
+  .stage {
+    position: relative;
+    height: max(100svh, 620px);
+  }
+}
+
+/* a phone on its side: headline and fan next to each other */
+@media (max-height: 560px) and (min-width: 600px) {
+  .stage {
+    height: max(100svh, 380px);
+  }
+
+  .stageGrid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    grid-template-rows: minmax(0, 1fr);
+    padding-top: 64px;
+  }
+
+  .step {
+    align-self: center;
+  }
+
+  .card {
+    --w: min(60cqw, 60cqh, 440px);
+    top: 50%;
+  }
+}
+
+/* ---- reader ---- */
+.reader {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.reader::backdrop {
+  background: rgb(11 31 58 / 0.62);
+}
+
+.reader[open] .panel {
+  animation: slide 0.42s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.reader[open]::backdrop {
+  animation: fade 0.3s ease;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step,
+  .stage,
+  .step[data-on="true"] {
+    transition: none;
+  }
+
+  .reader[open] .panel,
+  .reader[open]::backdrop {
+    animation: none;
+  }
+}

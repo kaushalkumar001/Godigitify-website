@@ -1,0 +1,20 @@
+/* Screens rise a little as they scroll in, only where the text sits beside them. They are never hidden, so a browser
+   without scroll-driven animation just shows them in place. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translate3d(0, 48px, 0);
+  }
+  to {
+    transform: none;
+  }
+}

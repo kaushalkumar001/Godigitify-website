@@ -5,6 +5,7 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { INDUSTRIES } from "../industriesData";
 import { INDUSTRY_PAGES } from "../industryPages";
 import IndustryStory from "../_components/IndustryStory";
+import IndustryWork from "../_components/IndustryWork";
 import { AREA_SERVED_ENTITIES, GEO_META_TAGS, ORG_ID, SITE_URL, buildLanguageAlternates } from "../../../lib/seo-geo";
 
 export const dynamicParams = false;
@@ -138,6 +139,9 @@ export default async function IndustryPage({ params }: Props) {
           </ul>
         </div>
       </section>
+
+      {/* This sector's own projects, if there are any */}
+      <IndustryWork slug={slug} short={industry.short} />
 
       {/* Services and solutions mapped to the sector */}
       <section className="py-20 lg:py-28 bg-[#0B1F3A] text-white">

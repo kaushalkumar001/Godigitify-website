@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { fitBox, freeArea, type Box, type StageLayout } from "../../../lib/stageFit";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 /**
@@ -513,8 +514,8 @@ const softDot = () => {
 /** lets the browser paint and handle input between build steps */
 const breathe = () => new Promise<void>((r) => setTimeout(r, 0));
 
-/** one camera framing per beat: look-at x y z, distance, azimuth, elevation, path position */
-type View = [x: number, y: number, z: number, d: number, az: number, el: number, u: number];
+/** one camera framing per beat: look-at x y z, distance, azimuth, elevation, path position, frame shift */
+type View = [x: number, y: number, z: number, d: number, az: number, el: number, u: number, ox: number, oy: number];
 /**
  * Slopes for a monotone cubic through the beats. The camera glides through each
  * station without stopping dead or overshooting, so scrolling always moves something.
@@ -543,6 +544,7 @@ export class IndustryScene {
   private marks = [0.02, ...STATIONS.map(([x]) => uAtX(PATH, x))];
   private views: View[] = [];
   private slope: number[][] = [];
+  private layout: StageLayout | null = null;
   private trail: THREE.Mesh<THREE.TubeGeometry, THREE.MeshBasicMaterial>;
   private token: THREE.Mesh;
   private tokenShadow: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
@@ -653,21 +655,31 @@ export class IndustryScene {
     this.draw();
   }
 
-  /** camera framings for this screen size: hero shows the whole model, each beat one station */
+  /** the page reports where its copy is, once per beat */
+  setLayout(layout: StageLayout) {
+    this.layout = layout;
+    this.frame();
+    if (this.raf === 0) this.draw();
+  }
+  /** fits the whole model (hero) and each station into the screen area the copy leaves free */
   private frame() {
-    // same test as the page's `lg:` styles; canvas width would miss the scrollbar
-    const wide = window.matchMedia("(min-width: 1024px)").matches;
-    const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    const aspect = Math.max(0.1, this.w / this.h);
-    const d = Math.max((wide ? 14.5 : 7) / (2 * tan * aspect), (wide ? 8 : 12) / (2 * tan));
+    const { w, h } = this;
+    const layout = this.layout ?? { safe: { l: 16, t: 80, r: w - 16, b: h - 24 }, copy: [] };
+    const look = new THREE.Vector3();
+    const dir = new THREE.Vector3();
+    const view = (n: number, box: Box, az: number, el: number, closest: number): View => {
+      const area = freeArea(layout.safe, layout.copy[n] ?? [], box[3] / box[4]);
+      look.set(box[0], box[1], box[2]);
+      dir.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+      const fit = fitBox(this.camera.fov, w, h, look, dir, box, area, closest);
+      return [box[0], box[1], box[2], fit.d, az, el, this.marks[n], fit.ox, fit.oy];
+    };
     this.views = [
-      [0, 1.1, 0.2, (wide ? 30 : 17.5) / (2 * tan * aspect), 0.42, 0.52, this.marks[0]],
-      ...STATIONS.map(([x, z], n): View => [x, 1.55, z, d, n % 2 ? 0.2 : 0.55, 0.36, this.marks[n + 1]]),
+      view(0, [0, 1.6, 0.1, 7.7, 1.9, 3.6], 0.42, 0.52, 26),
+      ...STATIONS.map(([x, z], n) => view(n + 1, [x, 1.75, z + 0.2, 2.1, 1.95, 2.2], n % 2 ? 0.2 : 0.55, 0.36, 17)),
     ];
     this.slope = slopes(this.views);
-    this.camera.aspect = aspect;
-    // copy sits left on desktop and below on small screens, so shift the frame
-    this.camera.setViewOffset(this.w, this.h, wide ? -this.w * 0.218 : 0, wide ? -this.h * 0.03 : this.h * 0.2, this.w, this.h);
+    this.camera.aspect = w / h;
   }
 
   private wake() {
@@ -736,6 +748,7 @@ export class IndustryScene {
       look.y + Math.sin(el) * d,
       look.z + Math.cos(az) * Math.cos(el) * d
     );
+    this.camera.setViewOffset(this.w, this.h, -this.at(7, i, t) * this.w, -this.at(8, i, t) * this.h, this.w, this.h);
     this.camera.lookAt(look);
 
     // path

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { INDUSTRIES } from "./industriesData";
+import { getIndustryWork } from "../our-work/industryWork";
 import SolutionsCTA from "../solutions/_components/SolutionsCTA";
 
 export default function IndustriesPage() {
@@ -45,6 +46,7 @@ export default function IndustriesPage() {
         {INDUSTRIES.map((ind, i) => {
           const Icon = ind.icon;
           const dark = i % 2 === 1;
+          const work = getIndustryWork(ind.slug);
           return (
             <section
               key={ind.slug}
@@ -111,6 +113,28 @@ export default function IndustriesPage() {
                     </Link>
                   ))}
                 </div>
+
+                {work.length > 0 && (
+                  <>
+                    <p className={`mt-8 text-[11px] font-semibold uppercase tracking-[0.2em] ${dark ? "text-white/50" : "text-neutral-400"}`}>
+                      Our work
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                      {work.map((project) => (
+                        <Link
+                          key={project.slug}
+                          href={`/our-work/${project.slug}`}
+                          className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors ${
+                            dark ? "text-white/80 hover:text-white" : "text-neutral-700 hover:text-[#5B2D90]"
+                          }`}
+                        >
+                          {project.name}
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                )}
 
                 <div className="mt-auto pt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
                   <Link

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { INDUSTRIES } from "./industries/industriesData";
+import { CASE_STUDIES } from "./our-work/caseStudies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://godigitify.com";
@@ -35,6 +36,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    {
+      url: `${baseUrl}/our-work`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...Object.entries(CASE_STUDIES)
+      .filter(([, study]) => !study.draft)
+      .map(([slug]) => ({
+        url: `${baseUrl}/our-work/${slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
     {
       url: `${baseUrl}/about`,
       lastModified: now,
